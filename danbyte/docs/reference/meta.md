@@ -11,7 +11,7 @@ Schema: [`danbyte/schema/meta.schema.json`](../../schema/meta.schema.json) (danb
 | Key | Type | Required | Description |
 |---|---|---|---|
 | `category` | one of `switch`, `router`, `firewall`, `server`, `storage`, `access-point`, `wireless-controller`, `load-balancer`, `optical`, `console-server`, `pdu`, `ups`, `patch-panel`, `kvm`, `appliance`, `other`, `module`, `pluggable`, `rack`, `rack-kit` |  | The entry's category, from a closed list so the website's filters stay small. Device types use one of the hardware categories; module types use `module` (plus `module_kind`); pluggables use `pluggable`; rack types `rack`; rack kits `rack-kit`. |
-| `module_kind` | one of `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `other` |  | Module types only: what kind of module it is. |
+| `module_kind` | one of `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `drive`, `other` |  | Module types only: what kind of module it is. |
 | `roles` | list of string (pattern) |  | Free, short, lower-case words for what the hardware is used for. Suggested: access, distribution, core, campus, datacenter, edge, branch, industrial, poe, mgig, stackable, modular, spine, leaf, oob. |
 | `family` | string |  | The vendor's product family, as the vendor names it. |
 | `summary` | string |  | One plain sentence describing the hardware, no marketing. |
