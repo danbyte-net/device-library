@@ -19,7 +19,7 @@
     },
     "module_kind": {
       "description": "Module types only: what kind of module it is.",
-      "enum": ["psu", "fan", "network-module", "supervisor", "line-card", "stack-kit", "other"],
+      "enum": ["psu", "fan", "network-module", "supervisor", "line-card", "stack-kit", "drive", "other"],
       "examples": ["psu"]
     },
     "roles": {

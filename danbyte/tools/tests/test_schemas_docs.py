@@ -41,6 +41,12 @@ def test_meta_dates_and_categories():
     assert schemas.messages(v, {"links": [{"kind": "datasheet", "url": "ftp://x"}]})
 
 
+def test_a_drive_is_a_module_kind():
+    v = schemas.validator(SCHEMA_DIR, "meta.schema.json")
+    assert schemas.messages(v, {"category": "module", "module_kind": "drive"}) == []
+    assert schemas.messages(v, {"category": "module", "module_kind": "disk"})
+
+
 def test_extension_types_come_from_the_schema():
     assert "cisco-stackpower" in schemas.extension_types(SCHEMA_DIR)["power-port"]
 
