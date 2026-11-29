@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Allied Telesis/AT-x530-28GSX.yaml
+meta:
+  category: switch
+  roles: [access, distribution]
+  family: x530 Series
+  summary: 24-port 100/1000X SFP stackable Layer 3 switch with four 1G/10G SFP+ ports and two fixed AC power supplies.
+  links:
+    - kind: datasheet
+      title: Allied Telesis x530 Series Datasheet
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x530series-ds.pdf
+    - kind: install-guide
+      title: x530 Series Installation Guide for Standalone Switches
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati_x530_series_standalone_ig.pdf
+    - kind: install-guide
+      title: x530 Series Installation Guide for Virtual Chassis Stacking
+      url: https://www.alliedtelesis.com/sites/default/files/documents/installation-guides/ati_x530_vc_stacking_ig.pdf
+    - {kind: product-page, url: 'https://www.alliedtelesis.com/dk/en/series/x530-series/'}
+  sources: ['https://www.alliedtelesis.com/dk/en/products/end-of-sale-list/']
+
+interfaces:
+  port1.0.27: {stack: true}
+  port1.0.28: {stack: true}
+
+# model3d (spec section 8); fixed PSUs and fans: no bays
+model3d:
+  file: assets/AlliedTelesis/AT-x530-28GSX.glb
+  far: assets/AlliedTelesis/AT-x530-28GSX.far.glb
+  renders:
+    front: assets/AlliedTelesis/AT-x530-28GSX.front.webp
+    rear: assets/AlliedTelesis/AT-x530-28GSX.rear.webp
+    iso: assets/AlliedTelesis/AT-x530-28GSX.iso.webp
+    model_sha256: 10694a86f7c9dbb5511414fa0659ac8f43f20a312148c0a4b79717d001990a1d
+  leds:
+    ID: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): brackets supplied with the unit, no separate part number published; ears in
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

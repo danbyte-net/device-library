@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Allied Telesis/x530L-28GPX.yaml
+meta:
+  category: switch
+  roles: [access, poe]
+  family: x530L Series
+  summary: 24-port 10/100/1000T PoE+ stackable switch with four 1G/10G SFP+ ports and two fixed AC power supplies (740 W PoE budget).
+  links:
+    - kind: datasheet
+      title: Allied Telesis x530L Series Datasheet
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x530l-series-ds.pdf
+    - kind: install-guide
+      title: x530L Series Installation Guide for Stand-alone Switches
+      url: https://www.alliedtelesis.com/sites/default/files/documents/installation-guides/ati_x530l_series_ig_standalone.pdf
+    - {kind: product-page, url: 'https://www.alliedtelesis.com/dk/en/series/x530l-series/'}
+  sources:
+    - https://www.alliedtelesis.com/dk/en/products/end-of-sale-list/
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Allied%20Telesis/x530L-28GPX.yaml
+
+# airflow (front to back, installation guide), weight (IG530L Table 19: 5.44 kg (the data sheet says 6.2 kg unpacked)), comments
+airflow: front-to-rear
+weight: 5.44
+weight_unit: kg
+comments: 'Rack brackets supplied with the unit, no separate part number published (IG530L p. 87: two brackets and eight M4 x 6 mm screws for the rack; four brackets in the box). Two fixed internal AC supplies and fixed fans (not field replaceable). 440.5 x 420.6 x 43.7 mm (IG530L Table 18). Ports 27/S1 and 28/S2 are the default VCStack ports.'
+interfaces:
+  port1.0.27: {label: 27/S1, stack: true}
+  port1.0.28: {label: 28/S2, stack: true}
+
+# model3d (spec section 8); fixed PSUs and fans: no bays
+model3d:
+  file: assets/AlliedTelesis/AT-x530L-28GPX.glb
+  far: assets/AlliedTelesis/AT-x530L-28GPX.far.glb
+  renders:
+    front: assets/AlliedTelesis/AT-x530L-28GPX.front.webp
+    rear: assets/AlliedTelesis/AT-x530L-28GPX.rear.webp
+    iso: assets/AlliedTelesis/AT-x530L-28GPX.iso.webp
+    model_sha256: 42b8d6b186e3abb81e74a48fe823d5b4fd826c2321bf5eb366a4dbd70fc5510b
+  leds:
+    ID: {source: device.status}
+    POE_port1.0.1: {source: none}
+    POE_port1.0.2: {source: none}
+    POE_port1.0.3: {source: none}
+    POE_port1.0.4: {source: none}
+    POE_port1.0.5: {source: none}
+    POE_port1.0.6: {source: none}
+    POE_port1.0.7: {source: none}
+    POE_port1.0.8: {source: none}
+    POE_port1.0.9: {source: none}
+    POE_port1.0.10: {source: none}
+    POE_port1.0.11: {source: none}
+    POE_port1.0.12: {source: none}
+    POE_port1.0.13: {source: none}
+    POE_port1.0.14: {source: none}
+    POE_port1.0.15: {source: none}
+    POE_port1.0.16: {source: none}
+    POE_port1.0.17: {source: none}
+    POE_port1.0.18: {source: none}
+    POE_port1.0.19: {source: none}
+    POE_port1.0.20: {source: none}
+    POE_port1.0.21: {source: none}
+    POE_port1.0.22: {source: none}
+    POE_port1.0.23: {source: none}
+    POE_port1.0.24: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): brackets supplied with the unit, no separate part number published; ears in
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

@@ -1,0 +1,4 @@
+---
+manufacturer: Dell
+model: 2.5in NVMe drive, 16G carrier
+comments: 'Hot-plug 2.5-inch drive in the PowerEdge R760 2.5-inch drive carrier (orange release ring, honeycomb handle), NVMe (U.2). The R760 manual shows one 2.5-inch drive carrier and names no separate NVMe carrier: same carrier model as the other 2.5-inch type. Sled after the manual''s photos; the drive is the SFF-8201 2.5-inch size, its position behind the face and the sheet sizes are estimates.'

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Allied Telesis/x950-52XTQm.yaml
+meta:
+  category: switch
+  roles: [core, distribution, datacenter]
+  family: x950 Series
+  summary: 48-port 100M/1G/2.5G/5G/10G copper stackable Layer 3 switch with four 40G/100G QSFP28 ports and dual hot-swap PSU and fan bays.
+  links:
+    - kind: datasheet
+      title: Allied Telesis x950 Series Datasheet
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-ds.pdf
+    - kind: install-guide
+      title: x950 Series Installation Guide for Standalone Switches
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-standalone-switch-ig.pdf
+    - kind: install-guide
+      title: x950 Series Installation Guide for Virtual Chassis Stacking
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-vcstack-ig.pdf
+    - {kind: product-page, url: 'https://www.alliedtelesis.com/dk/en/series/x950-series/'}
+  sources:
+    - https://www.alliedtelesis.com/dk/en/products/end-of-sale-list/
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Allied%20Telesis/x950-52XTQm.yaml
+
+# airflow (front to rear with AT-FAN05 / AT-PWR600, IG Table 13), weight (IG Table 40: 8.20 kg with
+airflow: front-to-rear
+weight: 8.2
+weight_unit: kg
+comments: 'Rack brackets supplied with the unit, no separate part number published (IG Table 34: two brackets, eight M4 screws). Ships with two AT-FAN05 fan modules and NO power supply (PSU A open, PSU B with a blank panel); one AT-PWR600 runs the switch, two give redundancy. 441 x 449 x 44 mm (data sheet; the installation guide gives 44.0 x 44.7 x 4.4 cm: the model body is 447 mm deep). Optional sliding rack mount kit AT-RKMT-SL01.'
+module-bays:
+  PSU A:
+    modules: [AT-PWR600, AT-PWR600R, AT-PWR600-80, AT-PWR600R-80]
+    why: modules per bay by part number (IG Table 13, data sheet p. 11); bay names as upstream (the rear
+  PSU B:
+    modules: [AT-PWR600, AT-PWR600R, AT-PWR600-80, AT-PWR600R-80]
+  Fan A:
+    modules: [AT-FAN05, AT-FAN05R]
+  Fan B:
+    modules: [AT-FAN05, AT-FAN05R]
+
+interfaces:
+  eth0: {label: NET MGMT}
+
+# model3d (spec section 8); the photos show both power supplies and both fan modules fitted
+model3d:
+  file: assets/AlliedTelesis/AT-x950-52XTQm.glb
+  far: assets/AlliedTelesis/AT-x950-52XTQm.far.glb
+  empty: filler
+  renders:
+    front: assets/AlliedTelesis/AT-x950-52XTQm.front.webp
+    rear: assets/AlliedTelesis/AT-x950-52XTQm.rear.webp
+    iso: assets/AlliedTelesis/AT-x950-52XTQm.iso.webp
+    model_sha256: fd546a2008f4bc2b4367de2c74362d3f66c9db7fce52565a26936116979c9afe
+    modules: {PSU A: AT-PWR600, PSU B: AT-PWR600, Fan A: AT-FAN05, Fan B: AT-FAN05}
+  leds:
+    ID: {source: device.status}
+    SPEED_eth0: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): brackets supplied with the unit, no separate part number published. IG Figure
+rack_mount:
+  ears: true
+  positions: {front: 0, mid: 64.5, rear: 446.5}
+  default: front
+  rails: none

@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: dell-poweredge
 name: Dell PowerEdge
-version: 1.6.56
+version: 1.6.57
 license: CC-BY-4.0
 author: Christian Rose
 description: Dell PowerEdge rack servers with their power supplies.
@@ -23,6 +23,8 @@ types:
     - Dell/R760xs
     - Dell/R940
   module:
+    - Dell/DELL-DRIVE-25-NVME-16G
+    - Dell/DELL-DRIVE-25-SAS-16G
     - Dell/DELL-PSU-13G-750W
     - Dell/DELL-PSU-14G-86MM-1100W
     - Dell/DELL-PSU-60MM-1400W

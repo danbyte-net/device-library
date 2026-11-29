@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Allied Telesis/AT-FAN05.yaml
+meta:
+  category: module
+  module_kind: fan
+  roles: [cooling]
+  family: x950 Series
+  summary: Hot-swappable fan module with three fans, front-to-rear airflow; each x950 switch takes two.
+  links:
+    - kind: datasheet
+      title: Allied Telesis x950 Series Datasheet
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-ds.pdf
+    - kind: install-guide
+      title: x950 Series Installation Guide for Standalone Switches
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-standalone-switch-ig.pdf
+    - {kind: product-page, url: 'https://www.alliedtelesis.com/dk/en/series/x950-series/'}
+
+# model3d (spec section 8); no LED on the module (a fan fault shows as F on the switch ID display)
+model3d:
+  file: assets/AlliedTelesis/AT-FAN05.glb
+  far: assets/AlliedTelesis/AT-FAN05.far.glb
+  renders:
+    front: assets/AlliedTelesis/AT-FAN05.front.webp
+    rear: assets/AlliedTelesis/AT-FAN05.rear.webp
+    iso: assets/AlliedTelesis/AT-FAN05.iso.webp
+    model_sha256: f05510ee085339647c6f69fa2683f7c0809099edc8bc06369776829864c0a785
