@@ -60,13 +60,15 @@ Type: [assetPath](#assetpath)
 
 ### ledBinding
 
-What lights one LED. `source` is where its state comes from; `modules.status` takes the worst status of the modules in matching bays (`bays:`, or inline as `"modules.status: PS-*"`); `only` lights it only in those colours (a failure LED: `[red]`).
+What lights one LED. `source` is where its state comes from; `modules.status` takes the worst status of the modules in matching bays (`bays:`, or inline as `"modules.status: PS-*"`); `only` lights it only in those colours (a failure LED: `[red]`); `device.stack_number` lights one `segment` (a-g) of a seven-segment stack ID display for the device's stack member number, in `color` (default green).
 
 | Key | Type | Required | Description |
 |---|---|---|---|
-| `source` | one of `device.status`, `device.locate`, `module.status`, `modules.status`, `interface.oper_status`, `none` or string (pattern) | yes | device.status, device.locate, module.status, modules.status, interface.oper_status, or none (a decorative LED that stays off). |
+| `source` | one of `device.status`, `device.locate`, `module.status`, `modules.status`, `interface.oper_status`, `device.stack_number`, `none` or string (pattern) | yes | device.status, device.locate, module.status, modules.status, interface.oper_status, device.stack_number, or none (a decorative LED that stays off). |
 | `bays` | list of string |  | modules.status only: the bay names or globs it reads. |
 | `only` | list of one of `green`, `amber`, `red`, `blue` |  | Light the LED only in these colours. |
+| `segment` | one of `a`, `b`, `c`, `d`, `e`, `f`, `g` |  | device.stack_number only: the segment this LED is (a top, b top right, c bottom right, d bottom, e bottom left, f top left, g middle). |
+| `color` | one of `green`, `amber`, `red`, `blue` |  | device.stack_number only: the colour the lit segment shows (default green). |
 
 ### model3d
 

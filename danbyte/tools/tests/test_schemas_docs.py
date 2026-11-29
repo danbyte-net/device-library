@@ -47,6 +47,14 @@ def test_a_drive_is_a_module_kind():
     assert schemas.messages(v, {"category": "module", "module_kind": "disk"})
 
 
+def test_a_stack_id_display_segment_is_an_led_binding():
+    v = schemas.validator(SCHEMA_DIR, "common.schema.json", "/$defs/ledBinding")
+    assert schemas.messages(v, {"source": "device.stack_number", "segment": "g"}) == []
+    assert schemas.messages(v, {"source": "device.stack_number", "segment": "a",
+                                "color": "amber"}) == []
+    assert schemas.messages(v, {"source": "device.stack_number", "segment": "h"})
+
+
 def test_extension_types_come_from_the_schema():
     assert "cisco-stackpower" in schemas.extension_types(SCHEMA_DIR)["power-port"]
 
