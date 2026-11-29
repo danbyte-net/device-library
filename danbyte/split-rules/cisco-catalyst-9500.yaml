@@ -83,6 +83,10 @@ packs:
     name: Palo Alto Networks firewalls
     description: Palo Alto Networks PA-1400, PA-3200 and PA-3400 next-generation firewalls with their power supplies and fan tray.
     requires: [generic-connectors]
+  allied-telesis-switches:
+    name: Allied Telesis switches
+    description: Allied Telesis x530 and x950 switches with their power supplies and fans.
+    requires: [generic-connectors]
   generic-panels:
     name: Generic panels
     description: RJ45 patch panels and LC, SC and ST fibre panels.
@@ -293,6 +297,12 @@ rules:
     pack: palo-alto-firewalls
   - match: "module/Palo Alto Networks/*"
     pack: palo-alto-firewalls
+  - match: "module/Dell/DELL-DRIVE-*"
+    pack: dell-poweredge
+  - match: "device/Allied Telesis/*"
+    pack: allied-telesis-switches
+  - match: "module/Allied Telesis/*"
+    pack: allied-telesis-switches
   - match: "pluggable/Cisco/*"
     pack: cisco-optics
   - match: "pluggable/Cisco/STACK-T4"

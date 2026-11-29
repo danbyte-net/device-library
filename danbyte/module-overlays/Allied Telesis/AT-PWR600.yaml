@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Allied Telesis/AT-PWR600.yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: x950 Series
+  summary: 600 W AC hot-swappable system power supply, front-to-rear airflow, C14 inlet, one green and one amber LED.
+  links:
+    - kind: datasheet
+      title: Allied Telesis x950 Series Datasheet
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-ds.pdf
+    - kind: install-guide
+      title: x950 Series Installation Guide for Standalone Switches
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-x950series-standalone-switch-ig.pdf
+    - {kind: product-page, url: 'https://www.alliedtelesis.com/dk/en/series/x950-series/'}
+  sources:
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/module-types/Allied%20Telesis/PWR600.yaml
+
+# model3d (spec section 8)
+model3d:
+  file: assets/AlliedTelesis/AT-PWR600.glb
+  far: assets/AlliedTelesis/AT-PWR600.far.glb
+  renders:
+    front: assets/AlliedTelesis/AT-PWR600.front.webp
+    rear: assets/AlliedTelesis/AT-PWR600.rear.webp
+    iso: assets/AlliedTelesis/AT-PWR600.iso.webp
+    model_sha256: cf0a4537a524d30abb9033b7e7c00ba32ed1f6d206ffb11aaa4498cdcbf2875f
+  leds:
+    PS_OK: {source: module.status}
+    FAULT:
+      source: module.status
+      only: [amber, red]
