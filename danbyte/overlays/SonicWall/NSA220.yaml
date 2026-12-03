@@ -39,7 +39,7 @@ model3d:
     front: assets/SonicWall/NSA220.front.webp
     rear: assets/SonicWall/NSA220.rear.webp
     iso: assets/SonicWall/NSA220.iso.webp
-    model_sha256: 5ce26b202a2a1189aad2af5e1a6a3a75e72c268519806bfe5cfdf013c2011654
+    model_sha256: c2ad7e7d9b8676a3ebc5e44e7096640584c50a83bf7a2714a04dc4d01ed474a7
   leds:
     PWR: {source: device.status}
     TEST: {source: none}

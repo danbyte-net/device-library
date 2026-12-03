@@ -35,9 +35,16 @@ model3d:
     front: assets/AlliedTelesis/AT-x530L-28GPX.front.webp
     rear: assets/AlliedTelesis/AT-x530L-28GPX.rear.webp
     iso: assets/AlliedTelesis/AT-x530L-28GPX.iso.webp
-    model_sha256: 42b8d6b186e3abb81e74a48fe823d5b4fd826c2321bf5eb366a4dbd70fc5510b
+    model_sha256: 6c08a182b69e2277768b646d7fd926fff217574da0ac770c71585bc2a3b35f76
   leds:
-    ID: {source: device.status}
+    ID_a: {source: device.stack_number, segment: a}
+    ID_b: {source: device.stack_number, segment: b}
+    ID_c: {source: device.stack_number, segment: c}
+    ID_d: {source: device.stack_number, segment: d}
+    ID_e: {source: device.stack_number, segment: e}
+    ID_f: {source: device.stack_number, segment: f}
+    ID_g: {source: device.stack_number, segment: g}
+    ID_dp: {source: none}
     POE_port1.0.1: {source: none}
     POE_port1.0.2: {source: none}
     POE_port1.0.3: {source: none}

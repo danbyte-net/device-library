@@ -31,7 +31,7 @@ model3d:
     front: assets/Cisco/C8200-1N-4T.front.webp
     rear: assets/Cisco/C8200-1N-4T.rear.webp
     iso: assets/Cisco/C8200-1N-4T.iso.webp
-    model_sha256: d0aed702733fbc942df979c2d27215f1ee8ab1b7d96f75150037f8628348eae8
+    model_sha256: 1bb1644c3ca685490ba174bf104403e855b9605c6a5aec50688837836031501e
   leds:
     STATUS: {source: device.status}
     PSU: {source: device.status}

@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: allied-telesis-switches
 name: Allied Telesis switches
-version: 1.6.57
+version: 1.6.58
 license: CC-BY-4.0
 author: Christian Rose
 description: Allied Telesis x530 and x950 switches with their power supplies and fans.

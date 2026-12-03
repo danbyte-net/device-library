@@ -38,7 +38,7 @@ model3d:
     front: assets/Cisco/C9800-L-C.front.webp
     rear: assets/Cisco/C9800-L-C.rear.webp
     iso: assets/Cisco/C9800-L-C.iso.webp
-    model_sha256: 7294dd4f992ea111f90f783f57fe314ea5ce6941f59ba4d3c75440531f50f319
+    model_sha256: 06ed1c62635ad7e778cb8a6d99d969301ffb936a786c9a0694df75a90f6b0209
   leds:
     SYSTEM: {source: device.status}
     ALARM: {source: none}

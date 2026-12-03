@@ -38,4 +38,4 @@ model3d:
     front: assets/Dell/ME5-CTRL-ISCSI-SFP28.front.webp
     rear: assets/Dell/ME5-CTRL-ISCSI-SFP28.rear.webp
     iso: assets/Dell/ME5-CTRL-ISCSI-SFP28.iso.webp
-    model_sha256: ce180d14b3756dc84a96bbec637abb509bc80a6ac9bc033949f6fd5fa1ba1e16
+    model_sha256: 11e79a67299cc8f1c6e73a26a652b0ec87a7a2e0c4e62d3592ec595c0a331cf4

@@ -33,5 +33,5 @@ model3d:
     front: assets/Cisco/C9500-NM-2Q.front.webp
     rear: assets/Cisco/C9500-NM-2Q.rear.webp
     iso: assets/Cisco/C9500-NM-2Q.iso.webp
-    model_sha256: 0ed1a1abcb475bc55c284320120852e1bc43d57fd6d1d9c0c340ec64a89776de
+    model_sha256: 1768a887593ad20dbaf200fcbdf727b08259d50bf4c43dfbc83dda7ed36ccaa5
   leds: {}
