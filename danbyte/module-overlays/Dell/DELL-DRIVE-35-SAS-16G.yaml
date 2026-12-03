@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/3.5in-sas-sata-drive-16g-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerEdge
+  summary: 3.5-inch hot-plug SAS or SATA drive in the PowerEdge 16th-generation 3.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R760xd2 Installation and Service Manual
+      url: https://www.dell.com/support/manuals/poweredge-r760xd2/r760xd2_ism/about-this-document
+  sources: ['https://www.dell.com/support/manuals/poweredge-r760xd2/r760xd2_ism/about-this-document']
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-35-SAS-16G.glb
+  far: assets/Dell/DELL-DRIVE-35-SAS-16G.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-35-SAS-16G.front.webp
+    rear: assets/Dell/DELL-DRIVE-35-SAS-16G.rear.webp
+    iso: assets/Dell/DELL-DRIVE-35-SAS-16G.iso.webp
+    model_sha256: ca1cdd4cd63195386b9d3c7edb6f4400ac8c4c08bf9cbc8f9ee230f38fe73f11
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}

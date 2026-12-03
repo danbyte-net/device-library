@@ -7,7 +7,7 @@ meta:
   module_kind: drive
   roles: [storage]
   family: PowerEdge
-  summary: 2.5-inch hot-plug NVMe (U.2) drive in the PowerEdge R760 2.5-inch drive carrier.
+  summary: 2.5-inch hot-plug NVMe (U.2) drive in the PowerEdge 16th-generation 2.5-inch drive carrier.
   links:
     - kind: install-guide
       title: Dell PowerEdge R760 Installation and Service Manual
@@ -21,7 +21,7 @@ model3d:
     front: assets/Dell/DELL-DRIVE-25-NVME-16G.front.webp
     rear: assets/Dell/DELL-DRIVE-25-NVME-16G.rear.webp
     iso: assets/Dell/DELL-DRIVE-25-NVME-16G.iso.webp
-    model_sha256: 59cea0f0ec99b34ee2e1ccae78047218c8c1592941fc5b185fcf16c9a9a83f78
+    model_sha256: f83eb03737199092e47ac4c9915608d6b2f0a1495ce0134de57e98ed702e4348
   leds:
     ACT: {source: none}
     STATUS: {source: module.status}

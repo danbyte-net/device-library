@@ -23,6 +23,27 @@ module-bays:
     modules: [DELL-PSU-R350-600W]
   PSU-2:
     modules: [DELL-PSU-R350-600W]
+  add:
+    - name: Drive 0
+      label: '0'
+      position: '0'
+      modules: ['3.5in SAS/SATA drive, 15G carrier']
+      why: label figures number a single row
+    - name: Drive 1
+      label: '1'
+      position: '1'
+      modules: ['3.5in SAS/SATA drive, 15G carrier']
+      why: label figures number a single row
+    - name: Drive 2
+      label: '2'
+      position: '2'
+      modules: ['3.5in SAS/SATA drive, 15G carrier']
+      why: label figures number a single row
+    - name: Drive 3
+      label: '3'
+      position: '3'
+      modules: ['3.5in SAS/SATA drive, 15G carrier']
+      why: label figures number a single row
 
 model3d:
   file: assets/Dell/R350.glb
@@ -38,21 +59,19 @@ model3d:
     ACT_iDRAC: {source: none}
     ACT_Gig-E 1: {source: none}
     ACT_Gig-E 2: {source: none}
-    DRIVE0_ACT: {source: none}
-    DRIVE0_STATUS: {source: none}
-    DRIVE1_ACT: {source: none}
-    DRIVE1_STATUS: {source: none}
-    DRIVE2_ACT: {source: none}
-    DRIVE2_STATUS: {source: none}
-    DRIVE3_ACT: {source: none}
-    DRIVE3_STATUS: {source: none}
     port:*: {source: interface.oper_status}
   renders:
     front: assets/Dell/R350.front.webp
     rear: assets/Dell/R350.rear.webp
     iso: assets/Dell/R350.iso.webp
-    model_sha256: d1c360bbacfe5edb047a4267c34b6e384041780f4c80203ea15136cfe35c5df0
-    modules: {PSU-1: DELL-PSU-R350-600W, PSU-2: DELL-PSU-R350-600W}
+    model_sha256: 7de77e4c5494a58d2c26951ef9c64372b41821e7f532701530baca31fd72e021
+    modules:
+      PSU-1: DELL-PSU-R350-600W
+      PSU-2: DELL-PSU-R350-600W
+      Drive 0: 3.5in SAS/SATA drive, 15G carrier
+      Drive 1: 3.5in SAS/SATA drive, 15G carrier
+      Drive 2: 3.5in SAS/SATA drive, 15G carrier
+      Drive 3: 3.5in SAS/SATA drive, 15G carrier
 
 # rack_mount (spec 1.11; owner rule for servers): the ear blocks / control-panel flanks are the ears, front
 rack_mount:

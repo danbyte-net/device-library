@@ -24,6 +24,57 @@ module-bays:
     modules: [DELL-PSU-60MM-1400W]
   PSU-2:
     modules: [DELL-PSU-60MM-1400W]
+  add:
+    - name: Drive 0
+      label: '0'
+      position: '0'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 1
+      label: '1'
+      position: '1'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 2
+      label: '2'
+      position: '2'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 3
+      label: '3'
+      position: '3'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 4
+      label: '4'
+      position: '4'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 5
+      label: '5'
+      position: '5'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 6
+      label: '6'
+      position: '6'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 7
+      label: '7'
+      position: '7'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 8
+      label: '8'
+      position: '8'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+    - name: Drive 9
+      label: '9'
+      position: '9'
+      modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
+      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
 
 model3d:
   file: assets/Dell/R660xs.glb
@@ -54,33 +105,25 @@ model3d:
     ACT_1GbE 1: {source: none}
     ACT_1GbE 2: {source: none}
     ACT_iDRAC: {source: none}
-    DRIVE0_ACT: {source: none}
-    DRIVE0_STATUS: {source: none}
-    DRIVE1_ACT: {source: none}
-    DRIVE1_STATUS: {source: none}
-    DRIVE2_ACT: {source: none}
-    DRIVE2_STATUS: {source: none}
-    DRIVE3_ACT: {source: none}
-    DRIVE3_STATUS: {source: none}
-    DRIVE4_ACT: {source: none}
-    DRIVE4_STATUS: {source: none}
-    DRIVE5_ACT: {source: none}
-    DRIVE5_STATUS: {source: none}
-    DRIVE6_ACT: {source: none}
-    DRIVE6_STATUS: {source: none}
-    DRIVE7_ACT: {source: none}
-    DRIVE7_STATUS: {source: none}
-    DRIVE8_ACT: {source: none}
-    DRIVE8_STATUS: {source: none}
-    DRIVE9_ACT: {source: none}
-    DRIVE9_STATUS: {source: none}
     port:*: {source: interface.oper_status}
   renders:
     front: assets/Dell/R660xs.front.webp
     rear: assets/Dell/R660xs.rear.webp
     iso: assets/Dell/R660xs.iso.webp
-    model_sha256: 3c21b4f95af735a77176cd8887647dcc64875b10f00f3aca641a186f5a4ddd4a
-    modules: {PSU-1: DELL-PSU-60MM-1400W, PSU-2: DELL-PSU-60MM-1400W}
+    model_sha256: 0363174f1152ddae01239c5cac4257be38d710a084b52444d689ef78be322821
+    modules:
+      PSU-1: DELL-PSU-60MM-1400W
+      PSU-2: DELL-PSU-60MM-1400W
+      Drive 0: 2.5in SAS/SATA drive, 16G carrier
+      Drive 1: 2.5in SAS/SATA drive, 16G carrier
+      Drive 2: 2.5in SAS/SATA drive, 16G carrier
+      Drive 3: 2.5in SAS/SATA drive, 16G carrier
+      Drive 4: 2.5in SAS/SATA drive, 16G carrier
+      Drive 5: 2.5in SAS/SATA drive, 16G carrier
+      Drive 6: 2.5in SAS/SATA drive, 16G carrier
+      Drive 7: 2.5in SAS/SATA drive, 16G carrier
+      Drive 8: 2.5in SAS/SATA drive, 16G carrier
+      Drive 9: 2.5in SAS/SATA drive, 16G carrier
 
 # rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at
 rack_mount:

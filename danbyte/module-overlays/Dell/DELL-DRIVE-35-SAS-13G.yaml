@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/3.5in-sas-sata-drive-13g-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerEdge
+  summary: 3.5-inch hot-plug SAS or SATA drive in the PowerEdge 13th-generation 3.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R730 Owner's Manual
+      url: https://dl.dell.com/topicspdf/poweredge-r730_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r730_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-35-SAS-13G.glb
+  far: assets/Dell/DELL-DRIVE-35-SAS-13G.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-35-SAS-13G.front.webp
+    rear: assets/Dell/DELL-DRIVE-35-SAS-13G.rear.webp
+    iso: assets/Dell/DELL-DRIVE-35-SAS-13G.iso.webp
+    model_sha256: 138fdcd8d2a972f1de67d4c2d65ff34e6ad569a52ddbec618be22ad8cc6d4133
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/3.5in-sas-drive-powervault-md2412-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerVault
+  summary: 3.5-inch hot-plug SAS drive in the PowerVault MD2412 3.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: MD2412 and MD2424 Direct-Attach Storage for PowerEdge Servers Owner's Manual
+      url: https://dl.dell.com/content/manual48914611-md2412-and-md2424-direct-attach-storage-for-poweredge-servers-owner-s-manual.pdf?language=en-us
+  sources:
+    - https://dl.dell.com/content/manual48914611-md2412-and-md2424-direct-attach-storage-for-poweredge-servers-owner-s-manual.pdf?language=en-us
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-35-SAS-MD24.glb
+  far: assets/Dell/DELL-DRIVE-35-SAS-MD24.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-35-SAS-MD24.front.webp
+    rear: assets/Dell/DELL-DRIVE-35-SAS-MD24.rear.webp
+    iso: assets/Dell/DELL-DRIVE-35-SAS-MD24.iso.webp
+    model_sha256: 256517b559588b601e6e93d738ce234f038e02907b4ebce7300bae0e744550d3
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}
