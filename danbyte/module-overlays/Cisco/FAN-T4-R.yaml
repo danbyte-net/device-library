@@ -33,6 +33,6 @@ model3d:
     front: assets/Cisco/FAN-T4-R.front.webp
     rear: assets/Cisco/FAN-T4-R.rear.webp
     iso: assets/Cisco/FAN-T4-R.iso.webp
-    model_sha256: 6eb74aae2fca9b10d570f5d773a487576abf252650abf8b5d2a5e13a70353749
+    model_sha256: 92eaf3d732ac02015ce48e719403dcb4469afd7a9af25fcce01015fba9b11054
   leds:
     STATUS: {source: module.status}

@@ -51,7 +51,7 @@ model3d:
     front: assets/Cisco/C9500-24Y4C.front.webp
     rear: assets/Cisco/C9500-24Y4C.rear.webp
     iso: assets/Cisco/C9500-24Y4C.iso.webp
-    model_sha256: 733b8cbdde1c000e06cfea07afe046c2a8b2d07b95909e9f63aecf8209c5037b
+    model_sha256: f9e56e055fef18f35a9091569e29f09ee9bf3b7cd6863dc3411a4fd936b12c1d
     modules: {PS-0: C9K-PWR-650WAC-R, PS-1: C9K-PWR-650WAC-R, FAN 0: C9K-T1-FANTRAY, FAN 1: C9K-T1-FANTRAY}
 
 # rack mounting (spec 1.11 section 8) from Cisco's install guide; middle / rear positions exist but have no published offsets (see REPORT)

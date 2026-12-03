@@ -27,7 +27,7 @@ model3d:
     front: assets/Cisco/PWR-C2-1025WAC.front.webp
     rear: assets/Cisco/PWR-C2-1025WAC.rear.webp
     iso: assets/Cisco/PWR-C2-1025WAC.iso.webp
-    model_sha256: a96ec96d1852b9b441539fe6ca21fcd3665b501a034ded4b09de40bc99cd55c1
+    model_sha256: b4d0813cd25ea0234bb5e865039ddb0c6240697d1ec7acf4609bbbd5df017f5a
   leds:
     AC_OK: {source: module.status}
     PS_OK: {source: module.status}

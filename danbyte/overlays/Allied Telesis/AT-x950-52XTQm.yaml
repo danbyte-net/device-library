@@ -49,10 +49,17 @@ model3d:
     front: assets/AlliedTelesis/AT-x950-52XTQm.front.webp
     rear: assets/AlliedTelesis/AT-x950-52XTQm.rear.webp
     iso: assets/AlliedTelesis/AT-x950-52XTQm.iso.webp
-    model_sha256: fd546a2008f4bc2b4367de2c74362d3f66c9db7fce52565a26936116979c9afe
+    model_sha256: 5b66cce75deb416aa293f235801c1f9dec6659a4332ccc8a33c0d75a109a91cf
     modules: {PSU A: AT-PWR600, PSU B: AT-PWR600, Fan A: AT-FAN05, Fan B: AT-FAN05}
   leds:
-    ID: {source: device.status}
+    ID_a: {source: device.stack_number, segment: a}
+    ID_b: {source: device.stack_number, segment: b}
+    ID_c: {source: device.stack_number, segment: c}
+    ID_d: {source: device.stack_number, segment: d}
+    ID_e: {source: device.stack_number, segment: e}
+    ID_f: {source: device.stack_number, segment: f}
+    ID_g: {source: device.stack_number, segment: g}
+    ID_dp: {source: none}
     SPEED_eth0: {source: none}
     port:*: {source: interface.oper_status}
 

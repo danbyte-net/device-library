@@ -32,9 +32,16 @@ model3d:
     front: assets/AlliedTelesis/AT-x530-28GSX.front.webp
     rear: assets/AlliedTelesis/AT-x530-28GSX.rear.webp
     iso: assets/AlliedTelesis/AT-x530-28GSX.iso.webp
-    model_sha256: 10694a86f7c9dbb5511414fa0659ac8f43f20a312148c0a4b79717d001990a1d
+    model_sha256: 8f3e8b214cd000a5f046eeb1e8525872c89a18382aebdafabb4dce4044762df3
   leds:
-    ID: {source: device.status}
+    ID_a: {source: device.stack_number, segment: a}
+    ID_b: {source: device.stack_number, segment: b}
+    ID_c: {source: device.stack_number, segment: c}
+    ID_d: {source: device.stack_number, segment: d}
+    ID_e: {source: device.stack_number, segment: e}
+    ID_f: {source: device.stack_number, segment: f}
+    ID_g: {source: device.stack_number, segment: g}
+    ID_dp: {source: none}
     port:*: {source: interface.oper_status}
 
 # rack_mount (spec 1.11): brackets supplied with the unit, no separate part number published; ears in

@@ -31,7 +31,7 @@ model3d:
     front: assets/SonicWall/NSA3600.front.webp
     rear: assets/SonicWall/NSA3600.rear.webp
     iso: assets/SonicWall/NSA3600.iso.webp
-    model_sha256: cd970a9ca473c88f0bbcb08a306c9f7f5310d7200b012b0f2360e9b820c70b4f
+    model_sha256: a430598daa3ef869be63b4b7b42cfe5222670106874494a5afc2e839e2390449
   leds:
     PWR: {source: device.status}
     TEST: {source: none}

@@ -73,7 +73,7 @@ model3d:
     front: assets/Cisco/C9500-40X.front.webp
     rear: assets/Cisco/C9500-40X.rear.webp
     iso: assets/Cisco/C9500-40X.iso.webp
-    model_sha256: e630e10ac813dabc65f8acac4b07912eb593e910c00cc63c2f2e73ecdaf4760d
+    model_sha256: 1bd0753a7d84574a47cf20984380a6958d511080cd7d2477607a27d06c8da87f
     modules:
       Network Module: C9500-NM-2Q
       PS-0: PWR-C4-950WAC-R

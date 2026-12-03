@@ -11,4 +11,4 @@ model3d: {file: assets/Generic/WALL-CABINET.kit.glb, far: assets/Generic/WALL-CA
 widths_mm: [600]
 depths_mm: [450, 350, 600]
 colours: {black: '#1b1c1e', grey: '#c9ccce'}
-comments: 'Generic wall cabinet, unbranded, 6-18U. Reference 12U 600 x 450 (ear plane y 70 mm, rail depth 300 mm, U1 at z 40 mm): rails, frame, side panel (whole and split), base:panel, roof variants with two brush entries, glass (tinted see-through) / perforated / solid door (whole and split), wall:bracket on the back.'
+comments: 'Generic wall cabinet, unbranded, 6-18U. Reference 12U 600 x 450 (ear plane y 70 mm, rail depth 300 mm, U1 at z 40 mm; frame clear of the units: bottom frame z 0-40, top frame z 581.4-621.4 on the post:top caps (top of U12 = z 573.4), roof top z 626.4 = 12U + 93 mm): rails, frame, side panel (whole and split), base:panel, roof variants with two brush entries, glass (tinted see-through) / perforated / solid door (whole and split), wall:bracket on the back.'

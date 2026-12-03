@@ -38,6 +38,6 @@ model3d:
     front: assets/Cisco/C9500-NM-8X.front.webp
     rear: assets/Cisco/C9500-NM-8X.rear.webp
     iso: assets/Cisco/C9500-NM-8X.iso.webp
-    model_sha256: 2b9be1139919433d3de6197e9d9bd46f3a871e1d3de30b27d610f96696a8d76d
+    model_sha256: d34c033ff16c941bd63aadf49bc0a7655ba60def6f4f14d76c2724df089174c3
   leds:
     port:*: {source: interface.oper_status}
