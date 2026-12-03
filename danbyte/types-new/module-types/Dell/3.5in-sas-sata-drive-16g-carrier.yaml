@@ -1,0 +1,4 @@
+---
+manufacturer: Dell
+model: 3.5in SAS/SATA drive, 16G carrier
+comments: 'Hot-plug 3.5-inch drive in the PowerEdge 16th-generation 3.5-inch drive carrier (orange release ring, honeycomb handle), SAS or SATA. Used in: R760xd2. Sled after the manual''s photos; the drive is the SFF-8301 3.5-inch size, its position behind the face and the sheet sizes are estimates. Dell: mixing drive carriers from other generations of PowerEdge servers is not supported.'

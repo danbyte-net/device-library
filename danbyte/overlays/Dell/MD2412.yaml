@@ -45,6 +45,66 @@ module-bays:
       description: EMM-B / Slot 2 (right seen from the rear)
       modules: [PowerVault MD2412 EMM]
       why: 'EMM bays (MD24OM fig. 2: "EMM 1 (EMM-A/Slot1)" left, "EMM 2 (EMM-B/Slot2)" right seen from the rear;'
+    - name: Drive 0
+      label: '0'
+      position: '0'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 1
+      label: '1'
+      position: '1'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 2
+      label: '2'
+      position: '2'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 3
+      label: '3'
+      position: '3'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 4
+      label: '4'
+      position: '4'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 5
+      label: '5'
+      position: '5'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 6
+      label: '6'
+      position: '6'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 7
+      label: '7'
+      position: '7'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 8
+      label: '8'
+      position: '8'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 9
+      label: '9'
+      position: '9'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 10
+      label: '10'
+      position: '10'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
+    - name: Drive 11
+      label: '11'
+      position: '11'
+      modules: ['3.5in SAS drive, PowerVault MD2412 carrier']
+      why: '''The MD2412 enclosures do not support SATA, SSD, NVMe, vSAS, or 2.5 in. drives''). Upstream has no drive bays'
 
 model3d:
   file: assets/Dell/MD2412.glb
@@ -57,37 +117,29 @@ model3d:
     ELEC_FAULT: {source: none}
     MEM_FAULT: {source: none}
     PCI_FAULT: {source: none}
-    D0_ACT: {source: none}
-    D0_STATUS: {source: none}
-    D1_ACT: {source: none}
-    D1_STATUS: {source: none}
-    D2_ACT: {source: none}
-    D2_STATUS: {source: none}
-    D3_ACT: {source: none}
-    D3_STATUS: {source: none}
-    D4_ACT: {source: none}
-    D4_STATUS: {source: none}
-    D5_ACT: {source: none}
-    D5_STATUS: {source: none}
-    D6_ACT: {source: none}
-    D6_STATUS: {source: none}
-    D7_ACT: {source: none}
-    D7_STATUS: {source: none}
-    D8_ACT: {source: none}
-    D8_STATUS: {source: none}
-    D9_ACT: {source: none}
-    D9_STATUS: {source: none}
-    D10_ACT: {source: none}
-    D10_STATUS: {source: none}
-    D11_ACT: {source: none}
-    D11_STATUS: {source: none}
     port:*: {source: interface.oper_status}
   renders:
     front: assets/Dell/MD2412.front.webp
     rear: assets/Dell/MD2412.rear.webp
     iso: assets/Dell/MD2412.iso.webp
-    model_sha256: b7bd9169bfff647c5825441a22bf3b9aa1b6d4430e0d31ad9b64d117b8de9c32
-    modules: {EMM1: PowerVault MD2412 EMM, EMM2: PowerVault MD2412 EMM, PSU A: 4H60R, PSU B: 4H60R}
+    model_sha256: c322e08e0af2cdeec7ed8786d48c9b82ea65181ffe4dfcc32c0df90e8ed84390
+    modules:
+      EMM1: PowerVault MD2412 EMM
+      EMM2: PowerVault MD2412 EMM
+      PSU A: 4H60R
+      PSU B: 4H60R
+      Drive 0: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 1: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 2: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 3: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 4: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 5: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 6: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 7: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 8: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 9: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 10: 3.5in SAS drive, PowerVault MD2412 carrier
+      Drive 11: 3.5in SAS drive, PowerVault MD2412 carrier
 
 # rack_mount (spec 1.11): MD24OM 'Installing rails' / 'Installing the enclosure': the rails are fixed to
 rack_mount:

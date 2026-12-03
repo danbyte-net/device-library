@@ -7,7 +7,7 @@ meta:
   module_kind: drive
   roles: [storage]
   family: PowerEdge
-  summary: 2.5-inch hot-plug SAS or SATA drive in the PowerEdge R760 2.5-inch drive carrier.
+  summary: 2.5-inch hot-plug SAS or SATA drive in the PowerEdge 16th-generation 2.5-inch drive carrier.
   links:
     - kind: install-guide
       title: Dell PowerEdge R760 Installation and Service Manual
@@ -21,7 +21,7 @@ model3d:
     front: assets/Dell/DELL-DRIVE-25-SAS-16G.front.webp
     rear: assets/Dell/DELL-DRIVE-25-SAS-16G.rear.webp
     iso: assets/Dell/DELL-DRIVE-25-SAS-16G.iso.webp
-    model_sha256: 6b9728aeb2dc571c90887a81f00040173d82333342091016444d296edf744d3b
+    model_sha256: 801cd22dd9c8ec211a6d24ad1da80eaa1484b7d5b04e0fe1edc28d0152ef9735
   leds:
     ACT: {source: none}
     STATUS: {source: module.status}

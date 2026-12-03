@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/2.5in-nvme-drive-15g-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerEdge
+  summary: 2.5-inch hot-plug NVMe (U.2) drive in the PowerEdge 15th-generation 2.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R750 Installation and Service Manual
+      url: https://dl.dell.com/topicspdf/poweredge-r750_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r750_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-25-NVME-15G.glb
+  far: assets/Dell/DELL-DRIVE-25-NVME-15G.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-25-NVME-15G.front.webp
+    rear: assets/Dell/DELL-DRIVE-25-NVME-15G.rear.webp
+    iso: assets/Dell/DELL-DRIVE-25-NVME-15G.iso.webp
+    model_sha256: 0ab8be8f60bdae789418f5a185174e78e5380b8dc0af503d63fcd41e0922c21c
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}

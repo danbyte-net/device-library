@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: dell-powervault
 name: Dell PowerVault
-version: 1.6.58
+version: 1.6.59
 license: CC-BY-4.0
 author: Christian Rose
 description: Dell PowerVault storage arrays and enclosures with their controllers, EMMs and power supplies.
@@ -13,6 +13,8 @@ types:
   device: [Dell/MD2412, Dell/ME5024]
   module:
     - Dell/4H60R
+    - Dell/DELL-DRIVE-25-SAS-ME5
+    - Dell/DELL-DRIVE-35-SAS-MD24
     - Dell/MD2412-EMM
     - Dell/ME5-CTRL-FC32-SFP
     - Dell/ME5-CTRL-ISCSI-10GBT

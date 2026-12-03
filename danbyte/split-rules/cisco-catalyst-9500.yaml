@@ -299,6 +299,10 @@ rules:
     pack: palo-alto-firewalls
   - match: "module/Dell/DELL-DRIVE-*"
     pack: dell-poweredge
+  - match: "module/Dell/DELL-DRIVE-*-MD24"
+    pack: dell-powervault
+  - match: "module/Dell/DELL-DRIVE-*-ME5"
+    pack: dell-powervault
   - match: "device/Allied Telesis/*"
     pack: allied-telesis-switches
   - match: "module/Allied Telesis/*"

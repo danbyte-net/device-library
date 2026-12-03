@@ -26,6 +26,87 @@ module-bays:
     modules: [DELL-PSU-14G-86MM-1100W]
   NUMA 0 - NDC slot 1:
     modules: [0FM487, R887V, 540-BBUR]
+  add:
+    - name: Drive 0
+      label: '0'
+      position: '0'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 1
+      label: '1'
+      position: '1'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 2
+      label: '2'
+      position: '2'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 3
+      label: '3'
+      position: '3'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 4
+      label: '4'
+      position: '4'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 5
+      label: '5'
+      position: '5'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 6
+      label: '6'
+      position: '6'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 7
+      label: '7'
+      position: '7'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 8
+      label: '8'
+      position: '8'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 9
+      label: '9'
+      position: '9'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 10
+      label: '10'
+      position: '10'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 11
+      label: '11'
+      position: '11'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 12
+      label: '12'
+      position: '12'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 13
+      label: '13'
+      position: '13'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 14
+      label: '14'
+      position: '14'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
+    - name: Drive 15
+      label: '15'
+      position: '15'
+      modules: ['2.5in SAS/SATA drive, 14G carrier']
+      why: SATA only (the R740 ISM lists no NVMe backplane)
 
 model3d:
   file: assets/Dell/R740.glb
@@ -54,49 +135,33 @@ model3d:
     IDRAC_DIRECT: {source: none}
     ID: {source: device.locate}
     ACT_iDRAC9: {source: none}
-    DRIVE0_ACT: {source: none}
-    DRIVE0_STATUS: {source: none}
-    DRIVE1_ACT: {source: none}
-    DRIVE1_STATUS: {source: none}
-    DRIVE2_ACT: {source: none}
-    DRIVE2_STATUS: {source: none}
-    DRIVE3_ACT: {source: none}
-    DRIVE3_STATUS: {source: none}
-    DRIVE4_ACT: {source: none}
-    DRIVE4_STATUS: {source: none}
-    DRIVE5_ACT: {source: none}
-    DRIVE5_STATUS: {source: none}
-    DRIVE6_ACT: {source: none}
-    DRIVE6_STATUS: {source: none}
-    DRIVE7_ACT: {source: none}
-    DRIVE7_STATUS: {source: none}
-    DRIVE8_ACT: {source: none}
-    DRIVE8_STATUS: {source: none}
-    DRIVE9_ACT: {source: none}
-    DRIVE9_STATUS: {source: none}
-    DRIVE10_ACT: {source: none}
-    DRIVE10_STATUS: {source: none}
-    DRIVE11_ACT: {source: none}
-    DRIVE11_STATUS: {source: none}
-    DRIVE12_ACT: {source: none}
-    DRIVE12_STATUS: {source: none}
-    DRIVE13_ACT: {source: none}
-    DRIVE13_STATUS: {source: none}
-    DRIVE14_ACT: {source: none}
-    DRIVE14_STATUS: {source: none}
-    DRIVE15_ACT: {source: none}
-    DRIVE15_STATUS: {source: none}
     port:*: {source: interface.oper_status}
   renders:
     front: assets/Dell/R740.front.webp
     rear: assets/Dell/R740.rear.webp
     iso: assets/Dell/R740.iso.webp
-    model_sha256: 6c41c59b6fc3eb96f3e86bd5209a333b4d9f6fd129dcb0929a053ac53036f029
+    model_sha256: 838592638f7bb15e4c332d2f4fb6d4e125a9f92031e0e8b9b857c50c6d85ecbc
     modules:
       PSU-1: DELL-PSU-14G-86MM-1100W
       PSU-2: DELL-PSU-14G-86MM-1100W
       NUMA 0 - NDC slot 1: R887V
       NUMA 0 - PCIe slot 1 - FH: XL710QDA2
+      Drive 0: 2.5in SAS/SATA drive, 14G carrier
+      Drive 1: 2.5in SAS/SATA drive, 14G carrier
+      Drive 2: 2.5in SAS/SATA drive, 14G carrier
+      Drive 3: 2.5in SAS/SATA drive, 14G carrier
+      Drive 4: 2.5in SAS/SATA drive, 14G carrier
+      Drive 5: 2.5in SAS/SATA drive, 14G carrier
+      Drive 6: 2.5in SAS/SATA drive, 14G carrier
+      Drive 7: 2.5in SAS/SATA drive, 14G carrier
+      Drive 8: 2.5in SAS/SATA drive, 14G carrier
+      Drive 9: 2.5in SAS/SATA drive, 14G carrier
+      Drive 10: 2.5in SAS/SATA drive, 14G carrier
+      Drive 11: 2.5in SAS/SATA drive, 14G carrier
+      Drive 12: 2.5in SAS/SATA drive, 14G carrier
+      Drive 13: 2.5in SAS/SATA drive, 14G carrier
+      Drive 14: 2.5in SAS/SATA drive, 14G carrier
+      Drive 15: 2.5in SAS/SATA drive, 14G carrier
 
 # rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at
 rack_mount:

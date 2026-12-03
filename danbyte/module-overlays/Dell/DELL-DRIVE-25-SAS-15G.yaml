@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/2.5in-sas-sata-drive-15g-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerEdge
+  summary: 2.5-inch hot-plug SAS or SATA drive in the PowerEdge 15th-generation 2.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R750 Installation and Service Manual
+      url: https://dl.dell.com/topicspdf/poweredge-r750_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r750_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-25-SAS-15G.glb
+  far: assets/Dell/DELL-DRIVE-25-SAS-15G.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-25-SAS-15G.front.webp
+    rear: assets/Dell/DELL-DRIVE-25-SAS-15G.rear.webp
+    iso: assets/Dell/DELL-DRIVE-25-SAS-15G.iso.webp
+    model_sha256: ca81afe78ec9a3a06ea3f5f4bcbd131f0f6a90f344f0d5f4110efef1e284e0f5
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}

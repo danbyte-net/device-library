@@ -1,0 +1,4 @@
+---
+manufacturer: Dell
+model: 2.5in NVMe drive, 14G carrier
+comments: 'Hot-plug 2.5-inch drive in the PowerEdge 14th-generation 2.5-inch drive carrier (bronze release ring, honeycomb handle, dark capacity label), NVMe (U.2). Used in: R7515, R940. Dell''s manuals show one 2.5-inch carrier per generation and name no separate NVMe carrier: same carrier model as the other 2.5-inch type of this generation. Sled after the manual''s photos; the drive is the SFF-8201 2.5-inch size, its position behind the face and the sheet sizes are estimates. Dell: mixing drive carriers from other generations of PowerEdge servers is not supported.'

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/2.5in-nvme-drive-14g-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerEdge
+  summary: 2.5-inch hot-plug NVMe (U.2) drive in the PowerEdge 14th-generation 2.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R940 Installation and Service Manual
+      url: https://dl.dell.com/topicspdf/poweredge-r940_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r940_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-25-NVME-14G.glb
+  far: assets/Dell/DELL-DRIVE-25-NVME-14G.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-25-NVME-14G.front.webp
+    rear: assets/Dell/DELL-DRIVE-25-NVME-14G.rear.webp
+    iso: assets/Dell/DELL-DRIVE-25-NVME-14G.iso.webp
+    model_sha256: 5f23f43a7cbfe1d56b27bdb5d3bd1ccd20313723e2e1db99d11fe0952efb6100
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}
