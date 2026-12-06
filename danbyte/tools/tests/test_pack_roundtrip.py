@@ -1,7 +1,7 @@
 """Every type converted from the cisco-catalyst-9500 pack merges back to the
 pack's own (edit-in-place) YAML: same interfaces, bays, power ports, model3d.
 
-The fixtures are the pack's YAML files as split (v1.6.59), copied unchanged."""
+The fixtures are the pack's YAML files as split (v1.6.66), copied unchanged."""
 import json
 
 import pytest
@@ -27,7 +27,7 @@ def test_type_merges_back_to_the_pack_file(kind, src):
     entry = repo.find(f"{kind}/{src.parent.name}/{src.stem}")
     assert entry.error is None
     merged = entry.merged(strict=True)
-    want = normalise(m.load_file(src))
+    want = normalise(m.load_file(src), kind)
     for key in ("interfaces", "module-bays", "power-ports", "console-ports", "power-outlets", "model3d",
                 "rack_mount"):
         assert merged.get(key) == want.get(key), key
@@ -86,7 +86,7 @@ def test_pack_lists_every_converted_entry():
         assert pack["version"] == src["version"], path
         for need in pack.get("requires", []):
             assert (REPO / "danbyte/packs" / need / "pack.yaml").is_file(), (path, need)
-        for kind, refs in pack["types"].items():
+        for kind, refs in pack.get("types", {}).items():
             listed.setdefault(kind, set()).update(r.split("/", 1)[1] for r in refs)
     assert len(ids) == len(list((REPO / "danbyte/packs").glob("*/pack.yaml")))
     # The source names its rack kits and types under either spelling.
@@ -103,3 +103,15 @@ def test_every_addition_says_why():
             if row["action"] in ("add", "remove"):
                 assert row.get("why"), (e.rel, row)
                 assert "no reason recorded" not in row["why"], (e.rel, row)
+
+
+def test_port_parts_are_the_packs():
+    # The library keeps the pack's port parts as the pack wrote them, and
+    # each model is the file its sha256 names.
+    from danbyte_lib import port_parts as pp
+
+    want = pp.parts_of(m.load_file(PACK_FIXTURE / pp.INDEX))
+    got = pp.parts_of(pp.load_index(pp.index_path(repo.danbyte)))
+    assert {p["name"]: p for p in got} == {p["name"]: p for p in want}
+    for p in got:
+        assert pp.sha256((repo.danbyte / p["file"]).read_bytes()) == p["sha256"], p["name"]

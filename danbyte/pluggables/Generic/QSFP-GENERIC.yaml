@@ -8,7 +8,7 @@ meta:
 
 name: QSFP-GENERIC
 kind: transceiver
-connector: mpo
+connector: mpo-12
 fits: [40gbase-x-qsfpp, 100gbase-x-qsfp28]
 parts: []
 comments: QSFP-family optical transceiver, pull tab (loop, grey), MPO receptacle with the cord anchor port:mpo.

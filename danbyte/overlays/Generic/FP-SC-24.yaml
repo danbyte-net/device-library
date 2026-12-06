@@ -8,6 +8,58 @@ meta:
   family: Generic panels
   summary: 1U fibre panel with 24 SC duplex couplers (48 fibres) in two rows of 12.
 
+front-ports:
+  '1': {type: sc-duplex}
+  '2': {type: sc-duplex}
+  '3': {type: sc-duplex}
+  '4': {type: sc-duplex}
+  '5': {type: sc-duplex}
+  '6': {type: sc-duplex}
+  '7': {type: sc-duplex}
+  '8': {type: sc-duplex}
+  '9': {type: sc-duplex}
+  '10': {type: sc-duplex}
+  '11': {type: sc-duplex}
+  '12': {type: sc-duplex}
+  '13': {type: sc-duplex}
+  '14': {type: sc-duplex}
+  '15': {type: sc-duplex}
+  '16': {type: sc-duplex}
+  '17': {type: sc-duplex}
+  '18': {type: sc-duplex}
+  '19': {type: sc-duplex}
+  '20': {type: sc-duplex}
+  '21': {type: sc-duplex}
+  '22': {type: sc-duplex}
+  '23': {type: sc-duplex}
+  '24': {type: sc-duplex}
+
+rear-ports:
+  Rear 1: {type: sc-duplex}
+  Rear 2: {type: sc-duplex}
+  Rear 3: {type: sc-duplex}
+  Rear 4: {type: sc-duplex}
+  Rear 5: {type: sc-duplex}
+  Rear 6: {type: sc-duplex}
+  Rear 7: {type: sc-duplex}
+  Rear 8: {type: sc-duplex}
+  Rear 9: {type: sc-duplex}
+  Rear 10: {type: sc-duplex}
+  Rear 11: {type: sc-duplex}
+  Rear 12: {type: sc-duplex}
+  Rear 13: {type: sc-duplex}
+  Rear 14: {type: sc-duplex}
+  Rear 15: {type: sc-duplex}
+  Rear 16: {type: sc-duplex}
+  Rear 17: {type: sc-duplex}
+  Rear 18: {type: sc-duplex}
+  Rear 19: {type: sc-duplex}
+  Rear 20: {type: sc-duplex}
+  Rear 21: {type: sc-duplex}
+  Rear 22: {type: sc-duplex}
+  Rear 23: {type: sc-duplex}
+  Rear 24: {type: sc-duplex}
+
 model3d:
   file: assets/Generic/FP-SC-24.glb
   far: assets/Generic/FP-SC-24.far.glb

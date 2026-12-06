@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-KS-SCS.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [fibre, cabling]
+  family: Generic modular
+  summary: SC simplex keystone coupler.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-KS-SCS.glb
+  far: assets/Generic/GEN-KS-SCS.far.glb
+  renders:
+    front: assets/Generic/GEN-KS-SCS.front.webp
+    rear: assets/Generic/GEN-KS-SCS.rear.webp
+    iso: assets/Generic/GEN-KS-SCS.iso.webp
+    model_sha256: b479b62b3b7a42269e72c9cf629867bb1c10e879eaaef2de27058a35d9cc2ac0

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schema/pluggable.schema.json
+format: danbyte-library/v1
+meta:
+  category: pluggable
+  roles: [fibre, cord]
+  family: Fibre connectors
+  summary: SC simplex fibre patch-cord end.
+
+name: SC-SIMPLEX
+kind: plug
+connector: sc
+fits: [sc, sc-upc, sc-apc]
+comments: 'SC simplex patch-cord end - one SC plug (9.0 x 7.4 mm grip housing, key on top, 2.5 mm ferrule; the SC-DUPLEX plug without the duplex clip), white boot, one 2.0 mm round jacket ending at the cable empty (+Z along the cable, +Y up). Origin is the mating (coupler) face. FIBRE and LC_BODY are recoloured by Danbyte (LC_BODY: the SC housing, same colour rule as the LC bodies).'
+cable: {profile: round, jacket_mm: 2.0, min_bend_mm: 30}
+model3d:
+  file: assets/Generic/SC-SIMPLEX.glb
+  renders:
+    front: assets/Generic/SC-SIMPLEX.front.webp
+    rear: assets/Generic/SC-SIMPLEX.rear.webp
+    iso: assets/Generic/SC-SIMPLEX.iso.webp
+    model_sha256: 64b35623214bfcf819148cdf79172e045368b0e69c4f4c2f01c680eb9ba02d98

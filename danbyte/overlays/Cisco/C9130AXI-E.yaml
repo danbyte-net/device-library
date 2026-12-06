@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Cisco/C9130AXI-E.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Catalyst 9130AX
+  summary: 'Indoor Wi-Fi 6 (802.11ax) access point with internal antennas: 8x8 5 GHz and 4x4 2.4 GHz radios, one 5G multigigabit PoE uplink, RJ-45 console and a USB 2.0 port.'
+  lifecycle:
+    end_of_sale: '2026-11-23'
+    end_of_security_updates: '2031-12-31'
+    source: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/meraki-wi-fi-6-indoor-access-points-eol.html
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 9130AX Series Access Points Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/nb-06-cat-9130-ser-ap-ds-cte-en.html
+    - kind: install-guide
+      title: Cisco Catalyst 9130AX Series Access Point Getting Started Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/9130ax/quick/guide/ap9130ax-getstart.html
+    - kind: install-guide
+      title: Access Point Mounting Instructions
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/mounting/guide/apmount.html
+    - kind: eol-notice
+      title: End-of-Sale and End-of-Life Announcement for the Cisco and Meraki Wi-Fi 6 Indoor Access Points (EOL15855, Amended)
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/meraki-wi-fi-6-indoor-access-points-eol.html
+  sources:
+    - https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/deployment-guide-c07-743490.html
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Cisco/C9130AXI-E.yaml
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+width_mm: 228
+height_mm: 228
+depth_mm: 52.8
+console-ports:
+  remove:
+    - name: usb
+      why: 'upstream''s console port ''usb'' (usb-mini-b) removed: it is the USB 2.0 host port on the side edge, not a console (9130AX getting started guide, ''Ports and Connectors'': ''USB 2.0 port'', 4.5 W); the opening is modelled, without an anchor mounting (REVIEW-41 1): modelled as delivered, without a bracket; the model''s origin is the plane of the four mounting feet''s tips. Brackets are separate parts (AIR-AP-BRACKET-1 by default, AIR-AP-BRACKET-2; Cisco, Access Point Mounting Instructions) meta (spec…'
+
+# model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
+model3d:
+  file: assets/Cisco/C9130AXI-E.glb
+  far: assets/Cisco/C9130AXI-E.far.glb
+  renders:
+    front: assets/Cisco/C9130AXI-E.front.webp
+    rear: assets/Cisco/C9130AXI-E.rear.webp
+    iso: assets/Cisco/C9130AXI-E.iso.webp
+    model_sha256: 691e3fa19af218f756d593fdf6d1dab107f87c2c68a2f0f0961d90fe0b12f59b
+  leds:
+    STATUS: {source: device.status}

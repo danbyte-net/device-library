@@ -1,0 +1,18 @@
+---
+manufacturer: Generic
+model: GEN-KS-SCS
+part_number: GEN-KS-SCS
+comments: Generic SC simplex keystone coupler, blue, straight through.
+front-ports:
+  - name: '{module}'
+    type: sc
+    positions: 1
+rear-ports:
+  - name: '{module}-R'
+    type: sc
+    positions: 1
+port-mappings:
+  - front_port: '{module}'
+    front_port_position: 1
+    rear_port: '{module}-R'
+    rear_port_position: 1

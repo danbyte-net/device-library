@@ -21,7 +21,7 @@ meta:
 
 name: SFP-25G-SR-S
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [25gbase-x-sfp28]
 parts: [SFP-25G-SR-S]
 standard: 25GBASE-SR

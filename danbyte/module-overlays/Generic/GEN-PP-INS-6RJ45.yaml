@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-PP-INS-6RJ45.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [copper, cabling]
+  family: Generic modular
+  summary: Patch panel insert with six Cat6A RJ45 jacks and rear punch-down.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-PP-INS-6RJ45.glb
+  far: assets/Generic/GEN-PP-INS-6RJ45.far.glb
+  renders:
+    front: assets/Generic/GEN-PP-INS-6RJ45.front.webp
+    rear: assets/Generic/GEN-PP-INS-6RJ45.rear.webp
+    iso: assets/Generic/GEN-PP-INS-6RJ45.iso.webp
+    model_sha256: 26a8a4135a392827abab23c3faec1e86566e69bb9415ab5cd5ac53d37c36a019

@@ -21,7 +21,7 @@ meta:
 
 name: QSFP-100G-SR4-S
 kind: transceiver
-connector: mpo
+connector: mpo-12
 fits: [100gbase-x-qsfp28]
 parts: [QSFP-100G-SR4-S]
 standard: 100GBASE-SR4

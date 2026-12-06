@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-PP-INS-BLANK.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [cabling]
+  family: Generic modular
+  summary: Blank insert plate.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-PP-INS-BLANK.glb
+  far: assets/Generic/GEN-PP-INS-BLANK.far.glb
+  renders:
+    front: assets/Generic/GEN-PP-INS-BLANK.front.webp
+    rear: assets/Generic/GEN-PP-INS-BLANK.rear.webp
+    iso: assets/Generic/GEN-PP-INS-BLANK.iso.webp
+    model_sha256: 1ed6ab0de1848bc9c5ab09601867fafa5a6089677db06aa9bb70f080529dcd3e

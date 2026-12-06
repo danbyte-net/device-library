@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../schema/port-parts.schema.json
+# Port parts: one model per kind of port, placed by Danbyte's generated models at every port of the types a part lists. Updated by `danbyte-lib split-pack` from a pack's port-parts/; the pack that ships them names them in port_parts:.
+version: 1
+parts:
+  - name: rj45
+    file: port-parts/rj45.glb
+    opening_mm: [14.1, 13.7]
+    depth_mm: 15.3
+    pitch_mm: [14.1, 13.7]
+    leds: []
+    port_types: [1000base-t, 100base-tx, 10gbase-t, 2.5gbase-t, 5gbase-t, 8p8c, 8p6c]
+    comments: 'Switch RJ45 jack (8P8C) with its one-piece chrome shield (flat shield front) and the latch notch up, rim on the face plane. Gang at pitch_mm: a second (lower) row is the same part turned 180 deg about the face normal (glTF Z), latch down. The jack carries no LEDs (port LEDs sit in the bezel above or below the bank). A dark closed cup behind the shield keeps the opening from being see-through. The plug''s mating anchor of the published jacks lies 1.8 mm behind the face and 0.09 mm above this origin (RJ45-PLUG seated there touches only the contact springs).'
+    sha256: e47b4b289b78808e384ee171e3826621a6362688890d45033dea47ff2884c8fb
+  - name: console-rj45
+    file: port-parts/console-rj45.glb
+    opening_mm: [14.1, 13.7]
+    depth_mm: 15.3
+    pitch_mm: [14.1, 13.7]
+    leds: []
+    port_types: [rj-45]
+    comments: 'RJ45 console port: the same switch RJ45 jack as rj45 (shield, latch notch up), its own file for console-port types.'
+    sha256: eca9f31ec94f00000777adbdfc8619baa03679da6af0e7980fd9e8b1d219a7ae
+  - name: sfp
+    file: port-parts/sfp.glb
+    opening_mm: [14.15, 9.5]
+    depth_mm: 56.3
+    pitch_mm: [14.24, 14.9]
+    leds: []
+    port_types: [1000base-x-sfp, 10gbase-x-sfpp, 25gbase-x-sfp28]
+    comments: 'SFP / SFP+ / SFP28 cage, open (no transceiver): 13.85 x 9.2 mm mouth, cage rim flush with the face, spring latch tab inside the mouth at its lower edge, closed tunnel 56 mm deep with the host connector at 49.2 mm. Gang at pitch_mm: the lower row of a two-row bank is this part turned 180 deg about the face normal (latch toward the gap between the rows). A transceiver part from this pack seats with its port anchor 0.7 mm behind the face (as in the published modules, whose cage rim stands 0.7 mm in front of the anchor).'
+    sha256: b171f603f61f84a0f477d459862420e4cf8dad0144ddcfab7addb2e5e0d2e0a6
+  - name: qsfp
+    file: port-parts/qsfp.glb
+    opening_mm: [19.3, 9.3]
+    depth_mm: 58.3
+    pitch_mm: [24.35, 15.07]
+    leds: []
+    port_types: [40gbase-x-qsfpp, 100gbase-x-qsfp28]
+    comments: 'QSFP+ / QSFP28 cage, open (no transceiver): 19.0 x 9.0 mm mouth, cage rim flush with the face, closed tunnel 58 mm deep with a 19-contact host connector at 55 mm. No latch tab modelled.'
+    sha256: f76a10022ae5362c6ed70d836ea94881c0bfdfdca7f3cc7108e8174252763f64
+  - name: lc-duplex
+    file: port-parts/lc-duplex.glb
+    opening_mm: [13.8, 9.8]
+    depth_mm: 21
+    pitch_mm: [14, 12]
+    leds: []
+    port_types: [lc-duplex, lc-apc-duplex]
+    comments: 'LC duplex adapter (coupler), aqua: two LC bores 6.25 mm apart (latch slots up) with ceramic split sleeves and a dark stop at mid length; the flange (1 mm) and collar stand in front of the face (collar end 4.5 mm proud), the body runs 21 mm behind. Dust cap = node cover:cap (both bores, one piece, black): hide it when a plug is seated. Stands 8.12 mm in front of the face.'
+    sha256: da7765d1c395e83049d5aa6f9d16816c864f7b8d5dd79a5239c0617dc9058dc6
+  - name: sc-duplex
+    file: port-parts/sc-duplex.glb
+    opening_mm: [25.6, 10.2]
+    depth_mm: 21
+    pitch_mm: [31, 17.2]
+    leds: []
+    port_types: [sc-duplex]
+    comments: 'SC duplex adapter (coupler), blue, horizontal: two SC bores 12.7 mm apart (key slots up) with ceramic split sleeves; flange and collar in front of the face (collar end 4.5 mm proud), body 21 mm behind. Dust cap = node cover:cap (both bores, one piece): hide it when a plug is seated. Stands 8.12 mm in front of the face.'
+    sha256: e30244a8daa275a73618c4eb425874f2a10bfdd0f9f69aa15b88a17f7e95a305
+  - name: lc
+    file: port-parts/lc.glb
+    opening_mm: [6.6, 9.8]
+    depth_mm: 21
+    pitch_mm: [7, 12]
+    leds: []
+    port_types: [lc, lc-pc, lc-upc, lc-apc]
+    comments: 'LC simplex adapter (coupler), aqua: one LC bore (latch slot up) with a ceramic split sleeve; half the LC duplex footprint, so two sit in one duplex pitch (sizes estimated). Collar end 4.5 mm proud, body 21 mm behind. Dust cap = node cover:cap: hide it when a plug is seated. Stands 8.12 mm in front of the face.'
+    sha256: db2e93da09fdd8c9354578981085e14042771d9a7624c9f28dbd1553035d8ecc
+  - name: sc
+    file: port-parts/sc.glb
+    opening_mm: [13.8, 9.8]
+    depth_mm: 21
+    pitch_mm: [14, 12]
+    leds: []
+    port_types: [sc, sc-pc, sc-upc, sc-apc]
+    comments: 'SC simplex adapter (coupler), blue: one SC bore (key slot up) with a ceramic split sleeve, in the LC duplex footprint (the SC simplex panel cut-out). Collar end 4.5 mm proud, body 21 mm behind. Dust cap = node cover:cap: hide it when a plug is seated. Stands 8.12 mm in front of the face.'
+    sha256: eda81460146e70685ed2fe423999c9639a4dc54adaf4171ac0dfdb1b06c18022
+  - name: mpo
+    file: port-parts/mpo.glb
+    opening_mm: [15.8, 10.4]
+    depth_mm: 21
+    pitch_mm: [30, 14]
+    leds: []
+    port_types: [mpo-12, mpo-8]
+    comments: 'MPO adapter (coupler), aqua: one 12.6 x 7.7 mm bore with the key slot up and a dark stop at mid length; collar end 4.5 mm proud, body 21 mm behind. Dust cap = node cover:cap: hide it when a plug is seated. Vertical pitch estimated. Stands 8.12 mm in front of the face.'
+    sha256: 221deccdd30f94e1738bbe2b4ea5649f950647d8f3c3a5e0f8d61761285f22cc
+  - name: keystone
+    file: port-parts/keystone.glb
+    opening_mm: [16.9, 21.3]
+    depth_mm: 1.6
+    pitch_mm: [17, 41]
+    leds: []
+    port_types: []
+    comments: 'Empty keystone opening: a closed 1 mm frame through a 1.6 mm plate round the 14.9 x 19.3 mm keystone cut-out (estimated), open by design (a keystone module closes it; its outer face sits 0.4 mm in front of the face, origin of the module = bottom centre of that face). The frame''s back face is the ledge the module''s latch hook and lip catch on. No port type of its own: the keystone module carries the port types.'
+    sha256: 138d44005274f8745f57b3c75acdfe6d8e8484d1f945c18cb910749b84c5313c
+  - name: 110-punch
+    file: port-parts/110-punch.glb
+    opening_mm: [12, 11]
+    depth_mm: 7.2
+    pitch_mm: [16, 36.1]
+    leds: []
+    port_types: [110-punch]
+    comments: '110 punch-down block, one position (8 conductors: two rows of four IDC slots), slot face on the face plane, 7.2 mm deep, closed. For rear ports of type 110-punch.'
+    sha256: 6c4780e27246358cd051606e8ea32cfd5982719c74069994002f2763b6c7ce6c
+  - name: usb-a
+    file: port-parts/usb-a.glb
+    opening_mm: [13.1, 5.72]
+    depth_mm: 9.6
+    pitch_mm: [15.5, 8]
+    leds: []
+    port_types: [usb-a]
+    comments: 'USB-A receptacle (USB 2.0: 12.5 x 5.12 mm opening, black tongue against the top with four contacts below it; tongue thickness / position and contact layout estimated), steel shell with a 0.3 mm lip in front of the face, closed at 9.3 mm. Pitch estimated. Stands 0.3 mm in front of the face.'
+    sha256: 0a09444ddd6ae3196d0e49663b8b179c4c7b09a56306610629f86d739158a1be
+  - name: usb-c
+    file: port-parts/usb-c.glb
+    opening_mm: [8.94, 3.26]
+    depth_mm: 7.3
+    pitch_mm: [12, 7]
+    leds: []
+    port_types: [usb-c]
+    comments: 'USB-C receptacle: steel shell 8.94 x 3.26 mm with full-round ends (the cut), its end flush with the face, inside 8.34 x 2.56 mm (estimated), centre tongue 6.7 x 0.7 mm with 12 contacts a side (tongue position estimated), closed at 7 mm (estimated). Pitch estimated.'
+    sha256: 869e4475f0b01e9d5a5b377b0fff474e7d34554a0cbf3e294b466b13457bdd56
+  - name: iec-c14
+    file: port-parts/iec-c14.glb
+    opening_mm: [25.6, 17.6]
+    depth_mm: 12.8
+    pitch_mm: [30, 22]
+    leds: []
+    port_types: [iec-60320-c14]
+    comments: 'IEC 60320 C14 inlet (power port): 24 x 16 mm recess, earth side up (chamfered corners), 12 mm deep, three blade pins (L and N below, earth above) starting 4 mm behind the face; takes a C13 cord connector. Shell flush with the face. Pitch estimated.'
+    sha256: 187c426c78f06308e50305278624cf4f760e25c23ffa93042a6b9c994946109f
+  - name: iec-c20
+    file: port-parts/iec-c20.glb
+    opening_mm: [30.6, 22.6]
+    depth_mm: 16.8
+    pitch_mm: [36, 27]
+    leds: []
+    port_types: [iec-60320-c20]
+    comments: 'IEC 60320 C20 inlet (power port): 29 x 21 mm recess with rounded corners, 16 mm deep (depth estimated), three horizontal blade pins (L and N below, earth above); takes a C19 cord connector. Shell flush with the face. Pitch estimated.'
+    sha256: 91a70461be60003bda23937099a98c3ea20aed47b7c8afffffee9d7b7ceb138b
+  - name: iec-c13
+    file: port-parts/iec-c13.glb
+    opening_mm: [29.1, 21.1]
+    depth_mm: 10.8
+    pitch_mm: [40, 23.1]
+    leds: []
+    port_types: [iec-60320-c13]
+    comments: 'IEC 60320 C13 outlet (power outlet): C13-shaped socket insert (earth side up) with three contact holes, its face 2 mm behind the face, in a 27.5 x 19.5 x 10 mm pocket that takes the C14 plug''s shroud. Shell flush with the face. Horizontal pitch as a 1U PDU; vertical pitch estimated.'
+    sha256: c04857e0293c204276dda4c87caad2b5e7654a53b3b50bb56f3fc02f5615b59e

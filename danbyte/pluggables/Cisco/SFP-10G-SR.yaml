@@ -21,7 +21,7 @@ meta:
 
 name: SFP-10G-SR
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [10gbase-x-sfpp]
 parts: [SFP-10G-SR, SFP-10G-SR-S, SFP-10G-SR-X]
 standard: 10GBASE-SR

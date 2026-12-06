@@ -1,0 +1,10 @@
+---
+manufacturer: Generic
+model: GEN-SW-NM-2C
+part_number: GEN-SW-NM-2C
+comments: Generic port module with two 100G QSFP28 ports.
+interfaces:
+  - name: Ethernet{module}/1
+    type: 100gbase-x-qsfp28
+  - name: Ethernet{module}/2
+    type: 100gbase-x-qsfp28

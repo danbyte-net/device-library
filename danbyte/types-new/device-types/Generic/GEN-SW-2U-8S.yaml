@@ -1,0 +1,37 @@
+---
+manufacturer: Generic
+model: GEN-SW-2U-8S
+slug: generic-gen-sw-2u-8s
+part_number: GEN-SW-2U-8S
+u_height: 2
+is_full_depth: false
+comments: 'Generic 2U modular switch: eight port-module slots in two rows of four (Slot 1 to 4 top row, 5 to 8 bottom row, front), two hot-swap PSU bays at the rear (PSU 1, PSU 2), four fixed rear fans, RJ45 console and RJ45 management port mgmt0, system and locate LEDs. Rack ears fitted (front position). Unbranded, generic sizes.'
+airflow: front-to-rear
+console-ports:
+  - name: console
+    type: rj-45
+module-bays:
+  - name: Slot 1
+    position: '1'
+  - name: Slot 2
+    position: '2'
+  - name: Slot 3
+    position: '3'
+  - name: Slot 4
+    position: '4'
+  - name: Slot 5
+    position: '5'
+  - name: Slot 6
+    position: '6'
+  - name: Slot 7
+    position: '7'
+  - name: Slot 8
+    position: '8'
+  - name: PSU 1
+    position: '1'
+  - name: PSU 2
+    position: '2'
+interfaces:
+  - name: mgmt0
+    type: 1000base-t
+    mgmt_only: true

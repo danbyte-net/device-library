@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../schema/pluggable.schema.json
+format: danbyte-library/v1
+meta:
+  category: pluggable
+  roles: [fibre, cord]
+  family: Fibre connectors
+  summary: LC simplex fibre patch-cord end.
+
+name: LC-SIMPLEX
+kind: plug
+connector: lc
+fits: [lc, lc-upc, lc-apc]
+comments: LC simplex patch-cord end - one LC plug (4.45 mm housing, 1.25 mm ferrule, latch lever on top resting on the simplex rear body; the LC-DUPLEX plug without the duplex clip), white ribbed boot, one 2.0 mm round jacket ending at the cable empty (+Z along the cable, +Y up). Origin is the mating (receptacle) face. FIBRE and LC_BODY are recoloured by Danbyte.
+cable: {profile: round, jacket_mm: 2.0, min_bend_mm: 30}
+model3d:
+  file: assets/Generic/LC-SIMPLEX.glb
+  renders:
+    front: assets/Generic/LC-SIMPLEX.front.webp
+    rear: assets/Generic/LC-SIMPLEX.rear.webp
+    iso: assets/Generic/LC-SIMPLEX.iso.webp
+    model_sha256: 2058b4f1e0da5b23abee1586af300656117fc2a6ffebbcf1f08a954265d17740

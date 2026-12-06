@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: generic-modular
+name: Generic modular
+version: 1.6.66
+license: CC-BY-4.0
+author: Christian Rose
+description: Unbranded modular gear - patch panels with fibre and copper inserts and cassettes, keystone panels with their keystones, and modular switches with their port modules and power supply.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors, port-parts]
+types:
+  device:
+    - Generic/GEN-KS-1U-24
+    - Generic/GEN-KS-2U-48
+    - Generic/GEN-PP-1U-3S
+    - Generic/GEN-PP-1U-4S
+    - Generic/GEN-SW-1U-4S
+    - Generic/GEN-SW-2U-8S
+  module:
+    - Generic/GEN-KS-BLANK
+    - Generic/GEN-KS-LCD
+    - Generic/GEN-KS-RJ45
+    - Generic/GEN-KS-SCS
+    - Generic/GEN-PP-CAS-12LC-1MPO
+    - Generic/GEN-PP-CAS-24LC-2MPO
+    - Generic/GEN-PP-INS-2MPO12
+    - Generic/GEN-PP-INS-6LCD
+    - Generic/GEN-PP-INS-6RJ45
+    - Generic/GEN-PP-INS-6SCD
+    - Generic/GEN-PP-INS-BLANK
+    - Generic/GEN-SW-NM-12T
+    - Generic/GEN-SW-NM-12X
+    - Generic/GEN-SW-NM-2C
+    - Generic/GEN-SW-NM-4Y
+    - Generic/GEN-SW-NM-6T
+    - Generic/GEN-SW-NM-6X
+    - Generic/GEN-SW-NM-8T
+    - Generic/GEN-SW-NM-8X
+    - Generic/GEN-SW-NM-BLANK
+    - Generic/GEN-SW-PSU-AC

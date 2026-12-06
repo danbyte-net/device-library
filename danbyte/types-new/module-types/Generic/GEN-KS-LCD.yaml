@@ -1,0 +1,18 @@
+---
+manufacturer: Generic
+model: GEN-KS-LCD
+part_number: GEN-KS-LCD
+comments: Generic LC duplex keystone coupler, aqua, straight through (one duplex front port on one duplex rear port).
+front-ports:
+  - name: '{module}'
+    type: lc
+    positions: 1
+rear-ports:
+  - name: '{module}-R'
+    type: lc
+    positions: 1
+port-mappings:
+  - front_port: '{module}'
+    front_port_position: 1
+    rear_port: '{module}-R'
+    rear_port_position: 1

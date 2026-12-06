@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Cisco/C9136I-E.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Catalyst 9136
+  summary: 'Indoor Wi-Fi 6E (802.11ax) access point with internal antennas: 4x4 6 GHz, 8x8 5 GHz and 4x4 2.4 GHz radios, two 5G multigigabit PoE uplinks (802.3bt), RJ-45 console and a USB 2.0 port.'
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 9136 Series Access Points Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/nb-06-cat9136-access-point-ds-cte-en.html
+    - kind: install-guide
+      title: Cisco Catalyst 9136 Series Access Point Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/c9136i/install-guide/b-hig-9136i.html
+    - kind: install-guide
+      title: Access Point Mounting Instructions
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/mounting/guide/apmount.html
+  sources:
+    - https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9136-series-access-points/cat9136-series-ap-deployment-guide.html
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Cisco/C9136I-E.yaml
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+width_mm: 251
+height_mm: 251
+depth_mm: 60
+console-ports:
+  remove:
+    - name: usb
+      why: 'upstream''s console port ''usb'' (usb-mini-b) removed: it is the USB 2.0 host port on the side edge, not a console (9136 hardware installation guide, figure 2 ''Connectors and Ports'': ''USB 2.0 port'' on the side edge); the opening is modelled, without an anchor mounting (REVIEW-41 1): modelled as delivered, without a bracket; the model''s origin is the plane of the four mounting feet''s tips. Brackets are separate parts (AIR-AP-BRACKET-1 by default, AIR-AP-BRACKET-2; Cisco, Access Point Mounting…'
+
+# model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
+model3d:
+  file: assets/Cisco/C9136I-E.glb
+  far: assets/Cisco/C9136I-E.far.glb
+  renders:
+    front: assets/Cisco/C9136I-E.front.webp
+    rear: assets/Cisco/C9136I-E.rear.webp
+    iso: assets/Cisco/C9136I-E.iso.webp
+    model_sha256: 5476424612b9597499518c27205520f26822dbac045faae4897da6002d6acfe7
+  leds:
+    STATUS: {source: device.status}

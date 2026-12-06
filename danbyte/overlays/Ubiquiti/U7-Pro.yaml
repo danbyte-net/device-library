@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Ubiquiti/U7-Pro.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: UniFi U7
+  summary: 'Ceiling or wall Wi-Fi 7 (802.11be) access point with internal antennas: tri radio, 2x2 each on 2.4, 5 and 6 GHz, one 2.5 GbE PoE+ uplink.'
+  links:
+    - kind: product-page
+      title: Access Point U7 Pro tech specs
+      url: https://techspecs.ui.com/unifi/wifi/u7-pro
+    - kind: product-page
+      title: Access Point U7 Pro (UI Store)
+      url: https://store.ui.com/us/en/products/u7-pro
+    - kind: install-guide
+      title: Access Point U7 Pro quick start guide
+      url: https://dl.ui.com/qig/u7-pro/
+  sources:
+    - https://help.ui.com/hc/en-us/articles/1500001268521-Ubiquiti-s-Vintage-and-Legacy-Products
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/U7-Pro.yaml
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front):
+width_mm: 206
+height_mm: 206
+depth_mm: 46
+interfaces:
+  remove:
+    - name: Wlan 3
+      why: 'upstream''s ''Wlan 3'' (ieee802.11ax) removed: Ubiquiti publishes three radios (''Tri-radio 2.4 / 5 / 6'
+  Wlan 0: {type: ieee802.11be}
+  Wlan 1: {type: ieee802.11be}
+
+# model3d (spec section 8; REVIEW-41 3: one status light ring, no locate LED in Ubiquiti's documents)
+model3d:
+  file: assets/Ubiquiti/U7-Pro.glb
+  far: assets/Ubiquiti/U7-Pro.far.glb
+  renders:
+    front: assets/Ubiquiti/U7-Pro.front.webp
+    rear: assets/Ubiquiti/U7-Pro.rear.webp
+    iso: assets/Ubiquiti/U7-Pro.iso.webp
+    model_sha256: db873fc204bdae4195a5a7e69eb9dc0e5782a9fed529e81b8914f85967a77ffa
+  leds:
+    STATUS: {source: device.status}

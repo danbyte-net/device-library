@@ -1,0 +1,68 @@
+---
+manufacturer: Generic
+model: GEN-PP-INS-6RJ45
+part_number: GEN-PP-INS-6RJ45
+comments: Generic modular patch panel insert with six Cat6A RJ45 jacks, 110 punch-down on the rear.
+front-ports:
+  - name: '{module}-1'
+    type: 8p8c
+    positions: 1
+  - name: '{module}-2'
+    type: 8p8c
+    positions: 1
+  - name: '{module}-3'
+    type: 8p8c
+    positions: 1
+  - name: '{module}-4'
+    type: 8p8c
+    positions: 1
+  - name: '{module}-5'
+    type: 8p8c
+    positions: 1
+  - name: '{module}-6'
+    type: 8p8c
+    positions: 1
+rear-ports:
+  - name: '{module}-1-R'
+    type: 110-punch
+    positions: 1
+  - name: '{module}-2-R'
+    type: 110-punch
+    positions: 1
+  - name: '{module}-3-R'
+    type: 110-punch
+    positions: 1
+  - name: '{module}-4-R'
+    type: 110-punch
+    positions: 1
+  - name: '{module}-5-R'
+    type: 110-punch
+    positions: 1
+  - name: '{module}-6-R'
+    type: 110-punch
+    positions: 1
+port-mappings:
+  - front_port: '{module}-1'
+    front_port_position: 1
+    rear_port: '{module}-1-R'
+    rear_port_position: 1
+  - front_port: '{module}-2'
+    front_port_position: 1
+    rear_port: '{module}-2-R'
+    rear_port_position: 1
+  - front_port: '{module}-3'
+    front_port_position: 1
+    rear_port: '{module}-3-R'
+    rear_port_position: 1
+  - front_port: '{module}-4'
+    front_port_position: 1
+    rear_port: '{module}-4-R'
+    rear_port_position: 1
+  - front_port: '{module}-5'
+    front_port_position: 1
+    rear_port: '{module}-5-R'
+    rear_port_position: 1
+  - front_port: '{module}-6'
+    front_port_position: 1
+    rear_port: '{module}-6-R'
+    rear_port_position: 1

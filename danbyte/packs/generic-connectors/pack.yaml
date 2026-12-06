@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: generic-connectors
 name: Generic connectors
-version: 1.6.59
+version: 1.6.66
 license: CC-BY-4.0
 author: Christian Rose
 description: The plugs drawn at cabled ports - RJ45, LC, MPO, IEC power - and generic SFP and QSFP bodies.
@@ -16,9 +16,11 @@ types:
     - Generic/IEC-C19
     - Generic/IEC-C20
     - Generic/LC-DUPLEX
+    - Generic/LC-SIMPLEX
     - Generic/MPO-12
     - Generic/QSFP-GENERIC
     - Generic/RJ45-PLUG
     - Generic/SC-DUPLEX
+    - Generic/SC-SIMPLEX
     - Generic/SFP-GENERIC
     - Generic/ST-SIMPLEX

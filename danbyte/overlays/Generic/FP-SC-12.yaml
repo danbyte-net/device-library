@@ -8,6 +8,34 @@ meta:
   family: Generic panels
   summary: 1U fibre panel with 12 SC duplex couplers (24 fibres).
 
+front-ports:
+  '1': {type: sc-duplex}
+  '2': {type: sc-duplex}
+  '3': {type: sc-duplex}
+  '4': {type: sc-duplex}
+  '5': {type: sc-duplex}
+  '6': {type: sc-duplex}
+  '7': {type: sc-duplex}
+  '8': {type: sc-duplex}
+  '9': {type: sc-duplex}
+  '10': {type: sc-duplex}
+  '11': {type: sc-duplex}
+  '12': {type: sc-duplex}
+
+rear-ports:
+  Rear 1: {type: sc-duplex}
+  Rear 2: {type: sc-duplex}
+  Rear 3: {type: sc-duplex}
+  Rear 4: {type: sc-duplex}
+  Rear 5: {type: sc-duplex}
+  Rear 6: {type: sc-duplex}
+  Rear 7: {type: sc-duplex}
+  Rear 8: {type: sc-duplex}
+  Rear 9: {type: sc-duplex}
+  Rear 10: {type: sc-duplex}
+  Rear 11: {type: sc-duplex}
+  Rear 12: {type: sc-duplex}
+
 model3d:
   file: assets/Generic/FP-SC-12.glb
   far: assets/Generic/FP-SC-12.far.glb

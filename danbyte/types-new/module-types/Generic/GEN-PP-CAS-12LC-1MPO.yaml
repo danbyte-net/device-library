@@ -1,0 +1,95 @@
+---
+manufacturer: Generic
+model: GEN-PP-CAS-12LC-1MPO
+part_number: GEN-PP-CAS-12LC-1MPO
+comments: 'Generic MPO breakout cassette: six LC duplex adapters on the front (12 fibres, one front port per fibre) on the 12 positions of one MPO-12 coupler on the rear.'
+front-ports:
+  - name: '{module}-1'
+    type: lc
+    positions: 1
+  - name: '{module}-2'
+    type: lc
+    positions: 1
+  - name: '{module}-3'
+    type: lc
+    positions: 1
+  - name: '{module}-4'
+    type: lc
+    positions: 1
+  - name: '{module}-5'
+    type: lc
+    positions: 1
+  - name: '{module}-6'
+    type: lc
+    positions: 1
+  - name: '{module}-7'
+    type: lc
+    positions: 1
+  - name: '{module}-8'
+    type: lc
+    positions: 1
+  - name: '{module}-9'
+    type: lc
+    positions: 1
+  - name: '{module}-10'
+    type: lc
+    positions: 1
+  - name: '{module}-11'
+    type: lc
+    positions: 1
+  - name: '{module}-12'
+    type: lc
+    positions: 1
+rear-ports:
+  - name: '{module}-MPO'
+    type: mpo
+    positions: 12
+port-mappings:
+  - front_port: '{module}-1'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 1
+  - front_port: '{module}-2'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 2
+  - front_port: '{module}-3'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 3
+  - front_port: '{module}-4'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 4
+  - front_port: '{module}-5'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 5
+  - front_port: '{module}-6'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 6
+  - front_port: '{module}-7'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 7
+  - front_port: '{module}-8'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 8
+  - front_port: '{module}-9'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 9
+  - front_port: '{module}-10'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 10
+  - front_port: '{module}-11'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 11
+  - front_port: '{module}-12'
+    front_port_position: 1
+    rear_port: '{module}-MPO'
+    rear_port_position: 12

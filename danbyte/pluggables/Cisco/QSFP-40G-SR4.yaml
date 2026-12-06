@@ -21,7 +21,7 @@ meta:
 
 name: QSFP-40G-SR4
 kind: transceiver
-connector: mpo
+connector: mpo-12
 fits: [40gbase-x-qsfpp]
 parts: [QSFP-40G-SR4, QSFP-40G-SR4-S]
 standard: 40GBASE-SR4

@@ -28,7 +28,7 @@ meta:
 
 name: SFP-10G-ZR
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [10gbase-x-sfpp]
 parts: [SFP-10G-ZR, SFP-10G-ZR-S]
 standard: 10GBASE-ZR

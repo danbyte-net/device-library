@@ -1,0 +1,30 @@
+---
+manufacturer: Generic
+model: GEN-SW-NM-12T
+part_number: GEN-SW-NM-12T
+comments: Generic port module with twelve 1G RJ45 ports.
+interfaces:
+  - name: Ethernet{module}/1
+    type: 1000base-t
+  - name: Ethernet{module}/2
+    type: 1000base-t
+  - name: Ethernet{module}/3
+    type: 1000base-t
+  - name: Ethernet{module}/4
+    type: 1000base-t
+  - name: Ethernet{module}/5
+    type: 1000base-t
+  - name: Ethernet{module}/6
+    type: 1000base-t
+  - name: Ethernet{module}/7
+    type: 1000base-t
+  - name: Ethernet{module}/8
+    type: 1000base-t
+  - name: Ethernet{module}/9
+    type: 1000base-t
+  - name: Ethernet{module}/10
+    type: 1000base-t
+  - name: Ethernet{module}/11
+    type: 1000base-t
+  - name: Ethernet{module}/12
+    type: 1000base-t

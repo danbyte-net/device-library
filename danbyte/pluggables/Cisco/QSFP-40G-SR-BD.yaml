@@ -21,7 +21,7 @@ meta:
 
 name: QSFP-40G-SR-BD
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [40gbase-x-qsfpp]
 parts: [QSFP-40G-SR-BD]
 standard: 40GBASE-SR-BiDi

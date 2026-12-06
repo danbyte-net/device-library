@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/HPE/Aruba-AP-303H.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Aruba 303H Series
+  summary: 'Wall-plate Wi-Fi 5 access point: 2x2 802.11ac and 802.11n radios, Bluetooth LE, a PoE gigabit uplink and pass-through jack on the back, three local gigabit ports (one PoE out), 48 V DC jack.'
+  links:
+    - kind: datasheet
+      title: HPE Aruba Networking 303H Series Unified Hospitality Access Points QuickSpecs
+      url: https://www.hpe.com/psnow/doc/a00000675enw
+    - kind: install-guide
+      title: Aruba 303H Series Installation Guide
+      url: https://arubanetworking.hpe.com/techdocs/hardware/aps/ap303h/ig/AP-303H_Install_Guide_EN.pdf
+    - kind: install-guide
+      title: Aruba AP-303H Startup Guide
+      url: https://arubanetworking.hpe.com/techdocs/hardware/aps/ap303h/sug/AP-303H_Startup_Guide_EN.pdf
+    - kind: support
+      title: 'HPE Aruba Networking hardware documentation: AP-303H'
+      url: https://arubanetworking.hpe.com/techdocs/hardware/DocumentationPortal/Content/ArubaTopics/APs/ap-303h.htm
+  sources:
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/HPE/Aruba-AP-303H.yaml
+    - https://fccid.io/Q9DAPINH303/External-Photos/External-Photos-3252183
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = contact plane to the front face):
+width_mm: 86
+height_mm: 150
+depth_mm: 32.7
+
+# upstream's data sheet link is withdrawn (it redirects to https://www.hpe.com/psnow/doc/a00059878enw,
+comments: '[HPE Aruba Networking 303H Series Unified Hospitality Access Points QuickSpecs](https://www.hpe.com/psnow/doc/a00000675enw)'
+port-mappings:
+  - {front_port: E0/PT, front_port_position: 1, rear_port: PT, rear_port_position: 1}
+
+interfaces:
+  E0:
+    poe_type: type2-ieee802.3at
+    why: E0 = the uplink jack on the back (IG fig 2, printed E0), PoE powered
+
+front-ports:
+  add:
+    - name: E0/PT
+      type: 8p8c
+      positions: 1
+      why: 'pass-through (REVIEW-41 answer 3; IG p4 ''pass-through ports (PT and E0/PT)'', QS p4): passive, the jack'
+
+rear-ports:
+  add:
+    - name: PT
+      type: 8p8c
+      positions: 1
+      why: 'pass-through (REVIEW-41 answer 3; IG p4 ''pass-through ports (PT and E0/PT)'', QS p4): the jack printed PT on the back (IG fig 2), wired straight to E0/PT on the bottom; the rear half of the passive front port + rear port pair'
+
+# model3d (spec section 8; REVIEW-41 3: System Status = led:STATUS; PoE-PSE and Radio status LEDs on the
+model3d:
+  file: assets/HPE/AP-303H.glb
+  far: assets/HPE/AP-303H.far.glb
+  renders:
+    front: assets/HPE/AP-303H.front.webp
+    rear: assets/HPE/AP-303H.rear.webp
+    iso: assets/HPE/AP-303H.iso.webp
+    model_sha256: 9de354380d57d61f4f251b624a59bf0f8d6174db30c370a1c4f25cbf97aa354e
+  leds:
+    STATUS: {source: device.status}
+    PSE: {source: none}
+    RADIO: {source: none}
+    SPEED_E1: {source: none}
+    SPEED_E2: {source: none}
+    SPEED_E3: {source: none}
+    port:*: {source: interface.oper_status}

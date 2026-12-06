@@ -40,6 +40,6 @@ model3d:
     front: assets/Cisco/C3850-NM-8-10G.front.webp
     rear: assets/Cisco/C3850-NM-8-10G.rear.webp
     iso: assets/Cisco/C3850-NM-8-10G.iso.webp
-    model_sha256: 86b8dee2f7b411eb9eea51218ba3649b78f31c45a35c0fd75be353a83d97915e
+    model_sha256: c9bd5b05eb03be30b36bd570f58b58ba8cc76dafafa8ed425e21fe1708f164b2
   leds:
     port:*: {source: interface.oper_status}

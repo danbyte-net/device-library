@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-SW-PSU-AC.yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: Generic modular
+  summary: Hot-swap AC power supply with C14 inlet and a status LED.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-SW-PSU-AC.glb
+  far: assets/Generic/GEN-SW-PSU-AC.far.glb
+  renders:
+    front: assets/Generic/GEN-SW-PSU-AC.front.webp
+    rear: assets/Generic/GEN-SW-PSU-AC.rear.webp
+    iso: assets/Generic/GEN-SW-PSU-AC.iso.webp
+    model_sha256: 275149f44640c4743633d92831bee220fea7157f4609885c245eba43f6e43ea9
+  leds:
+    STATUS: {source: module.status}

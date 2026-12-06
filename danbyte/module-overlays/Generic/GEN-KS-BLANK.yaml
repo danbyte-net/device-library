@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-KS-BLANK.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [cabling]
+  family: Generic modular
+  summary: Blank keystone insert.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-KS-BLANK.glb
+  far: assets/Generic/GEN-KS-BLANK.far.glb
+  renders:
+    front: assets/Generic/GEN-KS-BLANK.front.webp
+    rear: assets/Generic/GEN-KS-BLANK.rear.webp
+    iso: assets/Generic/GEN-KS-BLANK.iso.webp
+    model_sha256: 5f3d0596a608483eedd95cdeafe57c5d9640a64f9dec864cbd45f2349ed22a60
