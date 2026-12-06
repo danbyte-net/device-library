@@ -13,10 +13,11 @@ upstream sync always merges cleanly.
 | `types-new/` | Complete types upstream doesn't have yet. |
 | `pluggables/` | Transceivers, plugs and cords: what they fit and how they look. |
 | `racks/kits/`, `racks/types/` | Rack kits (the parts a rack is built from) and rack types. |
-| `packs/<pack>/pack.yaml` | A pack: a named, versioned set of the entries above that Danbyte installs together. It may `requires:` other packs, and an entry may be in more than one pack. |
+| `packs/<pack>/pack.yaml` | A pack: a named, versioned set of the entries above that Danbyte installs together. It may `requires:` other packs, and an entry may be in more than one pack. `port_parts:` names the port parts it ships. |
 | `bundles/<id>/bundle.yaml` | A bundle: several packs as one download. No entries of its own; it must include what its packs require. |
 | `split-rules/<source>.yaml` | For a pack made in the 3D workflow's working folder: which library packs its entries go into, and the reasons and meta its YAML doesn't carry. |
 | `assets/<Vendor>/` | The 3D models (`.glb`, `.far.glb`) and rendered photos the entries name. Plain git, no LFS. |
+| `port-parts/` | Port parts: one small `.glb` per kind of port (RJ45 jack, SFP cage, LC adapter…) and their `index.yaml`. Danbyte's generated models place one at every port of the types a part lists. `split-pack` updates them by name from a pack; the `port-parts` pack ships them, and the switch and panel packs require it. |
 | `schema/` | JSON Schema for every file kind, and for the website catalog. |
 | `docs/` | `reference/` is generated from the schemas; `website.md` is the catalog contract. |
 | `tools/` | `danbyte-lib`, the command-line tool. |

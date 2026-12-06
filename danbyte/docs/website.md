@@ -19,7 +19,7 @@ danbyte-lib build-catalog --out site-data
 | `vendors.json` | `{format, generated, vendors[]}`, per vendor: count, count per category, families, how many have 3D. |
 | `items/<vendor-slug>/<slug>.json` | One per entry: the row plus the full merged record (`record`) and the library's additions (`additions`). For the detail page. |
 | `items/<vendor-slug>/<slug>.yaml` | The same entry's **definition file** (the row's `definition`): the merged record as YAML, the file Danbyte's device type import reads. Offer it as the "definition" download. |
-| `packs.json` | `{format, generated, packs[]}`: every pack and bundle (`kind`) with its `description`, the packs it `requires` or `includes`, its zip, size and checksum. |
+| `packs.json` | `{format, generated, packs[]}`: every pack and bundle (`kind`) with its `description`, the packs it `requires` or `includes`, its zip, size and checksum. `counts` gives entries per kind, and `port-part` for a pack that ships port parts; that pack (`port-parts`) also lists their names in `port_parts`. |
 | `packs/<id>-<version>.zip` | **The file a user downloads to install a pack in Danbyte.** |
 | `assets/<Vendor>/…` | The models (`.glb`, `.far.glb`) and photos (`.front` / `.rear` / `.iso.webp`) the rows name. |
 
@@ -68,6 +68,10 @@ reads** and refuse a newer major.
   kit comes most easily with its pack.
 - A pack may list others in `requires` (a switch pack needs the connectors its cabled ports
   show). Offer those with the download: "Also install: Generic connectors".
+- **Port parts** (`port-parts`) is a pack with no entries: the small port models (RJ45 jacks, SFP
+  cages, fibre adapters, IEC inlets…) Danbyte's generated models place at each port. The switch
+  and panel packs require it; show it with the others as "Port parts - 16 port models", not as
+  catalog entries.
 - Each pack row in `packs.json` has `size` and `sha256`. The zip is built deterministically, so the
   checksum only changes when the pack does. Show the pack's `license` and `author` beside the
   download.

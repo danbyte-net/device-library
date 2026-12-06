@@ -48,6 +48,8 @@ BUDGETS = {
     "cord": {"full": (2_000, 200 * 1024)},
     "rack-part": {"full": (5_000, 8 * MB)},
     "rack-kit": {"full": (20_000, 8 * MB), "far": (2_000, 1 * MB)},
+    # Drawn once per port: Danbyte warns past 3,000 triangles (api.port_parts).
+    "port-part": {"full": (3_000, 1 * MB)},
 }
 #: Danbyte refuses any glb over this (api.model_3d).
 HARD_MAX = 25 * MB

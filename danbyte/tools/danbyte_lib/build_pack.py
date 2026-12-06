@@ -10,6 +10,8 @@ pack import reads a folder of complete files::
     rack-kits/<Vendor>/<NAME>/kit.yaml
     rack-types/<Vendor>/<NAME>.yaml
     models/<Vendor>/...            (every model and photo the files name)
+    port-parts/index.yaml          (the parts its pack.yaml names in port_parts:)
+    port-parts/<name>.glb
 
 A bundle (``danbyte/bundles/<id>/bundle.yaml``) becomes one zip with a
 ``bundle.yaml`` and each included pack as such a folder under ``packs/``.
@@ -27,6 +29,7 @@ import zipfile
 from pathlib import Path
 
 from . import merge as m
+from . import port_parts as pp
 from . import yamlio
 from .repo import Repo
 
@@ -39,7 +42,7 @@ LAYOUT = {
     "rack-type": ("rack-types", "rack"),
 }
 #: pack.yaml keys that are the library's own, not the pack's.
-LIBRARY_KEYS = ("format", "types")
+LIBRARY_KEYS = ("format", "types", "port_parts")
 #: A fixed time for every file, so the zip's bytes depend on its content only.
 STAMP = (2020, 1, 1, 0, 0, 0)
 
@@ -81,7 +84,7 @@ def _models(doc) -> set[str]:
 
 def pack_files(repo: Repo, pack_id: str) -> tuple[dict[str, bytes], dict]:
     """The pack's files by pack-relative path, and its facts
-    (``{id, name, version, license, author, counts}``)."""
+    (``{id, name, version, license, author, counts, port_parts}``)."""
     data = pack_doc(repo, pack_id)
     problems: list[str] = []
     files: dict[str, bytes] = {}
@@ -122,6 +125,13 @@ def pack_files(repo: Repo, pack_id: str) -> tuple[dict[str, bytes], dict]:
             problems.append(f"{rel}: named by the pack but not in danbyte/assets/")
             continue
         files[rel] = src.read_bytes()
+    names = [str(x) for x in data.get("port_parts") or []]
+    if names:
+        parts, blobs, errors = pp.select(repo.danbyte, names)
+        problems += errors
+        files.update(blobs)
+        files[pp.INDEX] = pp.dump_index(parts).encode("utf-8")
+        counts["port-part"] = len(parts)
     if problems:
         raise PackBuildError(problems)
     manifest = {k: v for k, v in data.items() if k not in LIBRARY_KEYS}
@@ -132,6 +142,7 @@ def pack_files(repo: Repo, pack_id: str) -> tuple[dict[str, bytes], dict]:
     facts["description"] = str(data.get("description") or "")
     facts["requires"] = [str(x) for x in data.get("requires") or []]
     facts["counts"] = counts
+    facts["port_parts"] = names
     return files, facts
 
 

@@ -496,6 +496,11 @@
         "color": {
           "type": "string"
         },
+        "positions": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Positions on the front port (NetBox's current form; its link to a rear port is a `port-mappings` row)."
+        },
         "rear_port": {
           "type": "string"
         },
@@ -1184,6 +1189,64 @@
           "enum": [
             "cisco-stackpower"
           ]
+        },
+        "front-port": {
+          "description": "`lc-duplex`, `lc-apc-duplex`, `sc-duplex`: a duplex coupler as one port of two fibres; `mpo-8` … `mpo-24`: an MPO adapter by its fibre count. Danbyte's panel connector types (they pre-fill the port's fibre count and pick its port part); NetBox has only simplex LC / SC and one `mpo`.",
+          "enum": [
+            "lc-duplex",
+            "lc-apc-duplex",
+            "sc-duplex",
+            "mpo-8",
+            "mpo-12",
+            "mpo-16",
+            "mpo-24"
+          ]
+        },
+        "rear-port": {
+          "description": "`lc-duplex`, `lc-apc-duplex`, `sc-duplex`: a duplex coupler as one port of two fibres; `mpo-8` … `mpo-24`: an MPO adapter by its fibre count. Danbyte's panel connector types (they pre-fill the port's fibre count and pick its port part); NetBox has only simplex LC / SC and one `mpo`.",
+          "enum": [
+            "lc-duplex",
+            "lc-apc-duplex",
+            "sc-duplex",
+            "mpo-8",
+            "mpo-12",
+            "mpo-16",
+            "mpo-24"
+          ]
+        }
+      }
+    },
+    "portMappings": {
+      "description": "NetBox's `port-mappings`: which front port position is wired to which rear port position. Replaces upstream's list whole.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "front_port",
+          "front_port_position",
+          "rear_port",
+          "rear_port_position"
+        ],
+        "properties": {
+          "front_port": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "front_port_position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rear_port": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "rear_port_position": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       }
     }

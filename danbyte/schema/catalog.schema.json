@@ -621,7 +621,7 @@
               },
               "counts": {
                 "type": "object",
-                "description": "Entries per kind (device, module, pluggable, rack-kit, rack-type).",
+                "description": "Entries per kind (device, module, pluggable, rack-kit, rack-type), and `port-part`: the port parts it ships.",
                 "additionalProperties": {
                   "type": "integer"
                 }
@@ -662,6 +662,13 @@
                   "type": "string"
                 },
                 "description": "For a bundle: the ids of the packs in it, in install order. Empty for a pack."
+              },
+              "port_parts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "For a pack that ships port parts (the `port-parts` pack): their names. Port parts are not catalog entries; Danbyte's generated models place one at every port of the types a part lists. Left out when it ships none."
               }
             }
           }

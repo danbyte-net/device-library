@@ -2,3 +2,4 @@
 danbyte/assets/**/*.glb binary
 danbyte/assets/**/*.webp binary
 danbyte/assets/**/*.png binary
+danbyte/port-parts/*.glb binary
