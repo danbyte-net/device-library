@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-SW-NM-2C.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [access, uplink]
+  family: Generic modular
+  summary: Port module with two 100G QSFP28 ports.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-SW-NM-2C.glb
+  far: assets/Generic/GEN-SW-NM-2C.far.glb
+  renders:
+    front: assets/Generic/GEN-SW-NM-2C.front.webp
+    rear: assets/Generic/GEN-SW-NM-2C.rear.webp
+    iso: assets/Generic/GEN-SW-NM-2C.iso.webp
+    model_sha256: b6688183a963ac59b0cfed4cf539902edef94ccd6adee090aa5ed4ec8ff7c8de
+  leds:
+    port:*: {source: interface.oper_status}

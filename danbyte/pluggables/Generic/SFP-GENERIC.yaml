@@ -8,7 +8,7 @@ meta:
 
 name: SFP-GENERIC
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [1000base-x-sfp, 10gbase-x-sfpp, 25gbase-x-sfp28]
 parts: []
 comments: SFP-family optical transceiver, bail closed (colour code grey), LC duplex receptacle with the cord anchor port:lc (TX left, RX right, seen from the front).

@@ -1,0 +1,18 @@
+---
+manufacturer: Generic
+model: GEN-KS-RJ45
+part_number: GEN-KS-RJ45
+comments: 'Generic Cat6A RJ45 keystone jack: 8p8c on the front, 110 punch-down on the rear.'
+front-ports:
+  - name: '{module}'
+    type: 8p8c
+    positions: 1
+rear-ports:
+  - name: '{module}-R'
+    type: 110-punch
+    positions: 1
+port-mappings:
+  - front_port: '{module}'
+    front_port_position: 1
+    rear_port: '{module}-R'
+    rear_port_position: 1

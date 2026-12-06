@@ -204,6 +204,7 @@ Type: list of mapping
 | `label` | string |  |  |
 | `type` | string |  |  |
 | `color` | string |  |  |
+| `positions` | integer (1–…) |  | Positions on the front port (NetBox's current form; its link to a rear port is a `port-mappings` row). |
 | `rear_port` | string |  |  |
 | `rear_port_position` | integer (1–…) |  |  |
 | `description` | string |  |  |
@@ -560,3 +561,11 @@ Port types Danbyte reads that NetBox doesn't list yet, by component class. A mer
 | Key | Type | Required | Description |
 |---|---|---|---|
 | `power-port` | one of `cisco-stackpower` |  | `cisco-stackpower`: a Cisco StackPower receptacle (Catalyst 9300 / 9300X). It carries power between stack members, so it is a power port, not an interface. |
+| `front-port` | one of `lc-duplex`, `lc-apc-duplex`, `sc-duplex`, `mpo-8`, `mpo-12`, `mpo-16`, `mpo-24` |  | `lc-duplex`, `lc-apc-duplex`, `sc-duplex`: a duplex coupler as one port of two fibres; `mpo-8` … `mpo-24`: an MPO adapter by its fibre count. Danbyte's panel connector types (they pre-fill the port's fibre count and pick its port part); NetBox has only simplex LC / SC and one `mpo`. |
+| `rear-port` | one of `lc-duplex`, `lc-apc-duplex`, `sc-duplex`, `mpo-8`, `mpo-12`, `mpo-16`, `mpo-24` |  | `lc-duplex`, `lc-apc-duplex`, `sc-duplex`: a duplex coupler as one port of two fibres; `mpo-8` … `mpo-24`: an MPO adapter by its fibre count. Danbyte's panel connector types (they pre-fill the port's fibre count and pick its port part); NetBox has only simplex LC / SC and one `mpo`. |
+
+### portMappings
+
+NetBox's `port-mappings`: which front port position is wired to which rear port position. Replaces upstream's list whole.
+
+Type: list of mapping

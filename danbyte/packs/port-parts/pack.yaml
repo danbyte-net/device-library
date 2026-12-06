@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: port-parts
+name: Port parts
+version: 1.6.66
+license: CC-BY-4.0
+author: Christian Rose
+description: The ports Danbyte's generated models draw - RJ45 and console jacks, SFP and QSFP cages, LC, SC and MPO adapters, keystone openings, 110 punch-down, USB, and IEC inlets and outlets.
+blender: 5.3
+spec: 1.15
+port_parts:
+  - rj45
+  - console-rj45
+  - sfp
+  - qsfp
+  - lc-duplex
+  - sc-duplex
+  - lc
+  - sc
+  - mpo
+  - keystone
+  - 110-punch
+  - usb-a
+  - usb-c
+  - iec-c14
+  - iec-c20
+  - iec-c13

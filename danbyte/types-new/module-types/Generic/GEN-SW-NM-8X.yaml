@@ -1,0 +1,22 @@
+---
+manufacturer: Generic
+model: GEN-SW-NM-8X
+part_number: GEN-SW-NM-8X
+comments: Generic port module with eight 10G SFP+ ports.
+interfaces:
+  - name: Ethernet{module}/1
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/2
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/3
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/4
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/5
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/6
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/7
+    type: 10gbase-x-sfpp
+  - name: Ethernet{module}/8
+    type: 10gbase-x-sfpp

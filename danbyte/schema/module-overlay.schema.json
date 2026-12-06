@@ -83,6 +83,9 @@
     "interfaces": {
       "$ref": "common.schema.json#/$defs/interfaceSection"
     },
+    "port-mappings": {
+      "$ref": "common.schema.json#/$defs/portMappings"
+    },
     "front-ports": {
       "$ref": "common.schema.json#/$defs/frontPortSection"
     },

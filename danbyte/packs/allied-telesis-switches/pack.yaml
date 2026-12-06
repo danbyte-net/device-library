@@ -2,13 +2,13 @@
 format: danbyte-library/v1
 id: allied-telesis-switches
 name: Allied Telesis switches
-version: 1.6.59
+version: 1.6.66
 license: CC-BY-4.0
 author: Christian Rose
 description: Allied Telesis x530 and x950 switches with their power supplies and fans.
 blender: 5.3
 spec: 1.15
-requires: [generic-connectors]
+requires: [generic-connectors, port-parts]
 types:
   device: [Allied Telesis/AT-x530-28GSX, Allied Telesis/AT-x530L-28GPX, Allied Telesis/AT-x950-52XTQm]
   module: [Allied Telesis/AT-FAN05, Allied Telesis/AT-PWR600]

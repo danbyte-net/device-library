@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-PP-INS-6LCD.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [fibre, cabling]
+  family: Generic modular
+  summary: Patch panel insert with six LC duplex adapters.
+
+front-ports:
+  '{module}-1': {type: lc-duplex}
+  '{module}-2': {type: lc-duplex}
+  '{module}-3': {type: lc-duplex}
+  '{module}-4': {type: lc-duplex}
+  '{module}-5': {type: lc-duplex}
+  '{module}-6': {type: lc-duplex}
+
+rear-ports:
+  '{module}-1-R': {type: lc-duplex}
+  '{module}-2-R': {type: lc-duplex}
+  '{module}-3-R': {type: lc-duplex}
+  '{module}-4-R': {type: lc-duplex}
+  '{module}-5-R': {type: lc-duplex}
+  '{module}-6-R': {type: lc-duplex}
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-PP-INS-6LCD.glb
+  far: assets/Generic/GEN-PP-INS-6LCD.far.glb
+  renders:
+    front: assets/Generic/GEN-PP-INS-6LCD.front.webp
+    rear: assets/Generic/GEN-PP-INS-6LCD.rear.webp
+    iso: assets/Generic/GEN-PP-INS-6LCD.iso.webp
+    model_sha256: cb26b3d900451899aab071ec0e4aff49300b85a9b77463128a9ed915267cf1ec

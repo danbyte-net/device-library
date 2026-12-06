@@ -1,0 +1,8 @@
+---
+manufacturer: Generic
+model: GEN-SW-PSU-AC
+part_number: GEN-SW-PSU-AC
+comments: 'Generic hot-swap AC power supply for the generic modular switch: C14 inlet, status LED, pull handle, release latch.'
+power-ports:
+  - name: PS{module}
+    type: iec-60320-c14

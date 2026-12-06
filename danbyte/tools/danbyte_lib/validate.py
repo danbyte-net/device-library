@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import glb as g
 from . import merge as m
+from . import port_parts as pp
 from . import schemas
 from .repo import KIND_DIRS, KIND_SCHEMAS, TYPES_NEW, Entry, Repo
 
@@ -232,6 +233,35 @@ class Validator:
             for ref in refs:
                 if isinstance(ref, str) and not self.repo.entry_path(kind, ref).is_file():
                     r.errors.append(f"types.{kind}: {ref} is not in danbyte/{KIND_DIRS[kind]}/")
+        if data.get("port_parts"):
+            try:
+                have = {str(p.get("name")) for p in pp.parts_of(pp.load_index(pp.index_path(self.repo.danbyte)))}
+            except Exception:  # reported by port_parts()
+                have = set()
+            for name in data.get("port_parts") or []:
+                if str(name) not in have:
+                    r.errors.append(f"port_parts: {name} is not in danbyte/{pp.INDEX}")
+        return r
+
+    def port_parts(self) -> Result:
+        """``danbyte/port-parts/index.yaml`` and its models."""
+        path = pp.index_path(self.repo.danbyte)
+        r = Result(self.repo.rel(path) if path.is_file() else f"danbyte/{pp.INDEX}")
+        try:
+            doc = pp.load_index(path)
+        except Exception as exc:  # yaml errors carry the line
+            r.errors.append(f"not valid YAML: {exc}")
+            return r
+        if not doc:
+            if (self.repo.danbyte / pp.FOLDER).is_dir():
+                r.errors.append("danbyte/port-parts/ has no index.yaml")
+            return r
+        v = schemas.validator(self.schema_dir, pp.SCHEMA)
+        r.errors += [f"schema: {x}" for x in schemas.messages(v, doc)]
+        if self.assets:
+            errors, warnings = pp.problems(doc, self.repo.danbyte)
+            r.errors += errors
+            r.warnings += warnings
         return r
 
     def bundle(self, path: Path, data: dict | None, err: str | None) -> Result:
@@ -315,6 +345,10 @@ class Validator:
             elif kind == "bundle":
                 if path.is_file():
                     self._bundles.append(path)
+            elif kind == "port-parts":
+                self._port_parts = True
+                # The packs that ship them name them.
+                packs += [p for p, d, _e in repo.packs() if (d or {}).get("port_parts")]
             elif kind in ("types-new", "upstream", "asset"):
                 if kind == "types-new" and path.is_file() and path.suffix in (".yaml", ".yml"):
                     bases.append(path)
@@ -325,12 +359,13 @@ class Validator:
                         entries[e.rel] = e
                     if kind == "asset" and rel[len("danbyte/"):] in _asset_refs(e.data):
                         entries[e.rel] = e
-        return list(entries.values()), packs, bases, False
+        return list(entries.values()), list(dict.fromkeys(packs)), bases, False
 
     def run(self, paths: list[str] | None = None) -> list[Result]:
         everything = not paths
         entries, packs, bases = [], [], []
         self._bundles: list[Path] = []
+        self._port_parts = False
         if paths:
             entries, packs, bases, everything = self.select(paths)
         if everything:
@@ -344,6 +379,10 @@ class Validator:
         bundles = list(bd) if everything else self._bundles
         out += [self.bundle(p, *bd.get(p, (None, "missing"))) for p in bundles]
         out += [self.base(b) for b in bases]
+        if everything or self._port_parts:
+            r = self.port_parts()
+            if r.errors or r.warnings or (self.repo.danbyte / pp.INDEX).is_file():
+                out.append(r)
         return out
 
 

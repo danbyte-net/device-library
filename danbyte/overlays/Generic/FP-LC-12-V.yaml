@@ -8,6 +8,34 @@ meta:
   family: Generic panels
   summary: 1U fibre panel with 12 vertical LC duplex couplers (24 fibres).
 
+front-ports:
+  '1': {type: lc-duplex}
+  '2': {type: lc-duplex}
+  '3': {type: lc-duplex}
+  '4': {type: lc-duplex}
+  '5': {type: lc-duplex}
+  '6': {type: lc-duplex}
+  '7': {type: lc-duplex}
+  '8': {type: lc-duplex}
+  '9': {type: lc-duplex}
+  '10': {type: lc-duplex}
+  '11': {type: lc-duplex}
+  '12': {type: lc-duplex}
+
+rear-ports:
+  Rear 1: {type: lc-duplex}
+  Rear 2: {type: lc-duplex}
+  Rear 3: {type: lc-duplex}
+  Rear 4: {type: lc-duplex}
+  Rear 5: {type: lc-duplex}
+  Rear 6: {type: lc-duplex}
+  Rear 7: {type: lc-duplex}
+  Rear 8: {type: lc-duplex}
+  Rear 9: {type: lc-duplex}
+  Rear 10: {type: lc-duplex}
+  Rear 11: {type: lc-duplex}
+  Rear 12: {type: lc-duplex}
+
 model3d:
   file: assets/Generic/FP-LC-12-V.glb
   far: assets/Generic/FP-LC-12-V.far.glb

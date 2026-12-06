@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-SW-NM-8T.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [access, uplink]
+  family: Generic modular
+  summary: Port module with eight 1G RJ45 ports.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-SW-NM-8T.glb
+  far: assets/Generic/GEN-SW-NM-8T.far.glb
+  renders:
+    front: assets/Generic/GEN-SW-NM-8T.front.webp
+    rear: assets/Generic/GEN-SW-NM-8T.rear.webp
+    iso: assets/Generic/GEN-SW-NM-8T.iso.webp
+    model_sha256: 0564dd44a8bd3f99fd66c4c87307c4042ddd69b51439ed536460c8a17c2c5b2e
+  leds:
+    port:*: {source: interface.oper_status}

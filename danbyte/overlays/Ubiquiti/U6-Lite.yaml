@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Ubiquiti/U6-Lite.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: UniFi U6
+  summary: 'Ceiling or wall Wi-Fi 6 access point with internal antennas: dual radio, 2x2 5 GHz (802.11ax) and 2x2 2.4 GHz (802.11n), one GbE PoE uplink.'
+  links:
+    - kind: datasheet
+      title: Access Point U6 Lite data sheet
+      url: https://dl.ui.com/ds/u6-lite_ds.pdf
+    - kind: product-page
+      title: Access Point U6 Lite tech specs
+      url: https://techspecs.ui.com/unifi/wifi/u6-lite
+    - kind: product-page
+      title: Access Point U6 Lite (UI Store)
+      url: https://store.ui.com/us/en/products/u6-lite
+    - kind: install-guide
+      title: Access Point U6 Lite quick start guide
+      url: https://dl.ui.com/qig/u6-lite/
+  sources:
+    - https://help.ui.com/hc/en-us/articles/1500001268521-Ubiquiti-s-Vintage-and-Legacy-Products
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/U6-Lite.yaml
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front):
+width_mm: 160
+height_mm: 160
+depth_mm: 33
+interfaces:
+  wlan0: {type: ieee802.11n}
+
+# model3d (spec section 8; REVIEW-41 3: one status light ring, no locate LED in Ubiquiti's documents)
+model3d:
+  file: assets/Ubiquiti/U6-Lite.glb
+  far: assets/Ubiquiti/U6-Lite.far.glb
+  renders:
+    front: assets/Ubiquiti/U6-Lite.front.webp
+    rear: assets/Ubiquiti/U6-Lite.rear.webp
+    iso: assets/Ubiquiti/U6-Lite.iso.webp
+    model_sha256: e28137878d79cde083939d39a7992974128093e722c5002e4b1bad4a1d378174
+  leds:
+    STATUS: {source: device.status}

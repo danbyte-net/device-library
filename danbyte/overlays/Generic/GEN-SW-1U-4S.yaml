@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Generic/GEN-SW-1U-4S.yaml
+meta:
+  category: switch
+  roles: [access, distribution]
+  family: Generic modular
+  summary: 1U modular switch with four port-module slots, two PSU bays and fixed management ports.
+
+module-bays:
+  Slot 1:
+    modules:
+      - GEN-SW-NM-8T
+      - GEN-SW-NM-8X
+      - GEN-SW-NM-4Y
+      - GEN-SW-NM-2C
+      - GEN-SW-NM-BLANK
+      - GEN-SW-NM-6T
+      - GEN-SW-NM-12T
+      - GEN-SW-NM-6X
+      - GEN-SW-NM-12X
+    why: REVIEW-40 port-module slots (front, left to right) and PSU bays (rear, PSU 1 left seen from the rear)
+  Slot 2:
+    modules:
+      - GEN-SW-NM-8T
+      - GEN-SW-NM-8X
+      - GEN-SW-NM-4Y
+      - GEN-SW-NM-2C
+      - GEN-SW-NM-BLANK
+      - GEN-SW-NM-6T
+      - GEN-SW-NM-12T
+      - GEN-SW-NM-6X
+      - GEN-SW-NM-12X
+  Slot 3:
+    modules:
+      - GEN-SW-NM-8T
+      - GEN-SW-NM-8X
+      - GEN-SW-NM-4Y
+      - GEN-SW-NM-2C
+      - GEN-SW-NM-BLANK
+      - GEN-SW-NM-6T
+      - GEN-SW-NM-12T
+      - GEN-SW-NM-6X
+      - GEN-SW-NM-12X
+  Slot 4:
+    modules:
+      - GEN-SW-NM-8T
+      - GEN-SW-NM-8X
+      - GEN-SW-NM-4Y
+      - GEN-SW-NM-2C
+      - GEN-SW-NM-BLANK
+      - GEN-SW-NM-6T
+      - GEN-SW-NM-12T
+      - GEN-SW-NM-6X
+      - GEN-SW-NM-12X
+  PSU 1:
+    modules: [GEN-SW-PSU-AC]
+  PSU 2:
+    modules: [GEN-SW-PSU-AC]
+
+# model3d (spec section 8); the photos show Slot 1 GEN-SW-NM-8T, Slot 2 GEN-SW-NM-8X, Slot 3 GEN-SW-NM-2C, Slot 4 GEN-SW-NM-BLANK, PSU 1 GEN-SW-PSU-AC, PSU 2 GEN-SW-PSU-AC
+model3d:
+  file: assets/Generic/GEN-SW-1U-4S.glb
+  far: assets/Generic/GEN-SW-1U-4S.far.glb
+  empty: filler
+  renders:
+    front: assets/Generic/GEN-SW-1U-4S.front.webp
+    rear: assets/Generic/GEN-SW-1U-4S.rear.webp
+    iso: assets/Generic/GEN-SW-1U-4S.iso.webp
+    model_sha256: 1084abdb9f22636c24ee4d232f2173a6e734f6f0234fb79641891976360ee54b
+    modules:
+      Slot 1: GEN-SW-NM-8T
+      Slot 2: GEN-SW-NM-8X
+      Slot 3: GEN-SW-NM-2C
+      Slot 4: GEN-SW-NM-BLANK
+      PSU 1: GEN-SW-PSU-AC
+      PSU 2: GEN-SW-PSU-AC
+  leds:
+    SYS: {source: device.status}
+    LOCATE: {source: device.locate}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): ears flush with the front plate, front position only
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

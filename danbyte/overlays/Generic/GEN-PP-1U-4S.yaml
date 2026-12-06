@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Generic/GEN-PP-1U-4S.yaml
+meta:
+  category: patch-panel
+  roles: [cabling]
+  family: Generic modular
+  summary: 1U modular patch panel with four insert slots for fibre and copper inserts.
+
+module-bays:
+  Slot 1:
+    modules:
+      - GEN-PP-INS-6LCD
+      - GEN-PP-INS-6SCD
+      - GEN-PP-INS-6RJ45
+      - GEN-PP-INS-2MPO12
+      - GEN-PP-CAS-12LC-1MPO
+      - GEN-PP-CAS-24LC-2MPO
+      - GEN-PP-INS-BLANK
+    why: REVIEW-40 insert slots, numbered left to right seen from the front (printed between the slots);
+  Slot 2:
+    modules:
+      - GEN-PP-INS-6LCD
+      - GEN-PP-INS-6SCD
+      - GEN-PP-INS-6RJ45
+      - GEN-PP-INS-2MPO12
+      - GEN-PP-CAS-12LC-1MPO
+      - GEN-PP-CAS-24LC-2MPO
+      - GEN-PP-INS-BLANK
+  Slot 3:
+    modules:
+      - GEN-PP-INS-6LCD
+      - GEN-PP-INS-6SCD
+      - GEN-PP-INS-6RJ45
+      - GEN-PP-INS-2MPO12
+      - GEN-PP-CAS-12LC-1MPO
+      - GEN-PP-CAS-24LC-2MPO
+      - GEN-PP-INS-BLANK
+  Slot 4:
+    modules:
+      - GEN-PP-INS-6LCD
+      - GEN-PP-INS-6SCD
+      - GEN-PP-INS-6RJ45
+      - GEN-PP-INS-2MPO12
+      - GEN-PP-CAS-12LC-1MPO
+      - GEN-PP-CAS-24LC-2MPO
+      - GEN-PP-INS-BLANK
+
+# model3d (spec section 8); the photos show Slot 1 GEN-PP-INS-6LCD, Slot 2 GEN-PP-INS-6RJ45, Slot 3 GEN-PP-CAS-24LC-2MPO, Slot 4 GEN-PP-INS-BLANK
+model3d:
+  file: assets/Generic/GEN-PP-1U-4S.glb
+  far: assets/Generic/GEN-PP-1U-4S.far.glb
+  empty: filler
+  renders:
+    front: assets/Generic/GEN-PP-1U-4S.front.webp
+    rear: assets/Generic/GEN-PP-1U-4S.rear.webp
+    iso: assets/Generic/GEN-PP-1U-4S.iso.webp
+    model_sha256: 7832098f545feeb9ed92760b2f02f8725457a8a42e806fb4513036ffe48f79d5
+    modules:
+      Slot 1: GEN-PP-INS-6LCD
+      Slot 2: GEN-PP-INS-6RJ45
+      Slot 3: GEN-PP-CAS-24LC-2MPO
+      Slot 4: GEN-PP-INS-BLANK
+
+# rack_mount (spec 1.11): ears flush with the front plate, front position only
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

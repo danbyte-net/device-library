@@ -1,0 +1,28 @@
+---
+manufacturer: Generic
+model: GEN-PP-INS-2MPO12
+part_number: GEN-PP-INS-2MPO12
+comments: 'Generic modular patch panel insert: adapter plate with two MPO-12 couplers, straight pass-through (each front MPO on its own rear MPO).'
+front-ports:
+  - name: '{module}-1'
+    type: mpo
+    positions: 1
+  - name: '{module}-2'
+    type: mpo
+    positions: 1
+rear-ports:
+  - name: '{module}-1-R'
+    type: mpo
+    positions: 1
+  - name: '{module}-2-R'
+    type: mpo
+    positions: 1
+port-mappings:
+  - front_port: '{module}-1'
+    front_port_position: 1
+    rear_port: '{module}-1-R'
+    rear_port_position: 1
+  - front_port: '{module}-2'
+    front_port_position: 1
+    rear_port: '{module}-2-R'
+    rear_port_position: 1

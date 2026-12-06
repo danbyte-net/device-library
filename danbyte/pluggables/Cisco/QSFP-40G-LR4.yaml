@@ -21,7 +21,7 @@ meta:
 
 name: QSFP-40G-LR4
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [40gbase-x-qsfpp]
 parts: [QSFP-40G-LR4, QSFP-40G-LR4-S]
 standard: 40GBASE-LR4

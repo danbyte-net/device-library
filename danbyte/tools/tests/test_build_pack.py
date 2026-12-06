@@ -27,7 +27,7 @@ def test_the_zip_is_the_pack_folder_danbyte_reads():
     src = m.load_file(PACK_FIXTURE / "pack.yaml")
     assert manifest["id"] == PACK and manifest["name"] == "Cisco Catalyst 9300"
     assert manifest["version"] == src["version"] == facts["version"]
-    assert manifest["requires"] == ["generic-connectors"]
+    assert manifest["requires"] == ["generic-connectors", "port-parts"]
     assert "format" not in manifest
     # Its own entries only, under the pack's own keys, each with its file.
     assert "C9300-48P" in manifest["types"]["device"]
@@ -52,7 +52,8 @@ def test_every_file_is_the_pack_authors_file():
             assert src.is_file(), rel
             # The library writes front ports in the upstream form
             # (port-mappings); the pack may still use the older one.
-            got, want = m.load_yaml(blob.decode()), unpowered(port_mappings(m.load_file(src)))
+            kind = "module" if rel.startswith("module-types/") else "device"
+            got, want = m.load_yaml(blob.decode()), unpowered(port_mappings(m.load_file(src)), kind)
             # meta is the library's (category added on the split); the rest is the pack's.
             got.pop("meta", None)
             want.pop("meta", None)

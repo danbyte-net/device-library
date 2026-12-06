@@ -101,7 +101,7 @@ class Repo:
 
     def classify(self, rel: str) -> str | None:
         """What a repository-relative path is: an entry kind, ``pack``,
-        ``asset``, ``types-new``, ``upstream``, ``schema``, ``tools`` or None."""
+        ``asset``, ``port-parts``, ``types-new``, ``upstream``, ``schema``, ``tools`` or None."""
         rel = rel.replace(os.sep, "/")
         if rel.startswith("danbyte/packs/") and rel.endswith("/pack.yaml"):
             return "pack"
@@ -109,6 +109,8 @@ class Repo:
             return "bundle"
         if rel.startswith("danbyte/assets/"):
             return "asset"
+        if rel.startswith("danbyte/port-parts/"):
+            return "port-parts"
         if rel.startswith(TYPES_NEW + "/"):
             return "types-new"
         if rel.startswith("danbyte/schema/"):

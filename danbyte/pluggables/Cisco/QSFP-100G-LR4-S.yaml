@@ -21,7 +21,7 @@ meta:
 
 name: QSFP-100G-LR4-S
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [100gbase-x-qsfp28]
 parts: [QSFP-100G-LR4-S]
 standard: 100GBASE-LR4

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Ubiquiti/U6-Pro.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: UniFi U6
+  summary: 'Ceiling or wall Wi-Fi 6 (802.11ax) access point with internal antennas: dual radio, 4x4 5 GHz and 2x2 2.4 GHz, one GbE PoE uplink.'
+  links:
+    - {kind: datasheet, title: Access Point U6 Pro data sheet, url: 'https://dl.ui.com/ds/u6-pro_ds.pdf'}
+    - kind: product-page
+      title: Access Point U6 Pro tech specs
+      url: https://techspecs.ui.com/unifi/wifi/u6-pro
+    - kind: product-page
+      title: Access Point U6 Pro (UI Store)
+      url: https://store.ui.com/us/en/products/u6-pro
+    - kind: install-guide
+      title: Access Point U6 Pro quick start guide
+      url: https://dl.ui.com/qig/u6-pro/
+  sources:
+    - https://help.ui.com/hc/en-us/articles/1500001268521-Ubiquiti-s-Vintage-and-Legacy-Products
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/U6-Pro.yaml
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front):
+width_mm: 197
+height_mm: 197
+depth_mm: 35
+interfaces:
+  Wlan 0: {type: ieee802.11ax}
+  Wlan 1: {type: ieee802.11ax}
+
+# model3d (spec section 8; REVIEW-41 3: one status light ring, no locate LED in Ubiquiti's documents)
+model3d:
+  file: assets/Ubiquiti/U6-Pro.glb
+  far: assets/Ubiquiti/U6-Pro.far.glb
+  renders:
+    front: assets/Ubiquiti/U6-Pro.front.webp
+    rear: assets/Ubiquiti/U6-Pro.rear.webp
+    iso: assets/Ubiquiti/U6-Pro.iso.webp
+    model_sha256: e6da7802687e7f40b95e675c336894c7dc31a46e03bffac816e304c0f261413e
+  leds:
+    STATUS: {source: device.status}

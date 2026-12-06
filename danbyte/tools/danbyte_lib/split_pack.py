@@ -14,6 +14,8 @@ This diffs every type against its upstream file and writes:
   with an overlay on top of it;
 - ``danbyte/pluggables/``, ``danbyte/racks/``: the pack's accessories and racks;
 - ``danbyte/assets/``: the pack's ``models/`` files;
+- ``danbyte/port-parts/``: the pack's port parts, each ``.glb`` checked
+  against its sha256 and its index entry updated by name;
 - ``danbyte/packs/<id>/pack.yaml``.
 
 Each overlay is checked by merging it back: the result must equal the pack's
@@ -29,6 +31,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import merge as m
+from . import port_parts as pp
 from . import yamlio
 from .repo import Repo, slugify
 
@@ -377,22 +380,43 @@ def port_mappings(doc: dict) -> dict:
     return out
 
 
-def unpowered(doc: dict) -> dict:
+def unpowered(doc: dict, kind: str = "device") -> dict:
     """A passive device (front or rear ports, nothing that takes or gives
     power) marked ``is_powered: false``, as the upstream library requires of
-    every device type without a power source."""
-    if "is_powered" in doc or doc.get("power-ports") or doc.get("power-outlets"):
+    every device type without a power source. A module type has no such
+    field (a patch panel insert is passive by its ports alone)."""
+    if kind != "device" or "is_powered" in doc or doc.get("power-ports") or doc.get("power-outlets"):
         return doc
     if not (doc.get("front-ports") or doc.get("rear-ports")):
         return doc
     return {**doc, "is_powered": False}
 
 
-def normalise(doc: dict) -> dict:
+#: Danbyte's panel connector types (extension types, common.schema.json)
+#: as NetBox spells the connector: a Danbyte-only type's NetBox base keeps
+#: NetBox's, and its overlay sets Danbyte's.
+NETBOX_PORT_TYPES = {"lc-duplex": "lc", "lc-apc-duplex": "lc-apc", "sc-duplex": "sc",
+                     "mpo-8": "mpo", "mpo-12": "mpo", "mpo-16": "mpo", "mpo-24": "mpo"}
+
+
+def netbox_port_types(doc: dict) -> dict:
+    """``doc`` with front and rear port types NetBox doesn't list mapped to
+    the NetBox type of the same connector."""
+    out = dict(doc)
+    for section in ("front-ports", "rear-ports"):
+        items = doc.get(section)
+        if isinstance(items, list):
+            out[section] = [{**i, "type": NETBOX_PORT_TYPES[i["type"]]}
+                            if isinstance(i, dict) and i.get("type") in NETBOX_PORT_TYPES else i
+                            for i in items]
+    return out
+
+
+def normalise(doc: dict, kind: str = "device") -> dict:
     """A pack type as the merge should reproduce it: ``models/`` read as
     ``assets/``, front ports in the upstream library's current form, a
     passive device marked unpowered."""
-    return unpowered(port_mappings(m.rewrite_paths(doc, PACK_MODELS, ASSETS)))
+    return unpowered(port_mappings(m.rewrite_paths(doc, PACK_MODELS, ASSETS)), kind)
 
 
 def comparable(doc: dict) -> dict:
@@ -483,7 +507,7 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
                     base_name = (pn if pn and "/" not in pn
                                  else module_slug(str(doc.get("model") or src.stem))) + src.suffix
                 base_rel = f"danbyte/types-new/{sub}/{vendor}/{base_name}"
-                base = unpowered(port_mappings(m.strip_danbyte(doc)))
+                base = unpowered(port_mappings(netbox_port_types(m.strip_danbyte(doc))), kind)
                 base_text = "---\n" + yamlio.dump(base, flow=False, spacing=False)
                 if not dry_run:
                     _write_if(repo.root / base_rel, base_text, force, report, repo)
@@ -498,17 +522,20 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
             blocks = comment_blocks(text)
 
             def why_of(section, name, action, inherited, alt, _w=whys, _r=rule_whys, _k=key,
-                       _b=blocks):
+                       _b=blocks, _kw=key_whys):
+                # Last for an addition: the comment above its whole section
+                # (a section upstream doesn't have at all).
                 w = _w.get((section, name)) or (inherited if action == "add" else None) \
                     or (_w.get((section, alt)) if action == "remove" and alt else None) \
                     or rule_why(_r, section, name) \
-                    or (_named(_b, name) if action == "remove" else None)
+                    or (_named(_b, name) if action == "remove" else None) \
+                    or (_kw.get(section) if action == "add" and section not in up else None)
                 if w or action == "change":
                     return w
                 report.placeholder_whys.append(f"{_k}: {section}/{name}")
                 return f"Danbyte pack {pack_id} {version}: {action} (no reason recorded in the pack)"
 
-            target = normalise(doc)
+            target = normalise(doc, kind)
             try:
                 body = diff(up, target, why_of=why_of)
             except Unconvertible as exc:
@@ -607,6 +634,9 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
 
+    # port parts: copied by name into the library's one set
+    part_names = _port_parts(repo, folder, report, dry_run=dry_run, force=force)
+
     # pack.yaml
     listed = manifest.get("types") or {}
     types: dict[str, list[str]] = {}
@@ -628,7 +658,8 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
                 types.setdefault(kind, []).append(ref)
     defs = load_pack_defs(rules_path)
 
-    def pack_file(pid: str, name: str, its: dict[str, list[str]], extra: dict) -> None:
+    def pack_file(pid: str, name: str, its: dict[str, list[str]], extra: dict,
+                  parts: list[str] = ()) -> None:
         pack = {"format": "danbyte-library/v1", "id": pid, "name": name, "version": version}
         for k in ("license", "author", "description", "blender", "spec"):
             value = extra.get(k, manifest.get(k)) if k == "description" else manifest.get(k)
@@ -636,11 +667,15 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
                 pack[k] = value
         if extra.get("requires"):
             pack["requires"] = [str(x) for x in extra["requires"]]
-        pack["types"] = {k: sorted(v) for k, v in its.items() if v}
+        its = {k: sorted(v) for k, v in its.items() if v}
+        if its:
+            pack["types"] = its
+        if parts:
+            pack["port_parts"] = list(parts)
         emit(dan / "packs" / pid / "pack.yaml", pack, "pack.schema.json")
 
     if not defs:
-        pack_file(pack_id, manifest.get("name") or pack_id, types, {})
+        pack_file(pack_id, manifest.get("name") or pack_id, types, {}, part_names)
     else:
         # One source folder, several library packs: each entry goes where
         # the rules send it (an entry two packs share is listed by both).
@@ -659,13 +694,83 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
             for need in extra.get("requires") or []:
                 if str(need) not in defs:
                     report.problems.append(f"pack {pid}: requires {need}, which is not defined")
-            if not any(split[pid].values()):
+            # A pack the rules mark `port_parts: true` ships the library's
+            # port parts (every one, not just this source's).
+            parts = _library_part_names(repo, part_names, dry_run) if extra.get("port_parts") else []
+            if not any(split[pid].values()) and not parts:
                 report.problems.append(f"pack {pid}: no entry goes into it")
                 continue
-            pack_file(pid, str(extra.get("name") or pid), split[pid], extra)
+            pack_file(pid, str(extra.get("name") or pid), split[pid], extra, parts)
     for extra in sorted(p.name for p in folder.iterdir()
                         if p.name not in ("pack.yaml", "device-types", "module-types", "accessory-types",
-                                          "rack-kits", "rack-types", "models")):
+                                          "rack-kits", "rack-types", "models", pp.FOLDER)):
         report.notes.append(f"{extra}: only its models/*.hq.glb are copied" if extra == "release"
                             else f"{extra}: not part of the library layout; not copied")
     return report
+
+
+def _port_parts(repo: Repo, folder: Path, report: Report, *, dry_run: bool, force: bool) -> list[str]:
+    """Copy a pack's ``port-parts/`` into ``danbyte/port-parts/``: each part
+    whose ``.glb`` is the index's sha256, its entry updated by name in the
+    library's index (a part already there is replaced in place, a new one
+    added). Answers the names copied, in the pack's order."""
+    src = folder / pp.INDEX
+    if not src.is_file():
+        return []
+    try:
+        doc = pp.load_index(src)
+    except Exception as exc:  # yaml errors carry the line
+        report.problems.append(f"{pp.INDEX}: not readable: {exc}")
+        return []
+    dan = repo.danbyte
+    incoming: list[dict] = []
+    for part in pp.parts_of(doc):
+        name = str(part.get("name") or "")
+        rel = str(part.get("file") or "")
+        path = folder / rel
+        if not name or not rel.startswith(pp.FOLDER + "/") or not path.is_file():
+            report.problems.append(f"port part {name or '?'}: {rel or 'no file'} is not in the pack")
+            continue
+        blob = path.read_bytes()
+        got = pp.sha256(blob)
+        if str(part.get("sha256") or "").lower() != got:
+            report.problems.append(f"port part {name}: sha256 in the pack's index is not {rel}'s "
+                                   f"({got}); not copied")
+            continue
+        dst = dan / rel
+        report.assets.append(f"danbyte/{rel}")
+        if not dry_run:
+            if dst.exists() and dst.read_bytes() != blob and not force:
+                report.problems.append(f"danbyte/{rel} exists and differs; --force to overwrite")
+                continue
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(blob)
+        incoming.append(dict(part))
+        report.count("port-part")
+    lib = pp.index_path(dan)
+    try:
+        current = pp.parts_of(pp.load_index(lib))
+    except Exception as exc:
+        report.problems.append(f"danbyte/{pp.INDEX}: not readable: {exc}; not updated")
+        return [str(p["name"]) for p in incoming]
+    parts, added, updated = pp.merge_parts(current, incoming)
+    if added:
+        report.notes.append(f"port parts added: {', '.join(added)}")
+    if updated:
+        report.notes.append(f"port parts updated: {', '.join(updated)}")
+    text = pp.dump_index(parts, schema_ref=yamlio.schema_ref(lib, dan, pp.SCHEMA))
+    if not dry_run:
+        lib.parent.mkdir(parents=True, exist_ok=True)
+        lib.write_text(text, encoding="utf-8")
+    report.written.append(repo.rel(lib) if not dry_run else f"danbyte/{pp.INDEX}")
+    return [str(p["name"]) for p in incoming]
+
+
+def _library_part_names(repo: Repo, copied: list[str], dry_run: bool) -> list[str]:
+    """Every part in the library's index (with those just copied, which a
+    dry run has not written)."""
+    try:
+        have = [str(p.get("name")) for p in pp.parts_of(pp.load_index(pp.index_path(repo.danbyte)))]
+    except Exception:
+        have = []
+    return have + [n for n in copied if n not in have]

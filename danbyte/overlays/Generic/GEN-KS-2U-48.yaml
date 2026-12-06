@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Generic/GEN-KS-2U-48.yaml
+meta:
+  category: patch-panel
+  roles: [cabling]
+  family: Generic modular
+  summary: 2U keystone panel with 48 openings for RJ45 and fibre keystone modules.
+
+module-bays:
+  Port 1:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+    why: REVIEW-40 keystone ports (section 2), numbered left to right, top row first (printed above
+  Port 2:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 3:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 4:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 5:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 6:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 7:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 8:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 9:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 10:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 11:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 12:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 13:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 14:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 15:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 16:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 17:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 18:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 19:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 20:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 21:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 22:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 23:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 24:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 25:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 26:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 27:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 28:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 29:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 30:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 31:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 32:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 33:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 34:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 35:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 36:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 37:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 38:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 39:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 40:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 41:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 42:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 43:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 44:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 45:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 46:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 47:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+  Port 48:
+    modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
+
+# model3d (spec section 8); the photos show Port 1-24 GEN-KS-RJ45, Port 25-36 GEN-KS-LCD, Port 37-44 GEN-KS-SCS, Port 45-48 GEN-KS-BLANK
+model3d:
+  file: assets/Generic/GEN-KS-2U-48.glb
+  far: assets/Generic/GEN-KS-2U-48.far.glb
+  empty: filler
+  renders:
+    front: assets/Generic/GEN-KS-2U-48.front.webp
+    rear: assets/Generic/GEN-KS-2U-48.rear.webp
+    iso: assets/Generic/GEN-KS-2U-48.iso.webp
+    model_sha256: 61842a6297ece469ab26b18b1f185adacede45abe592523d5b443fa3d588f8c8
+    modules:
+      Port 1: GEN-KS-RJ45
+      Port 2: GEN-KS-RJ45
+      Port 3: GEN-KS-RJ45
+      Port 4: GEN-KS-RJ45
+      Port 5: GEN-KS-RJ45
+      Port 6: GEN-KS-RJ45
+      Port 7: GEN-KS-RJ45
+      Port 8: GEN-KS-RJ45
+      Port 9: GEN-KS-RJ45
+      Port 10: GEN-KS-RJ45
+      Port 11: GEN-KS-RJ45
+      Port 12: GEN-KS-RJ45
+      Port 13: GEN-KS-RJ45
+      Port 14: GEN-KS-RJ45
+      Port 15: GEN-KS-RJ45
+      Port 16: GEN-KS-RJ45
+      Port 17: GEN-KS-RJ45
+      Port 18: GEN-KS-RJ45
+      Port 19: GEN-KS-RJ45
+      Port 20: GEN-KS-RJ45
+      Port 21: GEN-KS-RJ45
+      Port 22: GEN-KS-RJ45
+      Port 23: GEN-KS-RJ45
+      Port 24: GEN-KS-RJ45
+      Port 25: GEN-KS-LCD
+      Port 26: GEN-KS-LCD
+      Port 27: GEN-KS-LCD
+      Port 28: GEN-KS-LCD
+      Port 29: GEN-KS-LCD
+      Port 30: GEN-KS-LCD
+      Port 31: GEN-KS-LCD
+      Port 32: GEN-KS-LCD
+      Port 33: GEN-KS-LCD
+      Port 34: GEN-KS-LCD
+      Port 35: GEN-KS-LCD
+      Port 36: GEN-KS-LCD
+      Port 37: GEN-KS-SCS
+      Port 38: GEN-KS-SCS
+      Port 39: GEN-KS-SCS
+      Port 40: GEN-KS-SCS
+      Port 41: GEN-KS-SCS
+      Port 42: GEN-KS-SCS
+      Port 43: GEN-KS-SCS
+      Port 44: GEN-KS-SCS
+      Port 45: GEN-KS-BLANK
+      Port 46: GEN-KS-BLANK
+      Port 47: GEN-KS-BLANK
+      Port 48: GEN-KS-BLANK
+
+# rack_mount (spec 1.11): ears flush with the front plate, front position only
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

@@ -1,0 +1,14 @@
+---
+manufacturer: Generic
+model: GEN-SW-NM-4Y
+part_number: GEN-SW-NM-4Y
+comments: Generic port module with four 25G SFP28 ports.
+interfaces:
+  - name: Ethernet{module}/1
+    type: 25gbase-x-sfp28
+  - name: Ethernet{module}/2
+    type: 25gbase-x-sfp28
+  - name: Ethernet{module}/3
+    type: 25gbase-x-sfp28
+  - name: Ethernet{module}/4
+    type: 25gbase-x-sfp28

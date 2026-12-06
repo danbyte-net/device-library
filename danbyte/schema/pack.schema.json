@@ -3,7 +3,7 @@
   "$id": "pack.schema.json",
   "$comment": "danbyte-library/v1",
   "title": "Pack",
-  "description": "A pack is a named, versioned selection of library entries, in `danbyte/packs/<id>/pack.yaml`. `danbyte-lib build-pack` turns it into the zip Danbyte installs (pack import, online or air-gapped); the catalog shows each entry's pack, version, licence and author. Entries are named `<Vendor>/<NAME>`, as their file paths under the matching folder.",
+  "description": "A pack is a named, versioned selection of library entries, in `danbyte/packs/<id>/pack.yaml`. `danbyte-lib build-pack` turns it into the zip Danbyte installs (pack import, online or air-gapped); the catalog shows each entry's pack, version, licence and author. Entries are named `<Vendor>/<NAME>`, as their file paths under the matching folder. A pack has entries (`types`), port parts (`port_parts`), or both.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,8 +11,7 @@
     "name",
     "version",
     "license",
-    "author",
-    "types"
+    "author"
   ],
   "properties": {
     "format": {
@@ -106,6 +105,23 @@
           "description": "Rack types: `danbyte/racks/types/<ref>.yaml`."
         }
       }
+    },
+    "port_parts": {
+      "description": "Port parts it ships, by name, from `danbyte/port-parts/index.yaml`: `build-pack` writes them with their index as `port-parts/`. Danbyte matches parts by name per tenant, so one installed pack carrying them is enough; packs whose ports are drawn with them require that pack.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "examples": [
+        [
+          "rj45",
+          "sfp",
+          "lc-duplex"
+        ]
+      ]
     }
   },
   "$defs": {
@@ -136,6 +152,18 @@
           "Generic/RJ45-PLUG"
         ]
       }
+    }
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "types"
+      ]
+    },
+    {
+      "required": [
+        "port_parts"
+      ]
     }
   ]
 }

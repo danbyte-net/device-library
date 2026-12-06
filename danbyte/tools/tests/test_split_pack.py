@@ -173,3 +173,24 @@ def test_guess_module_kind():
     assert guess_module_kind("C9300-NM-8X") == "network-module"
     assert guess_module_kind("C9200-STACK-KIT") == "stack-kit"
     assert guess_module_kind("WIDGET") is None
+
+
+def test_danbyte_panel_types_stay_out_of_the_netbox_base(tmp_path):
+    root = tmp_repo(tmp_path)
+    pack = tmp_path / "pack"
+    write(pack / "pack.yaml", "id: acme-panels\nname: P\nversion: 1.0.0\nlicense: CC-BY-4.0\nauthor: A\n"
+          "types: {device: [FP-1]}\n")
+    write(pack / "device-types/Acme/FP-1.yaml", "---\nmanufacturer: Acme\nmodel: FP-1\nslug: acme-fp-1\n"
+          "u_height: 1\nis_full_depth: false\nfront-ports:\n  - {name: '1', type: lc-duplex, rear_port: R1, rear_port_position: 1}\n"
+          "rear-ports:\n  - {name: R1, type: mpo-12, positions: 12}\n")
+    repo = Repo(root)
+    assert split_pack(repo, pack).problems == []
+    base = m.load_file(root / "danbyte/types-new/device-types/Acme/FP-1.yaml")
+    assert base["front-ports"][0]["type"] == "lc" and base["rear-ports"][0]["type"] == "mpo"
+    assert base["is_powered"] is False
+    ov = m.load_file(repo.danbyte / "overlays/Acme/FP-1.yaml")
+    assert ov["front-ports"] == {"1": {"type": "lc-duplex"}} and ov["rear-ports"] == {"R1": {"type": "mpo-12"}}
+    merged = repo.find("Acme/FP-1").merged()
+    assert merged["front-ports"][0]["type"] == "lc-duplex"
+    results = Validator(repo, assets=False).run()
+    assert all(r.ok for r in results), [(r.rel, r.errors) for r in results if not r.ok]

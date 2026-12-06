@@ -1,0 +1,106 @@
+---
+manufacturer: Generic
+model: GEN-KS-2U-48
+slug: generic-gen-ks-2u-48
+part_number: GEN-KS-2U-48
+u_height: 2
+is_full_depth: false
+comments: Generic 2U 19-inch keystone patch panel with 48 keystone openings in two rows of 24 (bays Port 1 to 24 top row, 25 to 48 bottom row, left to right), black powder coat, short tray behind. Port numbers printed above the openings; empty openings carry a blank keystone. Unbranded, generic sizes.
+is_powered: false
+module-bays:
+  - name: Port 1
+    position: '1'
+  - name: Port 2
+    position: '2'
+  - name: Port 3
+    position: '3'
+  - name: Port 4
+    position: '4'
+  - name: Port 5
+    position: '5'
+  - name: Port 6
+    position: '6'
+  - name: Port 7
+    position: '7'
+  - name: Port 8
+    position: '8'
+  - name: Port 9
+    position: '9'
+  - name: Port 10
+    position: '10'
+  - name: Port 11
+    position: '11'
+  - name: Port 12
+    position: '12'
+  - name: Port 13
+    position: '13'
+  - name: Port 14
+    position: '14'
+  - name: Port 15
+    position: '15'
+  - name: Port 16
+    position: '16'
+  - name: Port 17
+    position: '17'
+  - name: Port 18
+    position: '18'
+  - name: Port 19
+    position: '19'
+  - name: Port 20
+    position: '20'
+  - name: Port 21
+    position: '21'
+  - name: Port 22
+    position: '22'
+  - name: Port 23
+    position: '23'
+  - name: Port 24
+    position: '24'
+  - name: Port 25
+    position: '25'
+  - name: Port 26
+    position: '26'
+  - name: Port 27
+    position: '27'
+  - name: Port 28
+    position: '28'
+  - name: Port 29
+    position: '29'
+  - name: Port 30
+    position: '30'
+  - name: Port 31
+    position: '31'
+  - name: Port 32
+    position: '32'
+  - name: Port 33
+    position: '33'
+  - name: Port 34
+    position: '34'
+  - name: Port 35
+    position: '35'
+  - name: Port 36
+    position: '36'
+  - name: Port 37
+    position: '37'
+  - name: Port 38
+    position: '38'
+  - name: Port 39
+    position: '39'
+  - name: Port 40
+    position: '40'
+  - name: Port 41
+    position: '41'
+  - name: Port 42
+    position: '42'
+  - name: Port 43
+    position: '43'
+  - name: Port 44
+    position: '44'
+  - name: Port 45
+    position: '45'
+  - name: Port 46
+    position: '46'
+  - name: Port 47
+    position: '47'
+  - name: Port 48
+    position: '48'

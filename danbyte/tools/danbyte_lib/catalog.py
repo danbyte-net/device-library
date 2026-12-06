@@ -232,10 +232,13 @@ def build(repo: Repo, out: Path, *, today: dt.date | None = None, copy_assets: b
             except build_pack.PackBuildError as exc:
                 problems += [f"pack {path.parent.name}: {line}" for line in exc.problems]
                 continue
-            built.append({"kind": "pack",
-                          **{k: res[k] for k in ("id", "name", "description", "version", "license",
-                                                 "author", "requires", "counts", "size", "sha256")},
-                          "includes": [], "file": f"packs/{res['file']}"})
+            row = {"kind": "pack",
+                   **{k: res[k] for k in ("id", "name", "description", "version", "license",
+                                          "author", "requires", "counts", "size", "sha256")},
+                   "includes": [], "file": f"packs/{res['file']}"}
+            if res.get("port_parts"):
+                row["port_parts"] = res["port_parts"]
+            built.append(row)
         info = {b["id"]: b for b in built}
         for path, _data, _error in repo.bundles():
             try:

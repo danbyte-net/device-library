@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-SW-NM-BLANK.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [blank]
+  family: Generic modular
+  summary: Blank cover for a port-module slot.
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-SW-NM-BLANK.glb
+  far: assets/Generic/GEN-SW-NM-BLANK.far.glb
+  renders:
+    front: assets/Generic/GEN-SW-NM-BLANK.front.webp
+    rear: assets/Generic/GEN-SW-NM-BLANK.rear.webp
+    iso: assets/Generic/GEN-SW-NM-BLANK.iso.webp
+    model_sha256: cc44ec2d778fc618fcbdebcd530099661e6b462f2a438a84762c923b3ba356a0

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-KS-LCD.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [fibre, cabling]
+  family: Generic modular
+  summary: LC duplex keystone coupler.
+
+front-ports:
+  '{module}': {type: lc-duplex}
+
+rear-ports:
+  '{module}-R': {type: lc-duplex}
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-KS-LCD.glb
+  far: assets/Generic/GEN-KS-LCD.far.glb
+  renders:
+    front: assets/Generic/GEN-KS-LCD.front.webp
+    rear: assets/Generic/GEN-KS-LCD.rear.webp
+    iso: assets/Generic/GEN-KS-LCD.iso.webp
+    model_sha256: b2a4f479772c6a9825d6f13c2d09fb30f6e296a8fdb3121e086060dbcc9f7aa3

@@ -35,7 +35,7 @@ model3d:
     front: assets/Cisco/C9200CX-8P-2X2G.front.webp
     rear: assets/Cisco/C9200CX-8P-2X2G.rear.webp
     iso: assets/Cisco/C9200CX-8P-2X2G.iso.webp
-    model_sha256: 67d9f7eac9ce117fddd8a164beffa50f4fe1f8f5f62ac218221f00795bbcbb02
+    model_sha256: 2b3b23c91858a0b0bdc0279ac1389589bc294d9088bd98a4c80bcb149180e5b0
   leds:
     SYST: {source: device.status}
     STAT: {source: none}

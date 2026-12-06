@@ -95,7 +95,7 @@ model3d:
     front: assets/Dell/ME5024.front.webp
     rear: assets/Dell/ME5024.rear.webp
     iso: assets/Dell/ME5024.iso.webp
-    model_sha256: c0390bdc7f808c639b02caa6251b61f49881d94b79e89afeb8a6822f735eb3be
+    model_sha256: 71169c884d4eb42a84e6a65e7e2d6bfec1c3e4cbd38b9f7e95d34c6831b250d8
     modules:
       Controller 1: 403-BCQU
       Controller 2: 403-BCQU

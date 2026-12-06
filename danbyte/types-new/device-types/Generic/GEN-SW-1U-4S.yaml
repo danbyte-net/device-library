@@ -1,0 +1,29 @@
+---
+manufacturer: Generic
+model: GEN-SW-1U-4S
+slug: generic-gen-sw-1u-4s
+part_number: GEN-SW-1U-4S
+u_height: 1
+is_full_depth: false
+comments: 'Generic 1U modular switch: four port-module slots (Slot 1 to 4, front), two hot-swap PSU bays at the rear (PSU 1, PSU 2), three fixed rear fans, RJ45 console and RJ45 management port mgmt0, system and locate LEDs. Rack ears fitted (front position). Unbranded, generic sizes.'
+airflow: front-to-rear
+console-ports:
+  - name: console
+    type: rj-45
+module-bays:
+  - name: Slot 1
+    position: '1'
+  - name: Slot 2
+    position: '2'
+  - name: Slot 3
+    position: '3'
+  - name: Slot 4
+    position: '4'
+  - name: PSU 1
+    position: '1'
+  - name: PSU 2
+    position: '2'
+interfaces:
+  - name: mgmt0
+    type: 1000base-t
+    mgmt_only: true

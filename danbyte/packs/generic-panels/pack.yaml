@@ -2,13 +2,13 @@
 format: danbyte-library/v1
 id: generic-panels
 name: Generic panels
-version: 1.6.59
+version: 1.6.66
 license: CC-BY-4.0
 author: Christian Rose
 description: RJ45 patch panels and LC, SC and ST fibre panels.
 blender: 5.3
 spec: 1.15
-requires: [generic-connectors]
+requires: [generic-connectors, port-parts]
 types:
   device:
     - Generic/FP-LC-12

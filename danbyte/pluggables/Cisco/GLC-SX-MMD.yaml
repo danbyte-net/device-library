@@ -21,7 +21,7 @@ meta:
 
 name: GLC-SX-MMD
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [1000base-x-sfp]
 parts: [GLC-SX-MMD]
 standard: 1000BASE-SX

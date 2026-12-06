@@ -21,7 +21,7 @@ meta:
 
 name: SFP-10G-LRM
 kind: transceiver
-connector: lc
+connector: lc-duplex
 fits: [10gbase-x-sfpp]
 parts: [SFP-10G-LRM]
 standard: 10GBASE-LRM

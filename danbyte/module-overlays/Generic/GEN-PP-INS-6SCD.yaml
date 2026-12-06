@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-PP-INS-6SCD.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [fibre, cabling]
+  family: Generic modular
+  summary: Patch panel insert with six vertical SC duplex adapters.
+
+front-ports:
+  '{module}-1': {type: sc-duplex}
+  '{module}-2': {type: sc-duplex}
+  '{module}-3': {type: sc-duplex}
+  '{module}-4': {type: sc-duplex}
+  '{module}-5': {type: sc-duplex}
+  '{module}-6': {type: sc-duplex}
+
+rear-ports:
+  '{module}-1-R': {type: sc-duplex}
+  '{module}-2-R': {type: sc-duplex}
+  '{module}-3-R': {type: sc-duplex}
+  '{module}-4-R': {type: sc-duplex}
+  '{module}-5-R': {type: sc-duplex}
+  '{module}-6-R': {type: sc-duplex}
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-PP-INS-6SCD.glb
+  far: assets/Generic/GEN-PP-INS-6SCD.far.glb
+  renders:
+    front: assets/Generic/GEN-PP-INS-6SCD.front.webp
+    rear: assets/Generic/GEN-PP-INS-6SCD.rear.webp
+    iso: assets/Generic/GEN-PP-INS-6SCD.iso.webp
+    model_sha256: 0a24ea7941cbbac7a02dc4b2dd8038a6cdc410bed7fb3c0497a456d56ef02fb5

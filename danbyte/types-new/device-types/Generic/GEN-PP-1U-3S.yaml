@@ -1,0 +1,16 @@
+---
+manufacturer: Generic
+model: GEN-PP-1U-3S
+slug: generic-gen-pp-1u-3s
+part_number: GEN-PP-1U-3S
+u_height: 1
+is_full_depth: false
+comments: Generic 1U 19-inch modular patch panel with three insert slots (bays Slot 1 to 3), black powder coat, open tray behind. Inserts 102 x 40.6 mm mount from the front with two push-pin latches; slot numbers printed between the slots. Unbranded, generic sizes.
+is_powered: false
+module-bays:
+  - name: Slot 1
+    position: '1'
+  - name: Slot 2
+    position: '2'
+  - name: Slot 3
+    position: '3'

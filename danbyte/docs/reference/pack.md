@@ -2,7 +2,7 @@
 
 # Pack
 
-A pack is a named, versioned selection of library entries, in `danbyte/packs/<id>/pack.yaml`. `danbyte-lib build-pack` turns it into the zip Danbyte installs (pack import, online or air-gapped); the catalog shows each entry's pack, version, licence and author. Entries are named `<Vendor>/<NAME>`, as their file paths under the matching folder.
+A pack is a named, versioned selection of library entries, in `danbyte/packs/<id>/pack.yaml`. `danbyte-lib build-pack` turns it into the zip Danbyte installs (pack import, online or air-gapped); the catalog shows each entry's pack, version, licence and author. Entries are named `<Vendor>/<NAME>`, as their file paths under the matching folder. A pack has entries (`types`), port parts (`port_parts`), or both.
 
 Schema: [`danbyte/schema/pack.schema.json`](../../schema/pack.schema.json) (danbyte-library/v1).
 
@@ -26,7 +26,8 @@ Files: `danbyte/packs/<id>/pack.yaml`. Start each with the editor line, so VS Co
 | `blender` | string or number |  | Blender version the models were exported with. |
 | `spec` | string or number |  | Export spec version the models follow. |
 | `requires` | list of string (pattern) |  | Other packs this one needs installed for everything in it to draw and connect, by id: a switch pack needs the connectors its cabled ports show. Danbyte warns when one is missing; it does not refuse the install. |
-| `types` | mapping | yes | The entries, by kind. |
+| `types` | mapping |  | The entries, by kind. |
+| `port_parts` | list of string (pattern) |  | Port parts it ships, by name, from `danbyte/port-parts/index.yaml`: `build-pack` writes them with their index as `port-parts/`. Danbyte matches parts by name per tenant, so one installed pack carrying them is enough; packs whose ports are drawn with them require that pack. |
 
 ### types
 

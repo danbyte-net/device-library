@@ -6,15 +6,15 @@ packs:
   cisco-catalyst-9200:
     name: Cisco Catalyst 9200
     description: Catalyst 9200 and 9200L switches with their network modules, stack kit, power supplies, fan and stack cable.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   cisco-catalyst-9300:
     name: Cisco Catalyst 9300
     description: Catalyst 9300 and 9300L switches with their network modules, power supplies, fan, and StackWise and StackPower cables.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   cisco-catalyst-9500:
     name: Cisco Catalyst 9500
     description: Catalyst 9500 switches with their network modules, power supplies and fans.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   cisco-optics:
     name: Cisco optics
     description: Cisco SFP, SFP+, SFP28 and QSFP transceivers and DAC cables.
@@ -42,7 +42,7 @@ packs:
   cisco-catalyst-3650:
     name: Cisco Catalyst 3650
     description: Catalyst 3650 switches with their power supplies, fan and stack kit.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   fortinet-fortigate:
     name: Fortinet FortiGate
     description: FortiGate firewalls.
@@ -54,11 +54,11 @@ packs:
   netgear-switches:
     name: Netgear switches
     description: Netgear smart managed switches.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   hpe-aruba-5400:
     name: HPE Aruba 5400R zl2
     description: Aruba 5400R zl2 chassis switches with their line cards and fan tray.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   dell-poweredge:
     name: Dell PowerEdge
     description: Dell PowerEdge rack servers with their power supplies.
@@ -86,14 +86,27 @@ packs:
   allied-telesis-switches:
     name: Allied Telesis switches
     description: Allied Telesis x530 and x950 switches with their power supplies and fans.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   generic-panels:
     name: Generic panels
     description: RJ45 patch panels and LC, SC and ST fibre panels.
-    requires: [generic-connectors]
+    requires: [generic-connectors, port-parts]
   generic-connectors:
     name: Generic connectors
     description: The plugs drawn at cabled ports - RJ45, LC, MPO, IEC power - and generic SFP and QSFP bodies.
+  generic-modular:
+    name: Generic modular
+    description: Unbranded modular gear - patch panels with fibre and copper inserts and cassettes, keystone panels with their keystones, and modular switches with their port modules and power supply.
+    requires: [generic-connectors, port-parts]
+  access-points:
+    name: Access points
+    description: Wireless access points - Cisco Catalyst 9100 and CW9166, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
+    requires: [generic-connectors]
+  port-parts:
+    name: Port parts
+    description: The ports Danbyte's generated models draw - RJ45 and console jacks, SFP and QSFP cages, LC, SC and MPO adapters, keystone openings, 110 punch-down, USB, and IEC inlets and outlets.
+    # Ships the library's port parts (danbyte/port-parts/), no entries.
+    port_parts: true
 
 rules:
   - match: "device/Cisco/C9200*"
@@ -327,3 +340,18 @@ rules:
     pack: generic-racks
   - match: "rack-type/*"
     pack: generic-racks
+  - match: "device/Generic/GEN-*"
+    pack: generic-modular
+  - match: "module/Generic/GEN-*"
+    pack: generic-modular
+  - match: "device/Cisco/C91[0-9][0-9]*"
+    pack: access-points
+  - match: "device/Cisco/CW91*"
+    pack: access-points
+  - match: "device/Ubiquiti/*"
+    pack: access-points
+  - match: "device/HPE/AP-*"
+    pack: access-points
+  - match: "device/HPE/AP-303H"
+    why:
+      "rear-ports/PT": "pass-through (REVIEW-41 answer 3; IG p4 'pass-through ports (PT and E0/PT)', QS p4): the jack printed PT on the back (IG fig 2), wired straight to E0/PT on the bottom; the rear half of the passive front port + rear port pair"

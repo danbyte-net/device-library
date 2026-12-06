@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-PP-CAS-24LC-2MPO.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [fibre, cabling]
+  family: Generic modular
+  summary: 2 x MPO-12 to 24 x LC breakout cassette.
+
+rear-ports:
+  '{module}-MPO1': {type: mpo-12}
+  '{module}-MPO2': {type: mpo-12}
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-PP-CAS-24LC-2MPO.glb
+  far: assets/Generic/GEN-PP-CAS-24LC-2MPO.far.glb
+  renders:
+    front: assets/Generic/GEN-PP-CAS-24LC-2MPO.front.webp
+    rear: assets/Generic/GEN-PP-CAS-24LC-2MPO.rear.webp
+    iso: assets/Generic/GEN-PP-CAS-24LC-2MPO.iso.webp
+    model_sha256: 2eb255513073d823aea7c5a028b0fa5be3c5db667a36f78a4aa5b36627c2a2c5

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Generic/GEN-PP-INS-2MPO12.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [fibre, cabling]
+  family: Generic modular
+  summary: Patch panel insert with two MPO-12 pass-through couplers.
+
+front-ports:
+  '{module}-1': {type: mpo-12}
+  '{module}-2': {type: mpo-12}
+
+rear-ports:
+  '{module}-1-R': {type: mpo-12}
+  '{module}-2-R': {type: mpo-12}
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Generic/GEN-PP-INS-2MPO12.glb
+  far: assets/Generic/GEN-PP-INS-2MPO12.far.glb
+  renders:
+    front: assets/Generic/GEN-PP-INS-2MPO12.front.webp
+    rear: assets/Generic/GEN-PP-INS-2MPO12.rear.webp
+    iso: assets/Generic/GEN-PP-INS-2MPO12.iso.webp
+    model_sha256: 40cbababeb407aae35d9298e27322f85bd33c63913e9fef87ffd5afd4f3f1412
