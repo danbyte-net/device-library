@@ -23,4 +23,4 @@ model3d:
     front: assets/Dell/MD2412-EMM.front.webp
     rear: assets/Dell/MD2412-EMM.rear.webp
     iso: assets/Dell/MD2412-EMM.iso.webp
-    model_sha256: 95b02b5cf4ff2b2bc7fdffed356b59a7f55de619b49f5c743c96406ce91a8235
+    model_sha256: 47f1767db83c1a3325f77005946d78b0cbb8ca1d8c21a64a31df2115f58baf61

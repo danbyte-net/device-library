@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Ubiquiti/UNAS-Pro-4.yaml
+meta:
+  category: storage
+  roles: [nas]
+  family: UniFi UNAS
+  summary: 1U rack NAS with four 2.5/3.5-inch drive bays, two M.2 NVMe cache slots, two 10G SFP+ and one GbE port.
+  links:
+    - kind: datasheet
+      title: UniFi UNAS Pro 4 Tech Specs
+      url: https://techspecs.ui.com/unifi/integrations/unas-pro-4
+    - kind: install-guide
+      title: UNAS Pro 4 Installation Guide
+      url: https://dl.ui.com/qig/unas-pro-4/
+    - {kind: product-page, url: 'https://store.ui.com/us/en/products/unas-pro-4'}
+  sources:
+    - https://cdn.ecomm.ui.com/products/1e8ea561-a3af-4f50-92b4-b7ef3a37a66a/57a26501-13c9-4824-9e6e-f8913808a086.png
+
+# depth of the model from the ear front to the rearmost part (the safety latch on the C14 inlet; the body
+depth_mm: 402.4
+module-bays:
+  Drive 1:
+    modules: [UNAS Pro 4 Drive Tray]
+    why: REVIEW-33 front drive bays, numbered 1-4 left to right as printed on the chassis strip below the bays;
+  Drive 2:
+    modules: [UNAS Pro 4 Drive Tray]
+  Drive 3:
+    modules: [UNAS Pro 4 Drive Tray]
+  Drive 4:
+    modules: [UNAS Pro 4 Drive Tray]
+
+# model3d (spec section 8); the photos show all four drive trays fitted
+model3d:
+  file: assets/Ubiquiti/UNAS-Pro-4.glb
+  far: assets/Ubiquiti/UNAS-Pro-4.far.glb
+  empty: filler
+  renders:
+    front: assets/Ubiquiti/UNAS-Pro-4.front.webp
+    rear: assets/Ubiquiti/UNAS-Pro-4.rear.webp
+    iso: assets/Ubiquiti/UNAS-Pro-4.iso.webp
+    model_sha256: 48ca858fe056b2e2e88e42b464d24cbe27221a3ad7896b31168aebb8f47700e9
+    modules:
+      Drive 1: UNAS Pro 4 Drive Tray
+      Drive 2: UNAS Pro 4 Drive Tray
+      Drive 3: UNAS Pro 4 Drive Tray
+      Drive 4: UNAS Pro 4 Drive Tray
+  leds:
+    STATUS: {source: device.status}
+    RPS: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): ears in the box, front face flush with the ear plane (rack figures); a sliding
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: sliding

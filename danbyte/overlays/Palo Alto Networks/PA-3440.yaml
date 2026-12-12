@@ -44,7 +44,7 @@ model3d:
     front: assets/PaloAlto/PA-3440.front.webp
     rear: assets/PaloAlto/PA-3440.rear.webp
     iso: assets/PaloAlto/PA-3440.iso.webp
-    model_sha256: 6be5ac8262018e9676ecb3deb58bcc5c749b08266149395e37c314d420714909
+    model_sha256: 3e70abe82f739e5ec2b54ff9b954482e4bad6eaec5f38a4dc82393c79926ba94
     modules:
       PS1: 450W AC Power Supply (PA-3400 / PA-1400 Series)
       PS2: 450W AC Power Supply (PA-3400 / PA-1400 Series)

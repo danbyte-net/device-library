@@ -5,7 +5,7 @@ meta:
   category: access-point
   roles: [wireless, access]
   family: Catalyst 9166
-  summary: 'Indoor Wi-Fi 6E access point with internal antennas: three 4x4 radios (2.4 GHz, 5 GHz, 5 / 6 GHz XOR), a 5G multigigabit PoE uplink, a 54 V DC input, RJ-45 console and USB 2.0.'
+  summary: 'Indoor Wi-Fi 6E (802.11ax) access point with internal antennas: three 4x4 radios (2.4, 5 and 5 / 6 GHz XOR), a 5G multigigabit PoE uplink, a 54 V DC input, RJ-45 console and USB 2.0.'
   links:
     - kind: datasheet
       title: Cisco Catalyst 9166 Series Access Points Data Sheet

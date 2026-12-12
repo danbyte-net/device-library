@@ -51,6 +51,18 @@ packs:
     name: SonicWall NSA
     description: SonicWall NSA firewalls.
     requires: [generic-connectors]
+  sophos-firewalls:
+    name: Sophos firewalls
+    description: Sophos XGS 3100 and XG 210 firewalls.
+    requires: [generic-connectors]
+  ubiquiti-unifi-storage:
+    name: Ubiquiti UniFi storage
+    description: UniFi UNAS Pro 4 network storage with its drive tray.
+    requires: [generic-connectors]
+  hp-workstations:
+    name: HP workstations
+    description: HP Z2 Mini desktop workstation.
+    requires: [generic-connectors]
   netgear-switches:
     name: Netgear switches
     description: Netgear smart managed switches.
@@ -365,7 +377,11 @@ rules:
     pack: access-points
   - match: "device/Cisco/CW91*"
     pack: access-points
-  - match: "device/Ubiquiti/*"
+  - match: "device/Ubiquiti/UNAS-*"
+    pack: ubiquiti-unifi-storage
+  - match: "module/Ubiquiti/UBNT-DRIVE-TRAY-*"
+    pack: ubiquiti-unifi-storage
+  - match: "device/Ubiquiti/U[67]-*"
     pack: access-points
   - match: "device/HPE/AP-*"
     pack: access-points
@@ -386,3 +402,10 @@ rules:
     pack: server-network-cards
   - match: "device/Cisco/IE-*"
     pack: cisco-industrial-ethernet
+  - match: "device/Sophos/*"
+    pack: sophos-firewalls
+  - match: "device/Sophos/XG-210"
+    why:
+      "module-bays/A": "the XG 210's Flexi Port modular bay (Sophos XG 210 brochure p. 8, one 'Flexi Port' modular bay); upstream has none, named A as on the XGS"
+  - match: "device/HP/Z2_Mini_*"
+    pack: hp-workstations

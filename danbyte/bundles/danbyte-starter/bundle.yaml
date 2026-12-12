@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: danbyte-starter
 name: Danbyte starter library
-description: Everything in the library - Cisco Catalyst switches and routers, Cisco industrial switches, 9800 controllers, Firepower, FortiGate and SonicWall firewalls, Netgear, Aruba, Dell and Allied Telesis switches, Dell, HPE and Intel servers, Dell storage, server network cards, Palo Alto firewalls, Cisco, Ubiquiti and Aruba access points, Cisco optics, generic racks, PDUs, panels, modular panels and switches, connectors and port parts.
+description: Everything in the library - Cisco Catalyst switches and routers, Cisco industrial switches, 9800 controllers, Firepower, FortiGate, SonicWall and Sophos firewalls, Netgear, Aruba, Dell and Allied Telesis switches, Dell, HPE and Intel servers, Dell and UniFi storage, an HP workstation, server network cards, Palo Alto firewalls, Cisco, Ubiquiti and Aruba access points, Cisco optics, generic racks, PDUs, panels, modular panels and switches, connectors and port parts.
 includes:
   - generic-connectors
   - port-parts
@@ -32,3 +32,6 @@ includes:
   - access-points
   - dell-networking
   - cisco-industrial-ethernet
+  - sophos-firewalls
+  - ubiquiti-unifi-storage
+  - hp-workstations

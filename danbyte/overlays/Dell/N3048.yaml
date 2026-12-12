@@ -176,4 +176,6 @@ model3d:
     port:*: {source: interface.oper_status}
 
 # rack_mount (Danbyte 2026-12-06): the N3048 mounts on Dell ReadyRails only (IG p. 29-34: inner chassis
-rack_mount: {ears: false, rails: fixed}
+rack_mount:
+  ears: false
+  rails: fixed

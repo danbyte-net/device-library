@@ -5,7 +5,7 @@ meta:
   category: access-point
   roles: [wireless, access]
   family: Aruba 303H Series
-  summary: 'Wall-plate Wi-Fi 5 access point: 2x2 802.11ac and 802.11n radios, Bluetooth LE, a PoE gigabit uplink and pass-through jack on the back, three local gigabit ports (one PoE out), 48 V DC jack.'
+  summary: 'Wall-plate Wi-Fi 5 access point, internal antennas: 2x2 802.11ac / 802.11n radios, Bluetooth LE, PoE gigabit uplink, rear pass-through jack, three local gigabit ports (one PoE out), 48 V DC jack.'
   links:
     - kind: datasheet
       title: HPE Aruba Networking 303H Series Unified Hospitality Access Points QuickSpecs
@@ -60,7 +60,7 @@ model3d:
     front: assets/HPE/AP-303H.front.webp
     rear: assets/HPE/AP-303H.rear.webp
     iso: assets/HPE/AP-303H.iso.webp
-    model_sha256: 9de354380d57d61f4f251b624a59bf0f8d6174db30c370a1c4f25cbf97aa354e
+    model_sha256: 3ab6ecab965a0d1621576999ef499e0ced7688b3f3ed68c2c7dab5d111fa3b2a
   leds:
     STATUS: {source: device.status}
     PSE: {source: none}

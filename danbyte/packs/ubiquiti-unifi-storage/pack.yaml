@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: ubiquiti-unifi-storage
+name: Ubiquiti UniFi storage
+version: 1.6.68
+license: CC-BY-4.0
+author: Christian Rose
+description: UniFi UNAS Pro 4 network storage with its drive tray.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors]
+types:
+  device: [Ubiquiti/UNAS-Pro-4]
+  module: [Ubiquiti/UBNT-DRIVE-TRAY-35]

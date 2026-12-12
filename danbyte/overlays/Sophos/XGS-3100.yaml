@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Sophos/XGS-3100.yaml
+meta:
+  category: firewall
+  roles: [security]
+  family: XGS Series
+  summary: 1U firewall with eight GbE RJ45 ports, two SFP+ and two SFP ports, a management port, an LCD with four keys, one Flexi Port module bay and a fixed AC supply.
+  links:
+    - kind: install-guide
+      title: Sophos XGS 2100/2300/3100/3300 Operating Instructions
+      url: https://docs.sophos.com/nsg/hardware/operatinginstructions/xgs/sophos-operating-instructions-xgs-2100-2300-3100-3300.pdf
+    - kind: install-guide
+      title: Sophos XGS 2100/2300/3100/3300 Quick Start Guide
+      url: https://docs.sophos.com/nsg/hardware/quickstart/xgs/sophos-quick-start-guide-xgs-2100-2300-3100-3300.pdf
+    - kind: other
+      title: Sophos External Redundant Power Supply XRP 2000 Mounting Instructions
+      url: https://docs.sophos.com/nsg/hardware/mountinginstructions/power-supply/sophos-external-redundant-power-supply-mounting-instructions-xrp-2000-21-03-09.pdf
+    - kind: other
+      title: 'Sophos Firewall Config Studio: Flexi Port module compatibility checker'
+      url: https://docs.sophos.com/nsg/sophos-firewall/config-studio/index.html#/flexi-modules-guide
+    - kind: product-page
+      url: https://www.sophos.com/en-us/products/next-gen-firewall/xgs-1u-distributed-edge-firewalls
+  sources:
+    - https://support.sophos.com/support/s/article/KBA-000003353
+    - https://support.sophos.com/support/s/article/KBA-000002721
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Sophos/XGS-3100.yaml
+
+# depth_mm = the model, ear front to its rearmost part (Sophos: 438 x 405 x 44 mm (OI p. 5, body without brackets))
+depth_mm: 406.5
+
+# comments (OI / QSG)
+comments: Two long and two short rack mount brackets in the box (QSG p. 1; the long pair without sliding rails, the short pair with the optional 1U sliding rails, OI p. 11); no bracket part numbers published. Fixed internal AC supply, optional external redundant supply XRP 2000 on the rear RPS connector. One Flexi Port slot (A). 438 x 405 x 44 mm, 4.7 kg (OI p. 5).
+module-bays:
+  A:
+    modules: [XSBZTCHC8, XSBZTCHF8, XSAZTCHC6, XSAZTCHF4, XSBZTCHF6, XSAZTCHC8, XSBZTCHC4]
+
+power-ports:
+  add:
+    - name: RPS
+      type: other
+      why: 'internal-PS = the fixed internal AC supply (C14 + rocker at the rear; OI p. 5: 50 W idle / 182 W'
+
+# model3d (spec section 8); bay A shows its blank (empty:A) in the photos, no module types yet
+model3d:
+  file: assets/Sophos/XGS-3100.glb
+  far: assets/Sophos/XGS-3100.far.glb
+  empty: filler
+  renders:
+    front: assets/Sophos/XGS-3100.front.webp
+    rear: assets/Sophos/XGS-3100.rear.webp
+    iso: assets/Sophos/XGS-3100.iso.webp
+    model_sha256: ba44e5a1fdd3a1205cc3996d599c51df894cfd4352fb6f39f2cf777b57432e29
+  leds:
+    INT: {source: device.status}
+    EXT: {source: none}
+    SSD: {source: none}
+    BP_1_2: {source: none}
+    SPEED_F2: {source: none}
+    SPEED_F1: {source: none}
+    SPEED_MGMT: {source: none}
+    SPEED_LAN 1 (LAN): {source: none}
+    SPEED_LAN 2 (WAN): {source: none}
+    SPEED_LAN 3: {source: none}
+    SPEED_LAN 4: {source: none}
+    SPEED_LAN 5: {source: none}
+    SPEED_LAN 6: {source: none}
+    SPEED_LAN 7: {source: none}
+    SPEED_LAN 8: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): the brackets from the box in the flush front position (no Sophos drawing of
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none
