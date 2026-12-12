@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: sophos-firewalls
 name: Sophos firewalls
-version: 1.6.68
+version: 1.6.69
 license: CC-BY-4.0
 author: Christian Rose
 description: Sophos XGS 3100 and XG 210 firewalls.

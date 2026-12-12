@@ -69,7 +69,6 @@ model3d:
       source: device.status
       only: [amber, red]
     IDENTITY: {source: device.locate}
-    port:*: {source: interface.oper_status}
   renders:
     front: assets/Dell/ME5212.front.webp
     rear: assets/Dell/ME5212.rear.webp

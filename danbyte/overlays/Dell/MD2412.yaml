@@ -117,7 +117,6 @@ model3d:
     ELEC_FAULT: {source: none}
     MEM_FAULT: {source: none}
     PCI_FAULT: {source: none}
-    port:*: {source: interface.oper_status}
   renders:
     front: assets/Dell/MD2412.front.webp
     rear: assets/Dell/MD2412.rear.webp
