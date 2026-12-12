@@ -1,0 +1,43 @@
+---
+manufacturer: Cisco
+model: 2911 ISR
+slug: cisco-2911-isr
+part_number: CISCO2911/K9
+u_height: 2
+is_full_depth: false
+airflow: right-to-left
+is_powered: true
+comments: '[Cisco 2900 Series ISR Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/data_sheet_c78_553896.html). 19 in rack brackets in the box (HIG p87 / p95, stamped 700-16559-01, no orderable kit PID; four no. 8 flat-head screws per bracket); shown fitted flush with the I/O side. Cisco calls the bezel side front: this model puts the I/O side (ports, slots, PSU) at the front.'
+weight: 8.2
+weight_unit: kg
+front_image: true
+rear_image: true
+module-bays:
+  - name: EHWIC 0
+    position: '0'
+  - name: EHWIC 1
+    position: '1'
+  - name: EHWIC 2
+    position: '2'
+  - name: EHWIC 3
+    position: '3'
+  - name: SM 1
+    position: '1'
+  - name: PSU
+    position: '0'
+  - name: RPS
+    position: '0'
+console-ports:
+  - name: con0
+    type: rj-45
+  - name: aux0
+    type: rj-45
+  - name: usb
+    type: usb-mini-b
+interfaces:
+  - name: GigabitEthernet0/0
+    type: 1000base-t
+  - name: GigabitEthernet0/1
+    type: 1000base-t
+  - name: GigabitEthernet0/2
+    type: 1000base-t

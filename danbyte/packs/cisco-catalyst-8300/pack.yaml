@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: cisco-catalyst-8300
 name: Cisco Catalyst 8300
-version: 1.6.69
+version: 1.6.70
 license: CC-BY-4.0
 author: Christian Rose
 description: Catalyst 8300 edge routers.
@@ -10,4 +10,4 @@ blender: 5.3
 spec: 1.15
 requires: [generic-connectors]
 types:
-  device: [Cisco/C8300-2N2S-4T2X]
+  device: [Cisco/C8300-1N1S-4T2X, Cisco/C8300-1N1S-6T, Cisco/C8300-2N2S-4T2X, Cisco/C8300-2N2S-6T]

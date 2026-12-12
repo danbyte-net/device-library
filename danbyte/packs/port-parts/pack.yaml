@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: port-parts
 name: Port parts
-version: 1.6.69
+version: 1.6.70
 license: CC-BY-4.0
 author: Christian Rose
 description: The ports Danbyte's generated models draw - RJ45 and console jacks, SFP and QSFP cages, LC, SC and MPO adapters, keystone openings, 110 punch-down, USB, and IEC inlets and outlets.
