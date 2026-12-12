@@ -1,0 +1,7 @@
+---
+manufacturer: Dell
+model: 200 W AC power supply (N3000 Series)
+comments: 'Hot-swap 200 W AC PSU of the N3048 / N3024 (IG p. 27: two FRU bays, one PSU ships; V-Lock receptacle). Face after UG Figures 3-20 / 3-22: fan guard, C14 inlet (by shape), orange latch, one LED. Size not published: depth 190 mm is an estimate.'
+power-ports:
+  - name: PS-{module}
+    type: iec-60320-c14

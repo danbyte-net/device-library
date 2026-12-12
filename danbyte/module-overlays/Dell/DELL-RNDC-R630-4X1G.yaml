@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/4-x-1gbe-network-daughter-card-(poweredge-r630).yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [network]
+  family: PowerEdge
+  summary: Network daughter card with four 1GbE RJ45 ports for the PowerEdge R630.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R630 Owner's Manual (PDF)
+      url: https://dl.dell.com/topicspdf/poweredge-r630_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r630_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-RNDC-R630-4X1G.glb
+  far: assets/Dell/DELL-RNDC-R630-4X1G.far.glb
+  renders:
+    front: assets/Dell/DELL-RNDC-R630-4X1G.front.webp
+    rear: assets/Dell/DELL-RNDC-R630-4X1G.rear.webp
+    iso: assets/Dell/DELL-RNDC-R630-4X1G.iso.webp
+    model_sha256: 072b841776840af5115dfa956feddf183a4f2dac1e38f7eb1b72006401606a3f
+  leds:
+    ACT_{module}-1: {source: none}
+    ACT_{module}-2: {source: none}
+    ACT_{module}-3: {source: none}
+    ACT_{module}-4: {source: none}
+    port:*: {source: interface.oper_status}

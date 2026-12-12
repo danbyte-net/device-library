@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/s4048-fan-module-i-o-panel-to-psu-airflow.yaml
+meta:
+  category: module
+  module_kind: fan
+  roles: [cooling]
+  family: Dell EMC Networking S4000-ON Series
+  summary: Fan module for the S4048-ON, I/O-panel-to-PSU airflow.
+  links:
+    - kind: datasheet
+      title: Dell EMC Networking S4048-ON spec sheet
+      url: https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Dell-EMC-Networking-S4048-ON-Spec-Sheet.pdf
+    - kind: install-guide
+      title: Dell PowerSwitch S4048-ON Installation Guide
+      url: https://dl.dell.com/content/manual30473339-dell-powerswitch-s4048-on-installation-guide-february-2024.pdf?language=en-us
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/S4048-ON-FAN.glb
+  far: assets/Dell/S4048-ON-FAN.far.glb
+  renders:
+    front: assets/Dell/S4048-ON-FAN.front.webp
+    rear: assets/Dell/S4048-ON-FAN.rear.webp
+    iso: assets/Dell/S4048-ON-FAN.iso.webp
+    model_sha256: f32db1a73b67b009500cabc498abd6c74716906ff732d423a3b8e26800ec82ec
+  leds:
+    STATUS: {source: module.status}

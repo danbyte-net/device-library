@@ -1,0 +1,9 @@
+---
+manufacturer: Dell
+model: 2-port 10GbE SFP+ uplink module (S3100 Series)
+comments: 'Rear expansion module, 2 x 10G SFP+ (DS: hot swappable; IG p. 31: CAUTION, not hot-swappable: insert, then reboot).'
+interfaces:
+  - name: TenGigabitEthernet 1/{module}/1
+    type: 10gbase-x-sfpp
+  - name: TenGigabitEthernet 1/{module}/2
+    type: 10gbase-x-sfpp

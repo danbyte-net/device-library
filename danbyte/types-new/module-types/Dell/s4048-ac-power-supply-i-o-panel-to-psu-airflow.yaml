@@ -1,0 +1,7 @@
+---
+manufacturer: Dell
+model: S4048, AC Power Supply, I/O Panel to PSU Airflow
+comments: 'Hot-plug AC power supply, normal airflow (I/O panel to PSU), C14 inlet; release lever, LED below it (IG p. 23-24, Table 1: green normal, amber critical, flashing amber warning).'
+power-ports:
+  - name: PS{module}
+    type: iec-60320-c14

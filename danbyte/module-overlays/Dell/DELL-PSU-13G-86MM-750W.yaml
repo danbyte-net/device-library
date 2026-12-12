@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/750-w-ac-psu-(86-mm-13g-poweredge-r630).yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: PowerEdge
+  summary: 750 W AC hot-plug power supply for the PowerEdge R630.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R630 Owner's Manual (PDF)
+      url: https://dl.dell.com/topicspdf/poweredge-r630_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r630_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-PSU-13G-86MM-750W.glb
+  far: assets/Dell/DELL-PSU-13G-86MM-750W.far.glb
+  renders:
+    front: assets/Dell/DELL-PSU-13G-86MM-750W.front.webp
+    rear: assets/Dell/DELL-PSU-13G-86MM-750W.rear.webp
+    iso: assets/Dell/DELL-PSU-13G-86MM-750W.iso.webp
+    model_sha256: ed1b004793253e181af31473dca348d7cd61d83ca999421ab0ac684c72a657f7
+  leds:
+    PS_OK: {source: module.status}

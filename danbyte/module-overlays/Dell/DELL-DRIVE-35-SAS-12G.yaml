@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/3.5in-sas-sata-drive-12g-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerEdge
+  summary: 3.5-inch hot-plug SAS or SATA drive in the PowerEdge 12th-generation 3.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R420 Owner's Manual (PDF)
+      url: https://dl.dell.com/topicspdf/poweredge-r420_owners-manual_en-us.pdf
+  sources: ['https://dl.dell.com/topicspdf/poweredge-r420_owners-manual_en-us.pdf']
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-35-SAS-12G.glb
+  far: assets/Dell/DELL-DRIVE-35-SAS-12G.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-35-SAS-12G.front.webp
+    rear: assets/Dell/DELL-DRIVE-35-SAS-12G.rear.webp
+    iso: assets/Dell/DELL-DRIVE-35-SAS-12G.iso.webp
+    model_sha256: 664aafc3b48c6bd259fdf0768f9475578580bab6ff1ffe14dd6ecbd8f5e9f033
+  leds:
+    ACT: {source: none}
+    STATUS: {source: module.status}

@@ -1,0 +1,8 @@
+---
+manufacturer: Dell
+model: 550 W AC Platinum PSU (narrow, PowerEdge R420 / R430)
+comments: 'R420 Technical Guide: 550 W AC Platinum, redundant (also 350 W AC Platinum and 550 W AC Silver cabled); hot-plug, the narrow 12G / 13G 1U form (bay pitch about 52 mm, not the 13G 86 mm PSU). Face measured on the R430 Owner''s Manual Figure 7 line drawing (+-3 mm): C14 inlet in a black block (Technical Guide photos), earth side to the right, orange latch, light-grey handle bar, square vent holes right of the inlet (estimate); width, height and body depth are estimates. The handle is the PSU status light.'
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c14
+    maximum_draw: 550

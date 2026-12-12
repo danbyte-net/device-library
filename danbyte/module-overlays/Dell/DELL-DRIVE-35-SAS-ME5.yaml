@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/3.5in-sas-drive-powervault-me5-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: PowerVault
+  summary: 3.5-inch hot-plug SAS drive in the PowerVault ME5 2U 3.5-inch drive carrier.
+  links:
+    - kind: install-guide
+      title: Dell Technologies ME52XX Series Owner's Manual
+      url: https://dl.dell.com/content/manual42752333-dell-technologies-me52xx-series-owner-s-manual.pdf?language=en-us
+  sources:
+    - https://dl.dell.com/content/manual42752333-dell-technologies-me52xx-series-owner-s-manual.pdf?language=en-us
+
+model3d:
+  file: assets/Dell/DELL-DRIVE-35-SAS-ME5.glb
+  far: assets/Dell/DELL-DRIVE-35-SAS-ME5.far.glb
+  renders:
+    front: assets/Dell/DELL-DRIVE-35-SAS-ME5.front.webp
+    rear: assets/Dell/DELL-DRIVE-35-SAS-ME5.rear.webp
+    iso: assets/Dell/DELL-DRIVE-35-SAS-ME5.iso.webp
+    model_sha256: c699ee4895e8aec01e5ef781a3bca7de2f27b0bcbcbeeaeef045831f7fdf91d8
+  leds:
+    ACT: {source: none}
+    FAULT:
+      source: module.status
+      only: [amber]

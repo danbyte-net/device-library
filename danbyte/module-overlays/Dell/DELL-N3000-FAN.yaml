@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/fan-module-(n3000-series).yaml
+meta:
+  category: module
+  module_kind: fan
+  roles: [cooling]
+  family: Dell Networking N3000 Series
+  summary: Removable fan module with two fans for the N3000 Series.
+  links:
+    - kind: install-guide
+      title: Dell Networking N20xx and N30xx Series Switch Installation Guide
+      url: https://dl.dell.com/manuals/all-products/esuprt_ser_stor_net/esuprt_networking/esuprt_net_fxd_prt_swtchs/networking-n2000-series_install%20guide_en-us.pdf
+    - kind: other
+      title: Dell EMC Networking N-Series User's Configuration Guide
+      url: https://dl.dell.com/manuals/common/networking_nxxug_en-us.pdf
+    - kind: datasheet
+      title: Dell Networking N3000 Series spec sheet (French)
+      url: https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/fr/fr/ESG-Dell-Networking-N3000-Series-Spec-Sheet-French.pdf
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/DELL-N3000-FAN.glb
+  far: assets/Dell/DELL-N3000-FAN.far.glb
+  renders:
+    front: assets/Dell/DELL-N3000-FAN.front.webp
+    rear: assets/Dell/DELL-N3000-FAN.rear.webp
+    iso: assets/Dell/DELL-N3000-FAN.iso.webp
+    model_sha256: c46c63f66d830cacacdc215a0fb40cf99bbddc0683e90cf10b152212af572eac

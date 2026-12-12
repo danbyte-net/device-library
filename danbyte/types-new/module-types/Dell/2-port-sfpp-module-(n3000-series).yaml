@@ -1,0 +1,9 @@
+---
+manufacturer: Dell
+model: 2-port SFP+ module (N3000 Series)
+comments: 2-port SFP+ plug-in module for the N3000 Series rear expansion slot (IG p. 27, hot-swap). Face after the Dell S3100 Series Installation Guide (Figure 12); the 115 mm depth is an estimate.
+interfaces:
+  - name: Te1/{module}/1
+    type: 10gbase-x-sfpp
+  - name: Te1/{module}/2
+    type: 10gbase-x-sfpp

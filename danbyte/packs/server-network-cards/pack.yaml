@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: server-network-cards
 name: Server network cards
-version: 1.6.66
+version: 1.6.67
 license: CC-BY-4.0
 author: Christian Rose
 description: OCP 3.0, Dell rNDC and PCIe network cards from Dell, Intel and Broadcom, for any server with a matching slot.
@@ -15,10 +15,12 @@ types:
     - Dell/0FM487
     - Dell/540-BBUR
     - Dell/540-BFLP
+    - Dell/DELL-RNDC-R630-4X1G
     - Dell/R887V
     - Intel/E810-CQDA2-FH
     - Intel/E810-XXVDA2-FH
     - Intel/I350-T4-FH
+    - Intel/X520-DA2-FH
     - Intel/X550-T2-FH
     - Intel/X710-DA2-FH
     - Intel/XL710-QDA2-FH

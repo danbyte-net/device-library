@@ -1,0 +1,8 @@
+---
+manufacturer: Dell
+model: 750 W AC PSU (86 mm, 13G, PowerEdge R630)
+comments: 'R630 Owner''s Manual / Technical Guide: 13G hot-plug PSU in the 86 mm form. Face measured on the R630 Technical Guide rear photo (+-2.5 mm): C14 inlet in a black block, earth side to the right, fan in a black octagonal guard with four spokes and the rating on its hub, four screws, handle reach 18.6 mm (Zc - Zb). The handle is the PSU status light.'
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c14
+    maximum_draw: 750

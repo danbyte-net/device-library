@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Dell/PowerSwitch-N3048.yaml
+meta:
+  category: switch
+  roles: [access, distribution]
+  family: Dell Networking N3000 Series
+  summary: '1U stackable Layer 3 switch: 48 x 1GbE RJ-45 (47/48 combo with SFP), 2 x 10G SFP+, two rear mini-SAS stacking ports, a rear 2-port 10G expansion slot, two hot-swap PSU bays, a removable fan module.'
+  lifecycle:
+    end_of_sale: '2018-09-29'
+    end_of_support: '2023-09-28'
+    source: https://www.dell.com/en-us/work/shop/networkingwarranty/cp/networkingwarranty
+  links:
+    - kind: datasheet
+      title: Dell Networking N3000 Series spec sheet (French)
+      url: https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/fr/fr/ESG-Dell-Networking-N3000-Series-Spec-Sheet-French.pdf
+    - kind: install-guide
+      title: Dell Networking N20xx and N30xx Series Switch Installation Guide
+      url: https://dl.dell.com/manuals/all-products/esuprt_ser_stor_net/esuprt_networking/esuprt_net_fxd_prt_swtchs/networking-n2000-series_install%20guide_en-us.pdf
+    - kind: other
+      title: Dell EMC Networking N-Series User's Configuration Guide
+      url: https://dl.dell.com/manuals/common/networking_nxxug_en-us.pdf
+    - kind: support
+      title: 'Dell support: Networking N3000 Series'
+      url: https://www.dell.com/support/product-details/en-us/product/networking-n3000-series/overview
+  sources:
+    - https://www.dell.com/en-us/work/shop/networkingwarranty/cp/networkingwarranty
+    - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerSwitch-N3048.yaml
+
+# airflow (spec sheet: I/O side to PSU side), weight (spec sheet: 6.3 kg; with how many PSUs is not stated)
+airflow: front-to-rear
+weight: 6.3
+weight_unit: kg
+
+# size as modelled (Danbyte 2026-12-06: depth_mm = the model's measure): 434.0 x 43.5 face (IG p. 22);
+width_mm: 434.0
+height_mm: 43.5
+depth_mm: 439.1
+power-ports:
+  remove:
+    - name: PS1
+      why: the N3048's inlets are on its two hot-swap 200 W PSUs (Dell N20xx/N30xx IG p. 27), so they come with the PSU modules in bays PS-1 and PS-2
+
+module-bays:
+  add:
+    - name: PS-1
+      label: '1'
+      position: '1'
+      modules: [200 W AC power supply (N3000 Series)]
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+    - name: PS-2
+      label: '2'
+      position: '2'
+      modules: [200 W AC power supply (N3000 Series)]
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+    - name: Fan Module
+      position: '1'
+      modules: [Fan module (N3000 Series)]
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+    - name: Slot 1
+      position: '1'
+      modules: [2-port SFP+ module (N3000 Series), 2-port 10GBASE-T module (N3000 Series)]
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+
+interfaces:
+  add:
+    - name: Tw1/0/1
+      type: dell-stacking
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+      after: Te1/0/2
+    - name: Tw1/0/2
+      type: dell-stacking
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+      after: Tw1/0/1
+
+# model3d (spec section 8); the photos show both PSUs and the fan module fitted, Slot 1 with its blank (as shipped)
+model3d:
+  file: assets/Dell/N3048.glb
+  far: assets/Dell/N3048.far.glb
+  empty: filler
+  renders:
+    front: assets/Dell/N3048.front.webp
+    rear: assets/Dell/N3048.rear.webp
+    iso: assets/Dell/N3048.iso.webp
+    model_sha256: 4da347ff7cf5e8ccc79535701f0259cf4c9a6c87b80adb92fba60f5206544844
+    modules:
+      PS-1: 200 W AC power supply (N3000 Series)
+      PS-2: 200 W AC power supply (N3000 Series)
+      Fan Module: Fan module (N3000 Series)
+  leds:
+    ID_a: {source: device.stack_number, segment: a, digit: units}
+    ID_b: {source: device.stack_number, segment: b, digit: units}
+    ID_c: {source: device.stack_number, segment: c, digit: units}
+    ID_d: {source: device.stack_number, segment: d, digit: units}
+    ID_e: {source: device.stack_number, segment: e, digit: units}
+    ID_f: {source: device.stack_number, segment: f, digit: units}
+    ID_g: {source: device.stack_number, segment: g, digit: units}
+    ID10_a: {source: device.stack_number, segment: a, digit: tens}
+    ID10_b: {source: device.stack_number, segment: b, digit: tens}
+    ID10_c: {source: device.stack_number, segment: c, digit: tens}
+    ID10_d: {source: device.stack_number, segment: d, digit: tens}
+    ID10_e: {source: device.stack_number, segment: e, digit: tens}
+    ID10_f: {source: device.stack_number, segment: f, digit: tens}
+    ID10_g: {source: device.stack_number, segment: g, digit: tens}
+    TEMP: {source: none}
+    PSU1:
+      source: modules.status
+      bays: [PS-1]
+    STATUS: {source: device.status}
+    MASTER: {source: none}
+    PSU2:
+      source: modules.status
+      bays: [PS-2]
+    FAN:
+      source: modules.status
+      bays: [Fan Module]
+    CON_LINK: {source: none}
+    CON_R: {source: none}
+    ACT_Gi1/0/1: {source: none}
+    ACT_Gi1/0/2: {source: none}
+    ACT_Gi1/0/3: {source: none}
+    ACT_Gi1/0/4: {source: none}
+    ACT_Gi1/0/5: {source: none}
+    ACT_Gi1/0/6: {source: none}
+    ACT_Gi1/0/7: {source: none}
+    ACT_Gi1/0/8: {source: none}
+    ACT_Gi1/0/9: {source: none}
+    ACT_Gi1/0/10: {source: none}
+    ACT_Gi1/0/11: {source: none}
+    ACT_Gi1/0/12: {source: none}
+    ACT_Gi1/0/13: {source: none}
+    ACT_Gi1/0/14: {source: none}
+    ACT_Gi1/0/15: {source: none}
+    ACT_Gi1/0/16: {source: none}
+    ACT_Gi1/0/17: {source: none}
+    ACT_Gi1/0/18: {source: none}
+    ACT_Gi1/0/19: {source: none}
+    ACT_Gi1/0/20: {source: none}
+    ACT_Gi1/0/21: {source: none}
+    ACT_Gi1/0/22: {source: none}
+    ACT_Gi1/0/23: {source: none}
+    ACT_Gi1/0/24: {source: none}
+    ACT_Gi1/0/25: {source: none}
+    ACT_Gi1/0/26: {source: none}
+    ACT_Gi1/0/27: {source: none}
+    ACT_Gi1/0/28: {source: none}
+    ACT_Gi1/0/29: {source: none}
+    ACT_Gi1/0/30: {source: none}
+    ACT_Gi1/0/31: {source: none}
+    ACT_Gi1/0/32: {source: none}
+    ACT_Gi1/0/33: {source: none}
+    ACT_Gi1/0/34: {source: none}
+    ACT_Gi1/0/35: {source: none}
+    ACT_Gi1/0/36: {source: none}
+    ACT_Gi1/0/37: {source: none}
+    ACT_Gi1/0/38: {source: none}
+    ACT_Gi1/0/39: {source: none}
+    ACT_Gi1/0/40: {source: none}
+    ACT_Gi1/0/41: {source: none}
+    ACT_Gi1/0/42: {source: none}
+    ACT_Gi1/0/43: {source: none}
+    ACT_Gi1/0/44: {source: none}
+    ACT_Gi1/0/45: {source: none}
+    ACT_Gi1/0/46: {source: none}
+    ACT_Gi1/0/47: {source: none}
+    ACT_Gi1/0/48: {source: none}
+    ACT_Management1: {source: none}
+    SFP_LNK_Gi1/0/47: {source: none}
+    SFP_ACT_Gi1/0/47: {source: none}
+    SFP_LNK_Gi1/0/48: {source: none}
+    SFP_ACT_Gi1/0/48: {source: none}
+    ACT_Te1/0/1: {source: none}
+    ACT_Te1/0/2: {source: none}
+    ACT_Tw1/0/1: {source: none}
+    ACT_Tw1/0/2: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (Danbyte 2026-12-06): the N3048 mounts on Dell ReadyRails only (IG p. 29-34: inner chassis
+rack_mount: {ears: false, rails: fixed}

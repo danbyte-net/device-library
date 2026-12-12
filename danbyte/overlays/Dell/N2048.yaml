@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Dell/PowerSwitch-N2048.yaml
+meta:
+  category: switch
+  roles: [access]
+  family: Dell Networking N2000 Series
+  summary: '1U stackable Layer 2+ switch: 48 x 1GbE RJ-45, 2 x 10G SFP+, two rear mini-SAS stacking ports, internal 100 W PSU with an RPS DC input.'
+  lifecycle:
+    end_of_sale: '2020-10-30'
+    end_of_support: '2025-10-29'
+    source: https://www.dell.com/en-us/work/shop/networkingwarranty/cp/networkingwarranty
+  links:
+    - kind: datasheet
+      title: Dell Networking N2000 Series spec sheet
+      url: https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/ESG-Dell-Networking-N2000-Series-Spec-Sheet-English.pdf
+    - kind: install-guide
+      title: Dell Networking N20xx and N30xx Series Switch Installation Guide
+      url: https://dl.dell.com/manuals/all-products/esuprt_ser_stor_net/esuprt_networking/esuprt_net_fxd_prt_swtchs/networking-n2000-series_install%20guide_en-us.pdf
+    - kind: other
+      title: Dell EMC Networking N-Series User's Configuration Guide
+      url: https://dl.dell.com/manuals/common/networking_nxxug_en-us.pdf
+  sources:
+    - https://www.dell.com/en-us/work/shop/networkingwarranty/cp/networkingwarranty
+    - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerSwitch-N2048.yaml
+
+# weight (spec sheet: 4.05 kg)
+weight: 4.05
+weight_unit: kg
+power-ports:
+  add:
+    - name: RPS
+      type: other
+      why: Dell RPS/MPS DC input (multi-pin); "RPS DC IN 12V 15A" (UG Figure 3-11), for the RPS720 (IG p. 9)
+
+interfaces:
+  add:
+    - name: Tw1/0/1
+      type: dell-stacking
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+    - name: Tw1/0/2
+      type: dell-stacking
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+
+# model3d (spec section 8); the photos show the unit as shipped
+model3d:
+  file: assets/Dell/N2048.glb
+  far: assets/Dell/N2048.far.glb
+  renders:
+    front: assets/Dell/N2048.front.webp
+    rear: assets/Dell/N2048.rear.webp
+    iso: assets/Dell/N2048.iso.webp
+    model_sha256: 13466f072f42e18f7c9b4ba3011ac0191f9157dd3838fb7c3941f3df6aeccb12
+  leds:
+    ID_a: {source: device.stack_number, segment: a, digit: units}
+    ID_b: {source: device.stack_number, segment: b, digit: units}
+    ID_c: {source: device.stack_number, segment: c, digit: units}
+    ID_d: {source: device.stack_number, segment: d, digit: units}
+    ID_e: {source: device.stack_number, segment: e, digit: units}
+    ID_f: {source: device.stack_number, segment: f, digit: units}
+    ID_g: {source: device.stack_number, segment: g, digit: units}
+    ID10_a: {source: device.stack_number, segment: a, digit: tens}
+    ID10_b: {source: device.stack_number, segment: b, digit: tens}
+    ID10_c: {source: device.stack_number, segment: c, digit: tens}
+    ID10_d: {source: device.stack_number, segment: d, digit: tens}
+    ID10_e: {source: device.stack_number, segment: e, digit: tens}
+    ID10_f: {source: device.stack_number, segment: f, digit: tens}
+    ID10_g: {source: device.stack_number, segment: g, digit: tens}
+    TEMP: {source: none}
+    POWER:
+      source: device.status
+      only: [green]
+    STATUS: {source: device.status}
+    MASTER: {source: none}
+    RPS: {source: none}
+    FAN: {source: none}
+    CON_LINK: {source: none}
+    CON_R: {source: none}
+    ACT_Gi1/0/1: {source: none}
+    ACT_Gi1/0/2: {source: none}
+    ACT_Gi1/0/3: {source: none}
+    ACT_Gi1/0/4: {source: none}
+    ACT_Gi1/0/5: {source: none}
+    ACT_Gi1/0/6: {source: none}
+    ACT_Gi1/0/7: {source: none}
+    ACT_Gi1/0/8: {source: none}
+    ACT_Gi1/0/9: {source: none}
+    ACT_Gi1/0/10: {source: none}
+    ACT_Gi1/0/11: {source: none}
+    ACT_Gi1/0/12: {source: none}
+    ACT_Gi1/0/13: {source: none}
+    ACT_Gi1/0/14: {source: none}
+    ACT_Gi1/0/15: {source: none}
+    ACT_Gi1/0/16: {source: none}
+    ACT_Gi1/0/17: {source: none}
+    ACT_Gi1/0/18: {source: none}
+    ACT_Gi1/0/19: {source: none}
+    ACT_Gi1/0/20: {source: none}
+    ACT_Gi1/0/21: {source: none}
+    ACT_Gi1/0/22: {source: none}
+    ACT_Gi1/0/23: {source: none}
+    ACT_Gi1/0/24: {source: none}
+    ACT_Gi1/0/25: {source: none}
+    ACT_Gi1/0/26: {source: none}
+    ACT_Gi1/0/27: {source: none}
+    ACT_Gi1/0/28: {source: none}
+    ACT_Gi1/0/29: {source: none}
+    ACT_Gi1/0/30: {source: none}
+    ACT_Gi1/0/31: {source: none}
+    ACT_Gi1/0/32: {source: none}
+    ACT_Gi1/0/33: {source: none}
+    ACT_Gi1/0/34: {source: none}
+    ACT_Gi1/0/35: {source: none}
+    ACT_Gi1/0/36: {source: none}
+    ACT_Gi1/0/37: {source: none}
+    ACT_Gi1/0/38: {source: none}
+    ACT_Gi1/0/39: {source: none}
+    ACT_Gi1/0/40: {source: none}
+    ACT_Gi1/0/41: {source: none}
+    ACT_Gi1/0/42: {source: none}
+    ACT_Gi1/0/43: {source: none}
+    ACT_Gi1/0/44: {source: none}
+    ACT_Gi1/0/45: {source: none}
+    ACT_Gi1/0/46: {source: none}
+    ACT_Gi1/0/47: {source: none}
+    ACT_Gi1/0/48: {source: none}
+    ACT_Te1/0/1: {source: none}
+    ACT_Te1/0/2: {source: none}
+    ACT_Tw1/0/1: {source: none}
+    ACT_Tw1/0/2: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11, REVIEW-25): the two bolt-on mounting brackets in the box (IG p. 10: "two
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

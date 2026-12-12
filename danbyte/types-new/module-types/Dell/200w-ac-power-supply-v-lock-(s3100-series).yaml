@@ -1,0 +1,8 @@
+---
+manufacturer: Dell
+model: 200W AC Power Supply, V-Lock (S3100 Series)
+comments: Hot-swappable 200 W AC power supply with integrated fans for the S3124, S3124F and S3148 (DS); V-lock receptacle for a V-lock cord (IG p. 12); orange release lever, grab handle with the PSU LED (off / green / red, IG Table 9).
+power-ports:
+  - name: PS{module}
+    type: iec-60320-c14
+    maximum_draw: 200

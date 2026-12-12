@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/s4048-ac-power-supply-i-o-panel-to-psu-airflow.yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: Dell EMC Networking S4000-ON Series
+  summary: AC hot-plug power supply for the S4048-ON, I/O-panel-to-PSU airflow, C14 inlet.
+  links:
+    - kind: datasheet
+      title: Dell EMC Networking S4048-ON spec sheet
+      url: https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Dell-EMC-Networking-S4048-ON-Spec-Sheet.pdf
+    - kind: install-guide
+      title: Dell PowerSwitch S4048-ON Installation Guide
+      url: https://dl.dell.com/content/manual30473339-dell-powerswitch-s4048-on-installation-guide-february-2024.pdf?language=en-us
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/S4048-ON-PSU-AC.glb
+  far: assets/Dell/S4048-ON-PSU-AC.far.glb
+  renders:
+    front: assets/Dell/S4048-ON-PSU-AC.front.webp
+    rear: assets/Dell/S4048-ON-PSU-AC.rear.webp
+    iso: assets/Dell/S4048-ON-PSU-AC.iso.webp
+    model_sha256: fc1d0f711617f8f6f8d41b7f36acee80eeae50f956d2bea85dbe82b567a1cc8e
+  leds:
+    STATUS: {source: module.status}

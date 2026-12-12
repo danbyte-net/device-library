@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: cisco-industrial-ethernet
+name: Cisco industrial switches
+version: 1.6.67
+license: CC-BY-4.0
+author: Christian Rose
+description: Cisco Catalyst IE9300 rugged rack switches and IE3100 DIN-rail switches.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors, port-parts]
+types:
+  device: [Cisco/IE-3100-8P2C-E, Cisco/IE-9310-16P8S4X-E]

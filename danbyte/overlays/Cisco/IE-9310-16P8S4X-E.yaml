@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/IE-9310-16P8S4X-E.yaml
+meta:
+  category: switch
+  roles: [access, poe, industrial]
+  family: Catalyst IE9300
+  summary: 1RU rugged industrial switch with 16 PoE+ gigabit ports, 8 gigabit SFP ports and 4 10G SFP+ uplinks
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst IE9300 Rugged Series Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-ie9300-rugged-series/catalyst-ie9300-rugged-series-ds.html
+    - kind: install-guide
+      title: Cisco Catalyst IE9300 Rugged Series Switch Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/IIOT/switches/ie9300/hw-install-guide/ie93xx-hig.pdf
+    - kind: support
+      url: https://www.cisco.com/c/en/us/support/switches/catalyst-ie9300-rugged-series/series.html
+    - kind: product-page
+      url: https://www.cisco.com/site/us/en/products/networking/industrial-switches/catalyst-ie9300-rugged-series/index.html
+  sources: ['https://www.cisco.com/c/dam/en/us/td/i/300001-400000/350001-360000/359001-360000/359283.jpg']
+
+module-bays:
+  PSU 1:
+    modules:
+      - PWR-RGD-AC-DC-H
+      - PWR-RGD-LOW-DC-H
+      - PWR-RGD-AC-DC-250
+      - PWR-RGD-AC-DC-400
+      - PWR-RGD-AC-DC
+      - PWR-RGD-LOW-DC
+    why: 'bays added (no upstream file): two hot-swap PSU slots at the rear (HIG p. 8, FIG-4: PSU 1 left, PSU 2'
+  PSU 2:
+    modules:
+      - PWR-RGD-AC-DC-H
+      - PWR-RGD-LOW-DC-H
+      - PWR-RGD-AC-DC-250
+      - PWR-RGD-AC-DC-400
+      - PWR-RGD-AC-DC
+      - PWR-RGD-LOW-DC
+
+aux-ports:
+  add:
+    - name: Alarm
+      type: other
+      why: the alarm RJ45 (4 dry-contact inputs + 1 relay output on one connector, HIG p. 85); no NetBox
+
+# model3d (spec section 8); the photos show both PSU bays with their blank covers (the PSU modules are
+model3d:
+  file: assets/Cisco/IE-9310-16P8S4X-E.glb
+  far: assets/Cisco/IE-9310-16P8S4X-E.far.glb
+  empty: filler
+  renders:
+    front: assets/Cisco/IE-9310-16P8S4X-E.front.webp
+    rear: assets/Cisco/IE-9310-16P8S4X-E.rear.webp
+    iso: assets/Cisco/IE-9310-16P8S4X-E.iso.webp
+    model_sha256: 9cc77d35706bfb6aaf1e17e985c307dee0d3a966079ccfdd0aeb290fd4cb200a
+  leds:
+    SYS: {source: device.status}
+    PSU1: {source: none}
+    PSU2: {source: none}
+    SPEED: {source: none}
+    DUPLEX: {source: none}
+    REDUN: {source: none}
+    STACK: {source: none}
+    POE: {source: none}
+    ALM_IN1: {source: none}
+    ALM_IN2: {source: none}
+    ALM_IN3: {source: none}
+    ALM_IN4: {source: none}
+    ALM_OUT: {source: none}
+    SETUP: {source: none}
+    USB_CON: {source: none}
+    USB_HOST: {source: none}
+    SD: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): RM-RGD-19IN= brackets, front / middle / rear positions (HIG p. 24-26, Figures
+rack_mount:
+  ears: true
+  positions: {front: 0, mid: 140, rear: 355.6}
+  default: front
+  rails: none

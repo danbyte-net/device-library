@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/s3100-fan.yaml
+meta:
+  category: module
+  module_kind: fan
+  roles: [cooling]
+  family: Dell Networking S3100 Series
+  summary: Two-fan tray for the S3100 switches, I/O-to-PSU airflow.
+  links:
+    - kind: datasheet
+      title: Dell Networking S3100 Series spec sheet
+      url: https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/en/aa/Dell_Networking_S3100_Series_Spec_Sheet.pdf
+    - kind: install-guide
+      title: Dell Networking S3100 Series Installation Guide
+      url: https://dl.dell.com/content/manual40229419-dell-networking-s3100-series-installation-guide-march-2022.pdf?language=en-us
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/S3100-FAN.glb
+  far: assets/Dell/S3100-FAN.far.glb
+  renders:
+    front: assets/Dell/S3100-FAN.front.webp
+    rear: assets/Dell/S3100-FAN.rear.webp
+    iso: assets/Dell/S3100-FAN.iso.webp
+    model_sha256: b930256dbe8c6c84db0fb2514d6bffcdabe6927cbb11f6a066349e1106aa2995
+  leds:
+    STATUS: {source: none}

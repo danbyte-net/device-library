@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/550-w-ac-platinum-psu-(narrow-poweredge-r420---r430).yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: PowerEdge
+  summary: 550 W AC hot-plug power supply for the PowerEdge R420 / R430.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R420 Owner's Manual (PDF)
+      url: https://dl.dell.com/topicspdf/poweredge-r420_owners-manual_en-us.pdf
+    - kind: install-guide
+      title: Dell PowerEdge R430 Owner's Manual (PDF)
+      url: https://dl.dell.com/topicspdf/poweredge-r430_owners-manual_en-us.pdf
+  sources:
+    - https://dl.dell.com/topicspdf/poweredge-r420_owners-manual_en-us.pdf
+    - https://dl.dell.com/topicspdf/poweredge-r430_owners-manual_en-us.pdf
+
+model3d:
+  file: assets/Dell/DELL-PSU-NARROW-550W.glb
+  far: assets/Dell/DELL-PSU-NARROW-550W.far.glb
+  renders:
+    front: assets/Dell/DELL-PSU-NARROW-550W.front.webp
+    rear: assets/Dell/DELL-PSU-NARROW-550W.rear.webp
+    iso: assets/Dell/DELL-PSU-NARROW-550W.iso.webp
+    model_sha256: 11e5c32e7473f9d3b4c58684a0dfb4913efa57f84ef8e445202474e79f460bf6
+  leds:
+    PS_OK: {source: module.status}

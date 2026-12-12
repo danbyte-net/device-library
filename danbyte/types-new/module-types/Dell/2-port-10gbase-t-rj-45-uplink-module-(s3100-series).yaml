@@ -1,0 +1,9 @@
+---
+manufacturer: Dell
+model: 2-port 10GBASE-T RJ-45 uplink module (S3100 Series)
+comments: 'Rear expansion module, 2 x 10GBASE-T RJ-45 (DS: hot swappable; IG p. 31: CAUTION, not hot-swappable: insert, then reboot).'
+interfaces:
+  - name: TenGigabitEthernet 1/{module}/1
+    type: 10gbase-t
+  - name: TenGigabitEthernet 1/{module}/2
+    type: 10gbase-t
