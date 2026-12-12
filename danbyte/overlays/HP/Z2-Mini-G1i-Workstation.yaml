@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema/overlay.schema.json
 # Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
 format: danbyte-library/v1
-upstream: danbyte/types-new/device-types/HP/Z2_Mini_G1i.yaml
+upstream: danbyte/types-new/device-types/HP/Z2-Mini-G1i-Workstation.yaml
 meta:
   category: server
   roles: [workstation, desktop]
@@ -78,13 +78,13 @@ module-bays:
 
 # model3d (spec section 8); port side = -X (MSG "Left"), front / rear ends of that side: ESTIMATE (BUILD_NOTES)
 model3d:
-  file: assets/HP/Z2_Mini_G1i.glb
-  far: assets/HP/Z2_Mini_G1i.far.glb
+  file: assets/HP/Z2-Mini-G1i-Workstation.glb
+  far: assets/HP/Z2-Mini-G1i-Workstation.far.glb
   empty: filler
   renders:
-    front: assets/HP/Z2_Mini_G1i.front.webp
-    rear: assets/HP/Z2_Mini_G1i.rear.webp
-    iso: assets/HP/Z2_Mini_G1i.iso.webp
+    front: assets/HP/Z2-Mini-G1i-Workstation.front.webp
+    rear: assets/HP/Z2-Mini-G1i-Workstation.rear.webp
+    iso: assets/HP/Z2-Mini-G1i-Workstation.iso.webp
     model_sha256: 4acef12d378e2b7d2a7e80306327051b591bd3c4794f62a5edfb13e17a2cdf97
   leds:
     POWER: {source: device.status}

@@ -10,4 +10,4 @@ blender: 5.3
 spec: 1.15
 requires: [generic-connectors]
 types:
-  device: [HP/Z2_Mini_G1i]
+  device: [HP/Z2-Mini-G1i-Workstation]

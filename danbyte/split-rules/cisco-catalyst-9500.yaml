@@ -407,5 +407,5 @@ rules:
   - match: "device/Sophos/XG-210"
     why:
       "module-bays/A": "the XG 210's Flexi Port modular bay (Sophos XG 210 brochure p. 8, one 'Flexi Port' modular bay); upstream has none, named A as on the XGS"
-  - match: "device/HP/Z2_Mini_*"
+  - match: "device/HP/Z2*"
     pack: hp-workstations
