@@ -10,8 +10,6 @@ is_powered: true
 comments: '[Cisco 2900 Series ISR Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/data_sheet_c78_553896.html). 19 in rack brackets in the box (HIG p87 / p95, stamped 700-16559-01, no orderable kit PID; four no. 8 flat-head screws per bracket); shown fitted flush with the I/O side. Cisco calls the bezel side front: this model puts the I/O side (ports, slots, PSU) at the front.'
 weight: 8.2
 weight_unit: kg
-front_image: true
-rear_image: true
 module-bays:
   - name: EHWIC 0
     position: '0'
