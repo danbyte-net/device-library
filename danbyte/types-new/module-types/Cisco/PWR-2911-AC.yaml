@@ -1,0 +1,9 @@
+---
+manufacturer: Cisco
+model: 2911 AC Power Supply
+part_number: PWR-2911-AC
+comments: 'AC power supply of the Cisco 2911 (EOL11158: Cisco 2911 AC Power Supply). Slides out of the I/O side (HIG p183); its bezel-side end carries the AC OK LED, the on/off rocker and the C14 inlet (HIG Fig 1-4, earth pin at the bottom). AC 100-240 V, 47-63 Hz. Length not published (model: the full chassis depth, estimate).'
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c14
+    maximum_draw: 210

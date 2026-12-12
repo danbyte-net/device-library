@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/2911-ISR.yaml
+meta:
+  category: router
+  roles: [edge, wan]
+  family: Cisco 2900 Series Integrated Services Routers
+  summary: 2RU branch router with three GbE RJ45 ports, RJ45 and mini-USB consoles, AUX, four EHWIC slots, one service-module slot, a field-replaceable power supply and an RPS adapter position.
+  lifecycle:
+    end_of_sale: '2017-12-09'
+    end_of_security_updates: '2020-12-08'
+    end_of_support: '2022-12-31'
+    source: https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
+  links:
+    - kind: datasheet
+      title: Cisco 2900 Series Integrated Services Routers Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/data_sheet_c78_553896.html
+    - kind: install-guide
+      title: Cisco 3900 Series and Cisco 2900 Series Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide.pdf
+    - kind: install-guide
+      title: 'Cisco 3900 / 2900 Hardware Installation Guide: Overview of the Routers'
+      url: https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide/Overview.html
+    - kind: eol-notice
+      title: 'EOL11158 (Amended): End-of-Sale and End-of-Life Announcement for the Cisco 2900 Series Integrated Services Routers'
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
+  sources:
+    - https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/data_sheet_c78_553896.html
+    - https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
+
+# depth_mm = the model, I/O face to the bezel (Cisco 12 in = 304.8 mm, brackets flush)
+depth_mm: 305.4
+module-bays:
+  PSU:
+    modules: [PWR-2911-AC, PWR-2911-POE, PWR-2911-DC, PWR-2911-DC-POE]
+    why: the power supply slides out of the I/O side (HIG p183); without it a PS blank panel (I/O) and a PS
+  RPS:
+    modules: [RPS-ADPTR-2911]
+    why: RPS adapter position on the bezel side (HIG Fig 1-4 callout 9, blank panel shown); RPS-ADPTR-2911
+
+# model3d (spec section 8); photos with PWR-2911-AC seated, the EHWIC / SM / RPS bays show their blanks
+model3d:
+  file: assets/Cisco/2911-ISR.glb
+  far: assets/Cisco/2911-ISR.far.glb
+  empty: filler
+  renders:
+    front: assets/Cisco/2911-ISR.front.webp
+    rear: assets/Cisco/2911-ISR.rear.webp
+    iso: assets/Cisco/2911-ISR.iso.webp
+    model_sha256: 01a80c125ee6a8cd4fbceb10cc9ef72becc24a7e44b8240b7c696caab0227bd1
+    modules: {PSU: PWR-2911-AC}
+  leds:
+    SYS: {source: device.status}
+    ACT: {source: none}
+    POE: {source: none}
+    RPS: {source: none}
+    PS:
+      source: modules.status
+      bays: [PSU]
+    CF1: {source: none}
+    CF0: {source: none}
+    ISM: {source: none}
+    PVDM1: {source: none}
+    PVDM0: {source: none}
+    EN_USB: {source: none}
+    EN_CON: {source: none}
+    SPEED_0/0: {source: none}
+    SPEED_0/1: {source: none}
+    SPEED_0/2: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11 / 1.15): HIG p87 figs 3-4..3-7: brackets at the I/O end (Cisco 'back mounting',
+rack_mount:
+  ears: true
+  positions: {front: 0, reversed: 0}
+  default: front
+  rails: none

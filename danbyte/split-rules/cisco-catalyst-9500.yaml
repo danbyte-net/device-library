@@ -39,6 +39,10 @@ packs:
     name: Cisco Catalyst 8300
     description: Catalyst 8300 edge routers.
     requires: [generic-connectors]
+  cisco-isr-g2:
+    name: Cisco ISR G2
+    description: Cisco 2900 series Integrated Services Routers with their power supplies.
+    requires: [generic-connectors]
   cisco-catalyst-3650:
     name: Cisco Catalyst 3650
     description: Catalyst 3650 switches with their power supplies, fan and stack kit.
@@ -409,3 +413,11 @@ rules:
       "module-bays/A": "the XG 210's Flexi Port modular bay (Sophos XG 210 brochure p. 8, one 'Flexi Port' modular bay); upstream has none, named A as on the XGS"
   - match: "device/HP/Z2*"
     pack: hp-workstations
+  - match: "device/Cisco/C8300-2N2S-6T"
+    why:
+      "interfaces/TenGigabitEthernet0/0/4": "the C8300-2N2S-6T's two SFP ports are 1G (Hardware Installation Guide, Overview fig. 3: 'SFP/1 GE port (1G 0/0/4)' / '(1G 0/0/5)'), so IOS-XE names them GigabitEthernet0/0/4-5; upstream's TenGigabitEthernet0/0/4-5 are replaced"
+      "interfaces/TenGigabitEthernet0/0/5": "the C8300-2N2S-6T's two SFP ports are 1G (Hardware Installation Guide, Overview fig. 3: 'SFP/1 GE port (1G 0/0/4)' / '(1G 0/0/5)'), so IOS-XE names them GigabitEthernet0/0/4-5; upstream's TenGigabitEthernet0/0/4-5 are replaced"
+  - match: "device/Cisco/2911-ISR"
+    pack: cisco-isr-g2
+  - match: "module/Cisco/PWR-2911-*"
+    pack: cisco-isr-g2

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Cisco/PWR-2911-AC.yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: Cisco 2900 Series Integrated Services Routers
+  summary: AC power supply for the Cisco 2911 with C14 inlet, on/off rocker and AC OK LED at the bezel end and two captive screws on the I/O side.
+  lifecycle:
+    end_of_sale: '2017-12-09'
+    end_of_security_updates: '2020-12-08'
+    end_of_support: '2022-12-31'
+    source: https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
+  links:
+    - kind: datasheet
+      title: Cisco 2900 Series Integrated Services Routers Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/data_sheet_c78_553896.html
+    - kind: install-guide
+      title: Cisco 3900 Series and Cisco 2900 Series Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/routers/access/2900/hardware/installation/guide/Hardware_Installation_Guide.pdf
+    - kind: eol-notice
+      title: 'EOL11158 (Amended): End-of-Sale and End-of-Life Announcement for the Cisco 2900 Series Integrated Services Routers'
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
+  sources:
+    - https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
+
+model3d:
+  file: assets/Cisco/PWR-2911-AC.glb
+  far: assets/Cisco/PWR-2911-AC.far.glb
+  renders:
+    front: assets/Cisco/PWR-2911-AC.front.webp
+    rear: assets/Cisco/PWR-2911-AC.rear.webp
+    iso: assets/Cisco/PWR-2911-AC.iso.webp
+    model_sha256: 4bf4b88291c9bc06d612eb2bc5fab8317b1e7dfe7952d38618403ecc36f9a986
+  leds:
+    AC_OK: {source: module.status}

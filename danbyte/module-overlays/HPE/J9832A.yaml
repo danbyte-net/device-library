@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/HPE/J9832A.yaml
+meta:
+  category: module
+  module_kind: fan
+  family: Aruba 5400R zl2
+  summary: Fan tray for the 5412R zl2 chassis.
+  links:
+    - kind: install-guide
+      title: HP 5400R zl2 Switches Installation and Getting Started Guide (5998-7652)
+      url: https://support.hpe.com/hpesc/public/api/document/emr_na-c04655001?docLocale=en_US
+    - kind: datasheet
+      title: QuickSpecs HPE Aruba Networking 5400R zl2 Switch Series (c04293383)
+      url: https://support.hpe.com/hpesc/public/api/document/c04293383
+
+model3d:
+  file: assets/HPE/J9832A.glb
+  far: assets/HPE/J9832A.far.glb
+  renders:
+    front: assets/HPE/J9832A.front.webp
+    rear: assets/HPE/J9832A.rear.webp
+    iso: assets/HPE/J9832A.iso.webp
+    model_sha256: 7cbbb1e3b46e9160d5713ca0ab338e192d6ccc6cf4e7d8a8b9bd69fb0fc5abf4
+  leds:
+    POWER: {source: module.status}
+    FAULT:
+      source: module.status
+      only: [amber, red]
+    LOCATOR: {source: none}
