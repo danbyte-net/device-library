@@ -399,10 +399,20 @@ NETBOX_PORT_TYPES = {"lc-duplex": "lc", "lc-apc-duplex": "lc-apc", "sc-duplex": 
                      "mpo-8": "mpo", "mpo-12": "mpo", "mpo-16": "mpo", "mpo-24": "mpo"}
 
 
+#: Danbyte's interface types (extension types) as NetBox can hold them.
+NETBOX_INTERFACE_TYPES = {"dell-stacking": "other"}
+
+
 def netbox_port_types(doc: dict) -> dict:
     """``doc`` with front and rear port types NetBox doesn't list mapped to
-    the NetBox type of the same connector."""
+    the NetBox type of the same connector, and Danbyte's interface types to
+    ``other``."""
     out = dict(doc)
+    items = doc.get("interfaces")
+    if isinstance(items, list):
+        out["interfaces"] = [{**i, "type": NETBOX_INTERFACE_TYPES[i["type"]]}
+                             if isinstance(i, dict) and i.get("type") in NETBOX_INTERFACE_TYPES else i
+                             for i in items]
     for section in ("front-ports", "rear-ports"):
         items = doc.get(section)
         if isinstance(items, list):

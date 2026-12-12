@@ -97,6 +97,7 @@ def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -
         "roles": list(meta.get("roles") or []),
         "summary": meta.get("summary"),
         "u_height": _num(record.get("u_height")),
+        "din_profiles": [str(x) for x in record.get("din_profiles") or []],
         "airflow": record.get("airflow"),
         "weight": weight,
         "max_power_w": sum(draws) if draws else None,

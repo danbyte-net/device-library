@@ -128,6 +128,17 @@
             "null"
           ]
         },
+        "din_profiles": {
+          "description": "The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`); empty for anything else. Such a unit has `u_height` 0.",
+          "type": "array",
+          "items": {
+            "enum": [
+              "ts35",
+              "ts15",
+              "g32"
+            ]
+          }
+        },
         "airflow": {
           "$ref": "#/$defs/nullableString"
         },
@@ -438,6 +449,7 @@
                 "enum": [
                   "interface",
                   "console",
+                  "aux-port",
                   "power-port",
                   "power-outlet",
                   "front-port",

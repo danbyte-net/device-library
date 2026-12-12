@@ -85,6 +85,38 @@ def test_glb_names_against_the_yaml(tmp_path):
     assert any("led:SYS has no binding" in w for w in r.warnings)
 
 
+def test_din_rail_unit_with_aux_port_and_lane_leds(tmp_path):
+    repo = _repo(tmp_path, """upstream: device-types/Acme/X1.yaml
+din_profiles: [ts35]
+din_rail_mm: 60
+aux-ports:
+  add:
+    - {name: Alarm, type: other, why: alarm contacts}
+interfaces:
+  Gi1/0/1: {type: dell-stacking}
+model3d:
+  file: assets/Acme/X1.glb
+  leds:
+    ID_a: {source: device.stack_number, segment: a, digit: tens}
+    port:Gi1/0/1:2: {source: none}
+""", good_glb(names=("bay:PS-A", "empty:PS-A", "port:Gi1/0/1", "port:Alarm", "led:port:Gi1/0/1:2",
+                     "led:ID_a")))
+    r = _one(repo)
+    assert r.errors == [] and r.warnings == []
+
+
+@pytest.mark.parametrize("overlay, fragment", [
+    ("din_profiles: [ts99]\n", "din_profiles"),
+    ("aux-ports:\n  add: [{name: A, type: bogus, why: x}]\n", "aux-ports"),
+    ("model3d:\n  file: assets/Acme/X1.glb\n  leds: {ID_a: {source: device.stack_number, segment: a, "
+     "digit: hundreds}}\n", "digit"),
+])
+def test_din_aux_and_digit_values_are_checked(tmp_path, overlay, fragment):
+    r = _one(_repo(tmp_path, "upstream: device-types/Acme/X1.yaml\n" + overlay,
+                   good_glb(names=("bay:PS-A", "empty:PS-A", "port:Gi1/0/1", "led:ID_a"))))
+    assert any(fragment in e for e in r.errors), r.errors
+
+
 def test_model_sha256_is_checked(tmp_path):
     doc = good_glb(names=("bay:PS-A", "empty:PS-A", "port:Gi1/0/1"))
     repo = _repo(tmp_path, "upstream: device-types/Acme/X1.yaml\nmodel3d: {file: assets/Acme/X1.glb, "

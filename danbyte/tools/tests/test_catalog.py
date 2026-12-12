@@ -92,6 +92,13 @@ def test_port_summary():
     assert s["interfaces"] == 4 and s["stack_ports"] == 1
 
 
+def test_port_summary_of_dell_stacking_and_aux_ports():
+    s = ports.summary({"interfaces": [{"name": "s1", "type": "dell-stacking"}],
+                       "aux-ports": [{"name": "Alarm", "type": "other"}, {"name": "USB", "type": "usb-a"}]})
+    assert s["summary"] == ["1 × Dell stacking stack", "1 × aux port", "1 × USB-A aux port"]
+    assert s["stack_ports"] == 1
+
+
 def test_cli_build_catalog(tmp_path, capsys):
     assert cli.main(["--root", str(REPO), "build-catalog", "--out", str(tmp_path), "--no-assets",
                      "--today", "2026-11-18"]) == 0
