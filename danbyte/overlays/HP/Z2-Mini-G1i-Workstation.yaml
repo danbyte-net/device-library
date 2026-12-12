@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/HP/Z2-Mini-G1i-Workstation.yaml
+meta:
+  category: server
+  roles: [workstation, desktop]
+  family: HP Z2 Mini
+  summary: Desktop workstation / mini PC with Intel Core Ultra (Series 2), one Flex IO module slot, one low-profile PCIe slot and an external 280 W adapter.
+  links:
+    - kind: datasheet
+      title: HP Z2 Mini G1i Workstation QuickSpecs
+      url: https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c09133727
+    - kind: install-guide
+      title: Maintenance and Service Guide HP Z2 Mini G1i Workstation
+      url: https://kaas.hpcloud.hp.com/pdf-public/pdf_12080525_en-US-1.pdf
+    - kind: datasheet
+      title: HP Z2 Mini G1i Workstation Desktop PC datasheet
+      url: https://h20195.www2.hp.com/v2/GetPDF.aspx/c09129531
+    - kind: product-page
+      title: HP Z2 Mini G1i product specifications (configuration A40LXET)
+      url: https://www.hp.com/ie-en/products/workstations/product-details/product-specifications/2103064361
+  sources: ['https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c09133727']
+
+# desktop unit (Danbyte's answer 2026-12-12): u_height 0, size = the model's bbox lying flat (HP: 211 x 69 x
+width_mm: 211.3
+height_mm: 69.0
+depth_mm: 219.0
+aux-ports:
+  add:
+    - name: DP 1
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: DP 2
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: USB-A 1
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: USB-A 2
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: USB-A 3
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: Side USB-A
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: USB-C 1
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: USB-C 2
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+    - name: Audio
+      type: other
+      why: 'the other connectors a cable goes into (spec 4 v1.7: they get port: anchors), as aux ports of type'
+
+module-bays:
+  Flex IO 1:
+    modules:
+      - 141J6AA
+      - 20J15AA
+      - B96W7AA
+      - 56Q71AA
+      - 5B895AA
+      - B6BS8AA
+      - B6BS9AA
+      - 141J8AA
+      - B6BT5AA
+      - B6BT1AA
+      - B6BT3AA
+      - 7K6E4AA
+      - DG1T8AA
+    why: 'the two expansion openings of the rear (MSG p. 10 callouts 5 / 8, QuickSpecs p. 2): one Flex IO module'
+  PCIe 1:
+    modules: [4M9Z0AA, 4M9Y9AA]
+
+# model3d (spec section 8); port side = -X (MSG "Left"), front / rear ends of that side: ESTIMATE (BUILD_NOTES)
+model3d:
+  file: assets/HP/Z2-Mini-G1i-Workstation.glb
+  far: assets/HP/Z2-Mini-G1i-Workstation.far.glb
+  empty: filler
+  renders:
+    front: assets/HP/Z2-Mini-G1i-Workstation.front.webp
+    rear: assets/HP/Z2-Mini-G1i-Workstation.rear.webp
+    iso: assets/HP/Z2-Mini-G1i-Workstation.iso.webp
+    model_sha256: 4acef12d378e2b7d2a7e80306327051b591bd3c4794f62a5edfb13e17a2cdf97
+  leds:
+    POWER: {source: device.status}
+    LAN_AMBER: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount: not a rack device; HP's rack option is the Z2 G1i Mini Rail Rack Kit A9TM4AA (a 5U shelf for
+rack_mount: {ears: false}

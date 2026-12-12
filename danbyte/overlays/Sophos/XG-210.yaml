@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Sophos/XG-210.yaml
+meta:
+  category: firewall
+  roles: [security]
+  family: XG Series
+  summary: 1U firewall with six GbE RJ45 ports (two bypass pairs), two GbE SFP ports, an LCD with four keys, one Flexi Port module bay and a fixed AC supply.
+  lifecycle:
+    end_of_sale: '2021-09-30'
+    end_of_support: '2025-03-31'
+    source: https://support.sophos.com/support/s/article/KBA-000003353
+  links:
+    - kind: datasheet
+      title: Sophos XG Series Hardware Brochure (copy on community.sophos.com)
+      url: https://community.sophos.com/cfs-file/__key/communityserver-discussions-components-files/126/220415-sophos_2D00_xg_2D00_series_2D00_hardware_2D00_br.pdf
+    - kind: install-guide
+      title: Sophos XG 210 Rev. 3 / XG 230 Rev. 2 Operating Instructions
+      url: https://docs.sophos.com/nsg/hardware/operatinginstructions/xg/sophos-operating-instructions-xg-210-rev3-230-rev2-oina.pdf
+    - kind: install-guide
+      title: Sophos XG 210 Rev. 3 / XG 230 Rev. 2 Quick Start Guide
+      url: https://docs.sophos.com/nsg/hardware/quickstart/xg/sophos-quick-start-guide-xg-210-rev3-230-rev2.pdf
+    - kind: install-guide
+      title: LAN Modules Mounting Instructions SG/XG 210 Rev. 3, SG/XG 230-450 Rev. 2
+      url: https://docs.sophos.com/nsg/hardware/mountinginstructions/lan/sophos-lan-modules-mounting-instructions-sg-xg-210-rev3-sg-xg-230-3xx-4xx-rev2.pdf
+    - kind: install-guide
+      title: PoE Kit Mounting Instructions SG/XG 210 Rev. 3, SG/XG 230-450 Rev. 2
+      url: https://docs.sophos.com/nsg/hardware/mountinginstructions/poe/sophos-poe-kit-mounting-instructions-sg-xg-210-rev3-sg-xg-230-310-330-430-450-rev2.pdf
+    - kind: install-guide
+      title: Sliding Rails Mounting Instructions SG/XG 210 Rev. 3, SG/XG 230-450 Rev. 2
+      url: https://docs.sophos.com/nsg/hardware/mountinginstructions/sliding-rails/sophos-sliding-rails-mounting-instructions-sg-xg-210-rev3-sg-xg-230-3xx-4xx-rev2.pdf
+    - {kind: eol-notice, url: 'https://support.sophos.com/support/s/article/KBA-000003353'}
+  sources:
+    - https://support.sophos.com/support/s/article/KBA-000002721
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Sophos/XG-210.yaml
+
+# depth_mm = the model, ear front to its rearmost part (Sophos: 438 x 344.4 x 44 mm (BR p. 8, body without brackets))
+depth_mm: 348.6
+module-bays:
+  add:
+    - name: A
+      position: A
+      why: the XG 210's Flexi Port modular bay (Sophos XG 210 brochure p. 8, one 'Flexi Port' modular bay); upstream has none, named A as on the XGS
+
+# model3d (spec section 8); bay A shows its blank (empty:A) in the photos, no module types yet
+model3d:
+  file: assets/Sophos/XG-210.glb
+  far: assets/Sophos/XG-210.far.glb
+  empty: filler
+  renders:
+    front: assets/Sophos/XG-210.front.webp
+    rear: assets/Sophos/XG-210.rear.webp
+    iso: assets/Sophos/XG-210.iso.webp
+    model_sha256: 987eda5e8c015632dddb7a9f7c7a7dec663e793ed296db9d9224627aa8a3d37b
+  leds:
+    INT: {source: device.status}
+    EXT: {source: none}
+    SSD: {source: none}
+    BP_3_4: {source: none}
+    BP_1_2: {source: none}
+    SPEED_Gig-E 1: {source: none}
+    SPEED_Gig-E 2: {source: none}
+    SPEED_Gig-E 3: {source: none}
+    SPEED_Gig-E 4: {source: none}
+    SPEED_Gig-E 5: {source: none}
+    SPEED_Gig-E 6: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): the brackets from the box in the flush front position (no Sophos drawing of
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

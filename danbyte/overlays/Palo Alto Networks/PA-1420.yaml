@@ -44,7 +44,7 @@ model3d:
     front: assets/PaloAlto/PA-1420.front.webp
     rear: assets/PaloAlto/PA-1420.rear.webp
     iso: assets/PaloAlto/PA-1420.iso.webp
-    model_sha256: b0ea7714f1c9f471fa55114c3c73aebd58bf386b5b816007ba20b3cc5ebaf5d4
+    model_sha256: 225657d956a136f8dd7302b43a9ca2b3afa5781e710cb3a3425e7d0799d054b2
     modules: {PS2: 450W AC Power Supply (PA-3400 / PA-1400 Series)}
   leds:
     SERVICE: {source: device.locate}

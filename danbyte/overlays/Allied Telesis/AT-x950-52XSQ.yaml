@@ -49,7 +49,7 @@ model3d:
     front: assets/AlliedTelesis/AT-x950-52XSQ.front.webp
     rear: assets/AlliedTelesis/AT-x950-52XSQ.rear.webp
     iso: assets/AlliedTelesis/AT-x950-52XSQ.iso.webp
-    model_sha256: 35a61de532b882240b28bc5302320a351c18b5a6257f136c520ddd3663373566
+    model_sha256: b59367c62533894890f72602b079f0d37aa079eb65adc3dc57c36f17b326e5d6
     modules: {PSU A: AT-PWR600, PSU B: AT-PWR600, Fan A: AT-FAN05, Fan B: AT-FAN05}
   leds:
     ID_a: {source: device.stack_number, segment: a}

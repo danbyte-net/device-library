@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: sophos-firewalls
+name: Sophos firewalls
+version: 1.6.68
+license: CC-BY-4.0
+author: Christian Rose
+description: Sophos XGS 3100 and XG 210 firewalls.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors]
+types:
+  device: [Sophos/XG-210, Sophos/XGS-3100]

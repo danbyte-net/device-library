@@ -1,0 +1,21 @@
+---
+manufacturer: HP
+model: Z2 Mini G1i Workstation
+slug: hp-z2-mini-g1i-workstation
+u_height: 0
+is_full_depth: false
+weight: 2.4
+weight_unit: kg
+comments: 'HP Z2 Mini G1i Workstation, desktop mini PC (lying flat: 211 x 69 x 218 mm W x H x D, QuickSpecs p. 5; weight from 2.4 kg). External HP 280W Slim Smart 7.4mm AC Adapter (4J0P0AA). Mounting options, not modelled: HP Z2 G1i Mini Rail Rack Kit A9TM4AA (5U shelf, six units), HP Rack Cable Management Arm 35Z34AA, HP Z2 Mini Arm/Wall VESA Mount Solution 4N004AA, HP Z2 Mini Vertical Stand 4N006AA.'
+power-ports:
+  - name: Power
+    type: dc-terminal
+    maximum_draw: 280
+interfaces:
+  - name: LAN
+    type: 1000base-t
+module-bays:
+  - name: Flex IO 1
+    position: '1'
+  - name: PCIe 1
+    position: '1'

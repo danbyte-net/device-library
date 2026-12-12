@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Ubiquiti/unas-pro-4-drive-tray.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: UniFi UNAS
+  summary: 2.5/3.5-inch drive tray of the UniFi UNAS Pro 4.
+  links:
+    - kind: datasheet
+      title: UniFi UNAS Pro 4 Tech Specs
+      url: https://techspecs.ui.com/unifi/integrations/unas-pro-4
+    - kind: install-guide
+      title: UNAS Pro 4 Installation Guide
+      url: https://dl.ui.com/qig/unas-pro-4/
+    - {kind: product-page, url: 'https://store.ui.com/us/en/products/unas-pro-4'}
+  sources:
+    - https://cdn.ecomm.ui.com/products/1e8ea561-a3af-4f50-92b4-b7ef3a37a66a/57a26501-13c9-4824-9e6e-f8913808a086.png
+
+# one white dot per tray (front render); meaning NOT verified (a help-page snippet: white with a
+model3d:
+  file: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.glb
+  far: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.far.glb
+  renders:
+    front: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.front.webp
+    rear: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.rear.webp
+    iso: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.iso.webp
+    model_sha256: 9b52d0feb5e1d49a98c4246347029b8f6982d274c11bd102394cc9a6a1d1df12
+  leds:
+    STATUS: {source: module.status}
