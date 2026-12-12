@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/200w-ac-power-supply-v-lock-(s3100-series).yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: Dell Networking S3100 Series
+  summary: 200 W AC hot-swap power supply (V-lock C14 inlet) for the non-PoE S3100 switches.
+  links:
+    - kind: datasheet
+      title: Dell Networking S3100 Series spec sheet
+      url: https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/en/aa/Dell_Networking_S3100_Series_Spec_Sheet.pdf
+    - kind: install-guide
+      title: Dell Networking S3100 Series Installation Guide
+      url: https://dl.dell.com/content/manual40229419-dell-networking-s3100-series-installation-guide-march-2022.pdf?language=en-us
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/S3100-PSU-200W-AC.glb
+  far: assets/Dell/S3100-PSU-200W-AC.far.glb
+  renders:
+    front: assets/Dell/S3100-PSU-200W-AC.front.webp
+    rear: assets/Dell/S3100-PSU-200W-AC.rear.webp
+    iso: assets/Dell/S3100-PSU-200W-AC.iso.webp
+    model_sha256: f5eaf9a89ad2f3a8f3ce6ce3e87f062df6150c820aeab1d426f522c872a018c1
+  leds:
+    STATUS: {source: module.status}

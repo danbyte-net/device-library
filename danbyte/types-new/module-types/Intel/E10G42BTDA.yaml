@@ -1,0 +1,12 @@
+---
+manufacturer: Intel
+model: X520-DA2-FH
+part_number: E10G42BTDA
+comments: Intel Ethernet Converged Network Adapter X520-DA2 (82599ES), full-height bracket
+interfaces:
+  - name: Ethernet/{module}/1
+    type: 10gbase-x-sfpp
+    mgmt_only: false
+  - name: Ethernet/{module}/2
+    type: 10gbase-x-sfpp
+    mgmt_only: false

@@ -3,6 +3,7 @@ against NetBox's own schema, and the glb hand-over checks."""
 from __future__ import annotations
 
 import fnmatch
+import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,9 +14,17 @@ from . import port_parts as pp
 from . import schemas
 from .repo import KIND_DIRS, KIND_SCHEMAS, TYPES_NEW, Entry, Repo
 
-PORT_SECTIONS = ("interfaces", "console-ports", "console-server-ports", "power-ports",
+PORT_SECTIONS = ("interfaces", "console-ports", "console-server-ports", "aux-ports", "power-ports",
                  "power-outlets", "front-ports", "rear-ports")
 RACK_KINDS = ("blanking", "cable-manager", "shelf")
+_LANE = re.compile(r":[2-8]$")
+
+
+def _lane_port(name: str, ports: set[str]) -> str:
+    """The port an LED name lights: a QSFP's lanes 2-8 light as
+    ``led:port:<interface>:<lane>``, lane 1 as the port itself."""
+    base = _LANE.sub("", name)
+    return base if base != name and base in ports else name
 
 
 @dataclass
@@ -187,7 +196,8 @@ class Validator:
         got_empty = rep.prefixed("empty")
         got_ports = rep.prefixed("port")
         covers = {n[len("port:"):] for n in rep.prefixed("cover") if n.startswith("port:")}
-        led_ports = {n[len("port:"):] for n in rep.prefixed("led") if n.startswith("port:")}
+        led_ports = {_lane_port(n[len("port:"):], ports) for n in rep.prefixed("led")
+                     if n.startswith("port:")}
         for label, found in (("bay:", got_bays), ("empty:", got_empty)):
             extra = sorted(found - bays)
             if extra:
@@ -206,7 +216,7 @@ class Validator:
             r.warnings.append(f"model: {len(missing)} YAML port(s) without a port: empty: {', '.join(missing[:4])}")
         leds = {n for n in rep.prefixed("led") if not n.startswith("port:")}
         bound = set((block.get("leds") or {}).keys())
-        for k in sorted(bound - leds - {"port:*"}):
+        for k in sorted(bound - set(rep.prefixed("led")) - {"port:*"}):
             r.warnings.append(f"model3d.leds.{k}: no led:{k} mesh in the model")
         for k in sorted(leds - bound):
             r.warnings.append(f"model: led:{k} has no binding in model3d.leds (it stays off)")

@@ -59,7 +59,7 @@
       "description": "A WebP or PNG image under `danbyte/`, normally `assets/<Vendor>/<PART>.<face>.webp`. Stored with Git LFS."
     },
     "ledBinding": {
-      "description": "What lights one LED. `source` is where its state comes from; `modules.status` takes the worst status of the modules in matching bays (`bays:`, or inline as `\"modules.status: PS-*\"`); `only` lights it only in those colours (a failure LED: `[red]`); `device.stack_number` lights one `segment` (a-g) of a seven-segment stack ID display for the device's stack member number, in `color` (default green).",
+      "description": "What lights one LED. `source` is where its state comes from; `modules.status` takes the worst status of the modules in matching bays (`bays:`, or inline as `\"modules.status: PS-*\"`); `only` lights it only in those colours (a failure LED: `[red]`); `device.stack_number` lights one `segment` (a-g) of a seven-segment stack ID display for the device's stack member number, in `color` (default green); on a two-digit display `digit` says which digit the segment is.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -130,6 +130,13 @@
             "amber",
             "red",
             "blue"
+          ]
+        },
+        "digit": {
+          "description": "device.stack_number only, on a two-digit display: the digit this segment belongs to, `units` or `tens` (the tens digit stays blank below 10). Left out on a one-digit display.",
+          "enum": [
+            "units",
+            "tens"
           ]
         }
       }
@@ -432,6 +439,47 @@
         },
         "type": {
           "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "auxPortFields": {
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "type": {
+          "description": "What the connector is: USB, video, card slot, RF, RJ11, audio, grounding, or `other` (an alarm contact, a relay terminal).",
+          "enum": [
+            "usb-a",
+            "usb-b",
+            "usb-c",
+            "usb-mini-b",
+            "usb-micro-b",
+            "hdmi",
+            "mini-hdmi",
+            "vga",
+            "dvi",
+            "displayport",
+            "mini-displayport",
+            "sd",
+            "microsd",
+            "rp-sma",
+            "sma",
+            "n-type",
+            "mmcx",
+            "u.fl",
+            "qma",
+            "4.3-10",
+            "rj11",
+            "audio-3.5mm",
+            "grounding",
+            "other"
+          ]
         },
         "description": {
           "type": "string",
@@ -765,6 +813,65 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/consoleServerPortPatch"
+      }
+    },
+    "auxPortPatch": {
+      "description": "Fields to change on an aux port the base already has, found by its name. Only the fields given change; `why` is optional on a change.",
+      "type": "object",
+      "minProperties": 1,
+      "$ref": "#/$defs/auxPortFields",
+      "properties": {
+        "why": {
+          "$ref": "#/$defs/why"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "auxPortAdd": {
+      "description": "An aux port: a connector no other component list models (USB data, video, card slot, RF, alarm contacts), in Danbyte's fields plus `why`. Added at the end of the list unless `after` / `before` say where.",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/auxPortFields"
+        },
+        {
+          "$ref": "#/$defs/placement"
+        }
+      ],
+      "required": [
+        "name",
+        "why"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "auxPortSection": {
+      "description": "`aux-ports:` patched by name. A Danbyte component list NetBox has no counterpart for, so it is never in an upstream file: `add:` lists them (each with `why`).",
+      "type": "object",
+      "properties": {
+        "add": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/auxPortAdd"
+          }
+        },
+        "remove": {
+          "$ref": "#/$defs/remove"
+        }
+      },
+      "propertyNames": {
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/auxPortPatch"
       }
     },
     "powerPortPatch": {
@@ -1188,6 +1295,12 @@
           "description": "`cisco-stackpower`: a Cisco StackPower receptacle (Catalyst 9300 / 9300X). It carries power between stack members, so it is a power port, not an interface.",
           "enum": [
             "cisco-stackpower"
+          ]
+        },
+        "interface": {
+          "description": "`dell-stacking`: a Dell Networking stacking port (the N2000 / N3000 / S3100 mini-SAS SFF-8088 ports). Typed as a stack port so Danbyte draws a stack cable; NetBox has no Dell stacking type.",
+          "enum": [
+            "dell-stacking"
           ]
         },
         "front-port": {

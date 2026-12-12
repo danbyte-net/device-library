@@ -85,7 +85,15 @@ packs:
     requires: [generic-connectors]
   allied-telesis-switches:
     name: Allied Telesis switches
-    description: Allied Telesis x530 and x950 switches with their power supplies and fans.
+    description: Allied Telesis x530 and x950 switches with their power supplies and fans, and the IE220 industrial DIN-rail switch.
+    requires: [generic-connectors, port-parts]
+  dell-networking:
+    name: Dell Networking switches
+    description: Dell Networking N2000, N3000, S3100 and S4048-ON switches with their power supplies, fans and expansion modules.
+    requires: [generic-connectors, port-parts]
+  cisco-industrial-ethernet:
+    name: Cisco industrial switches
+    description: Cisco Catalyst IE9300 rugged rack switches and IE3100 DIN-rail switches.
     requires: [generic-connectors, port-parts]
   generic-panels:
     name: Generic panels
@@ -209,6 +217,15 @@ rules:
       "interfaces/10GbE 2'": "upstream's name with a stray quote; the network daughter card has four ports, 10GbE 1-4"
       "interfaces/10GbE [5-8]": "the network daughter card has four ports (Dell ISM rear view item 3, R940 spec sheet); upstream lists eight"
       "interfaces/10GbE 2": "the second network daughter card port, named without upstream's stray quote"
+
+  - match: "device/Dell/N3048"
+    why:
+      "power-ports/PS1": "the N3048's inlets are on its two hot-swap 200 W PSUs (Dell N20xx/N30xx IG p. 27), so they come with the PSU modules in bays PS-1 and PS-2"
+  - match: "device/Dell/S4048-ON"
+    why:
+      "power-ports/PS1": "the C14 inlet is on the hot-swap PSU (Dell S4048-ON IG p. 23-26), so it comes with the PSU module in bay PSU1"
+      "power-ports/PS2": "the C14 inlet is on the hot-swap PSU (Dell S4048-ON IG p. 23-26), so it comes with the PSU module in bay PSU2"
+      "console-ports/USB Console": "the front Micro-USB B serial console printed Serial (Dell S4048-ON IG p. 32); upstream lists only the rear RJ45 console"
 
   - match: "device/Palo Alto Networks/PA-32*"
     why:
@@ -355,3 +372,17 @@ rules:
   - match: "device/HPE/AP-303H"
     why:
       "rear-ports/PT": "pass-through (REVIEW-41 answer 3; IG p4 'pass-through ports (PT and E0/PT)', QS p4): the jack printed PT on the back (IG fig 2), wired straight to E0/PT on the bottom; the rear half of the passive front port + rear port pair"
+  - match: "device/Dell/N[23]0*"
+    pack: dell-networking
+  - match: "device/Dell/S[34]*"
+    pack: dell-networking
+  - match: "module/Dell/DELL-N3000-*"
+    pack: dell-networking
+  - match: "module/Dell/S3100-*"
+    pack: dell-networking
+  - match: "module/Dell/S4048-ON-*"
+    pack: dell-networking
+  - match: "module/Dell/DELL-RNDC-*"
+    pack: server-network-cards
+  - match: "device/Cisco/IE-*"
+    pack: cisco-industrial-ethernet

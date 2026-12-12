@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/IE-3100-8P2C-E.yaml
+meta:
+  category: switch
+  roles: [access, poe, industrial]
+  family: Catalyst IE3100
+  summary: DIN-rail industrial switch with 8 PoE+ gigabit ports and 2 gigabit combo uplinks
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst IE3100 Rugged Series Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/networking/industrial-switches/catalyst-ie3100-rugged-series/catalyst-ie3100-rugged-series-ds.html
+    - kind: install-guide
+      title: Cisco Catalyst IE3100 Rugged Series Switches Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3100/installation/ie3100-hw-install-guide.pdf
+    - kind: support
+      url: https://www.cisco.com/c/en/us/support/switches/catalyst-ie3100-rugged-series/series.html
+    - kind: product-page
+      url: https://www.cisco.com/site/us/en/products/networking/industrial-switches/catalyst-ie3100-rugged-series/index.html
+  sources:
+    - https://www.cisco.com/content/dam/cisco-cdc/site/images/photography/products/networking/switches/product-8p2c-e-758x484.png
+
+# DIN-rail device (Danbyte 2026-12-06): width / height / depth = the model's bbox, from the front of the
+width_mm: 76.2
+height_mm: 127.0
+depth_mm: 141.6
+din_profiles: [ts35]
+din_rail_mm: 63.5
+aux-ports:
+  add:
+    - name: Alarm
+      type: other
+      why: the alarm connector (2 dry-contact inputs + 1 Form-C relay output on one 6-wire pluggable
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm (0U, as photo_frame_check); the
+model3d:
+  file: assets/Cisco/IE-3100-8P2C-E.glb
+  far: assets/Cisco/IE-3100-8P2C-E.far.glb
+  renders:
+    front: assets/Cisco/IE-3100-8P2C-E.front.webp
+    rear: assets/Cisco/IE-3100-8P2C-E.rear.webp
+    iso: assets/Cisco/IE-3100-8P2C-E.iso.webp
+    model_sha256: 5235a4ec7c66ff69f547cf768682298d4371afebeafa99f58af2c46493a34727
+  leds:
+    SFP_GigabitEthernet1/1: {source: none}
+    SFP_GigabitEthernet1/2: {source: none}
+    DC-A: {source: device.status}
+    DC-B: {source: device.status}
+    CONSOLE: {source: none}
+    SETUP: {source: none}
+    SYS: {source: device.status}
+    POE: {source: none}
+    ALM_IN1: {source: none}
+    ALM_IN2: {source: none}
+    ALM_OUT: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount: not a rack device (DIN rail only, data sheet / HIG p. 40-41); no ears
+rack_mount: {ears: false}

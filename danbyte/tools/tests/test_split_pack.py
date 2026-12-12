@@ -194,3 +194,26 @@ def test_danbyte_panel_types_stay_out_of_the_netbox_base(tmp_path):
     assert merged["front-ports"][0]["type"] == "lc-duplex"
     results = Validator(repo, assets=False).run()
     assert all(r.ok for r in results), [(r.rel, r.errors) for r in results if not r.ok]
+
+
+def test_din_aux_and_dell_stacking_stay_out_of_the_netbox_base(tmp_path):
+    root = tmp_repo(tmp_path)
+    pack = tmp_path / "pack"
+    write(pack / "pack.yaml", "id: acme-din\nname: P\nversion: 1.0.0\nlicense: CC-BY-4.0\nauthor: A\n"
+          "types: {device: [SW-1]}\n")
+    write(pack / "device-types/Acme/SW-1.yaml", "---\nmanufacturer: Acme\nmodel: SW-1\nslug: acme-sw-1\n"
+          "u_height: 0\nis_full_depth: false\ninterfaces:\n  - {name: Stack1, type: dell-stacking}\n"
+          "aux-ports:\n  # danbyte: alarm contacts\n  - {name: Alarm, type: other}\n"
+          "din_profiles: [ts35]\ndin_rail_mm: 60\n")
+    repo = Repo(root)
+    assert split_pack(repo, pack).problems == []
+    base = m.load_file(root / "danbyte/types-new/device-types/Acme/SW-1.yaml")
+    assert base["interfaces"] == [{"name": "Stack1", "type": "other"}]
+    assert not {"aux-ports", "din_profiles", "din_rail_mm"} & set(base)
+    ov = m.load_file(repo.danbyte / "overlays/Acme/SW-1.yaml")
+    assert ov["interfaces"] == {"Stack1": {"type": "dell-stacking"}}
+    assert ov["aux-ports"]["add"][0]["why"] == "alarm contacts"
+    merged = repo.find("Acme/SW-1").merged()
+    assert merged["din_profiles"] == ["ts35"] and merged["aux-ports"] == [{"name": "Alarm", "type": "other"}]
+    results = Validator(repo, assets=False).run()
+    assert all(r.ok for r in results), [(r.rel, r.errors) for r in results if not r.ok]

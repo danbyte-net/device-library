@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Allied Telesis/AT-IE220-10GHX.yaml
+meta:
+  category: switch
+  roles: [industrial, access, poe]
+  family: IE220 Series
+  summary: Fanless industrial DIN-rail Layer 2+ switch with 8 x 10/100/1000 RJ45 (4 PoE++ up to 95 W, 4 PoE+), 2 x 1G/10G SFP+ and dual 37-57 V DC inputs.
+  links:
+    - kind: datasheet
+      title: IE220 Series Datasheet
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-ie220-series-ds.pdf
+    - kind: install-guide
+      title: IE220 Series Installation Guide
+      url: https://www.alliedtelesis.com/wp-content/uploads/2026/05/ati-ie220-series-ig.pdf
+    - {kind: product-page, url: 'https://www.alliedtelesis.com/dk/en/series/ie220-series/'}
+  sources:
+    - https://www.alliedtelesis.com/dk/en/products/end-of-sale-list/
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Allied%20Telesis/IE340-12GP.yaml
+
+# DIN-rail device (Danbyte's answer 2026-12-06): the space it takes on the rail = the model's bbox incl.
+width_mm: 71.2
+height_mm: 155.4
+depth_mm: 154.6
+din_profiles: [ts35]
+din_rail_mm: 62.7
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm (0U, as photo_frame_check)
+model3d:
+  file: assets/AlliedTelesis/AT-IE220-10GHX.glb
+  far: assets/AlliedTelesis/AT-IE220-10GHX.far.glb
+  renders:
+    front: assets/AlliedTelesis/AT-IE220-10GHX.front.webp
+    rear: assets/AlliedTelesis/AT-IE220-10GHX.rear.webp
+    iso: assets/AlliedTelesis/AT-IE220-10GHX.iso.webp
+    model_sha256: 009edb671df4c3a2429b8c9d320105c09874545ac5d1101e1a9235c4a3bfe46d
+  leds:
+    FAULT:
+      source: device.status
+      only: [amber, red]
+    PWR1: {source: device.status}
+    PWR2: {source: device.status}
+    POE_port1.0.1: {source: none}
+    POE_port1.0.2: {source: none}
+    POE_port1.0.3: {source: none}
+    POE_port1.0.4: {source: none}
+    POE_port1.0.5: {source: none}
+    POE_port1.0.6: {source: none}
+    POE_port1.0.7: {source: none}
+    POE_port1.0.8: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount: not a rack device (DIN rail bracket pre-installed, wall brackets in the box: IG p. 23,
+rack_mount: {ears: false}

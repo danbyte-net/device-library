@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: dell-networking
+name: Dell Networking switches
+version: 1.6.67
+license: CC-BY-4.0
+author: Christian Rose
+description: Dell Networking N2000, N3000, S3100 and S4048-ON switches with their power supplies, fans and expansion modules.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors, port-parts]
+types:
+  device: [Dell/N2048, Dell/N3048, Dell/S3124, Dell/S3148, Dell/S4048-ON]
+  module:
+    - Dell/DELL-N3000-10GT-2P
+    - Dell/DELL-N3000-FAN
+    - Dell/DELL-N3000-PSU-200W
+    - Dell/DELL-N3000-SFPP-2P
+    - Dell/S3100-2SFPP
+    - Dell/S3100-2T
+    - Dell/S3100-FAN
+    - Dell/S3100-PSU-200W-AC
+    - Dell/S4048-ON-FAN
+    - Dell/S4048-ON-PSU-AC

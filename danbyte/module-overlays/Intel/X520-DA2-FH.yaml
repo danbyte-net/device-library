@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Intel/E10G42BTDA.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [network]
+  family: Intel Ethernet Converged Network Adapter X520
+  summary: PCIe 2.0 x8 adapter with two 10GbE SFP+ ports, full-height bracket.
+  lifecycle: {end_of_sale: '2022-10-22', source: 'https://cdrdv2-public.intel.com/812051/PCN118605-01.pdf'}
+  links:
+    - kind: install-guide
+      title: Intel Ethernet Adapter User Guide 28.0
+      url: https://downloadmirror.intel.com/769269/Adapter_User_Guide_28.0.pdf
+  sources:
+    - https://github.com/netbox-community/devicetype-library/blob/master/module-types/Intel/X520-DA2.yaml
+
+model3d:
+  file: assets/Intel/X520-DA2-FH.glb
+  far: assets/Intel/X520-DA2-FH.far.glb
+  renders:
+    front: assets/Intel/X520-DA2-FH.front.webp
+    rear: assets/Intel/X520-DA2-FH.rear.webp
+    iso: assets/Intel/X520-DA2-FH.iso.webp
+    model_sha256: d5473c6061dfa3d10dc930565e59e2efb72274dc83472e6fe34071579e2d77dd
+  leds:
+    ACT_Ethernet/{module}/1: {source: none}
+    ACT_Ethernet/{module}/2: {source: none}
+    port:*: {source: interface.oper_status}

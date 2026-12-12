@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: generic-modular
 name: Generic modular
-version: 1.6.66
+version: 1.6.67
 license: CC-BY-4.0
 author: Christian Rose
 description: Unbranded modular gear - patch panels with fibre and copper inserts and cassettes, keystone panels with their keystones, and modular switches with their port modules and power supply.

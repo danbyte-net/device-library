@@ -35,6 +35,7 @@ Files: `danbyte/overlays/<Vendor>/<model>.yaml`. Start each with the editor line
 | `comments` | string |  | NetBox key, overriding upstream: Free text (Markdown). |
 | `console-ports` | [consolePortSection](common.md#consoleportsection) |  | `console-ports:` patched by name. Each key is the name of a console port upstream has, mapped to the fields to change; `add:` lists new ones (each with `why`), `remove:` drops upstream ones (each with `why`). The upstream list itself is never rewritten. |
 | `console-server-ports` | [consoleServerPortSection](common.md#consoleserverportsection) |  | `console-server-ports:` patched by name. Each key is the name of a console server port upstream has, mapped to the fields to change; `add:` lists new ones (each with `why`), `remove:` drops upstream ones (each with `why`). The upstream list itself is never rewritten. |
+| `aux-ports` | [auxPortSection](common.md#auxportsection) |  | `aux-ports:` patched by name. A Danbyte component list NetBox has no counterpart for, so it is never in an upstream file: `add:` lists them (each with `why`). |
 | `power-ports` | [powerPortSection](common.md#powerportsection) |  | `power-ports:` patched by name. Each key is the name of a power port (inlet) upstream has, mapped to the fields to change; `add:` lists new ones (each with `why`), `remove:` drops upstream ones (each with `why`). The upstream list itself is never rewritten. |
 | `power-outlets` | [powerOutletSection](common.md#poweroutletsection) |  | `power-outlets:` patched by name. Each key is the name of a power outlet upstream has, mapped to the fields to change; `add:` lists new ones (each with `why`), `remove:` drops upstream ones (each with `why`). The upstream list itself is never rewritten. |
 | `interfaces` | [interfaceSection](common.md#interfacesection) |  | `interfaces:` patched by name. Each key is the name of an interface upstream has, mapped to the fields to change; `add:` lists new ones (each with `why`), `remove:` drops upstream ones (each with `why`). The upstream list itself is never rewritten. |
@@ -49,6 +50,8 @@ Files: `danbyte/overlays/<Vendor>/<model>.yaml`. Start each with the editor line
 | `height_mm` | number (…–3000) |  | The unit's own height in mm, when it is not a whole number of rack units. |
 | `depth_mm` | number (…–3000) |  | The unit's own depth in mm. |
 | `rack_width` | one of `full`, `half` |  | `half` for a half-width unit (at most 241 mm wide); left out for a full-width one. |
+| `din_profiles` | list of one of `ts35`, `ts15`, `g32` |  | The DIN rails the unit clips onto: `ts35` (35 mm top hat), `ts15` (15 mm miniature), `g32` (G section). A DIN-rail unit has `u_height` 0 and its body size in `width_mm` / `height_mm` / `depth_mm`. |
+| `din_rail_mm` | number (0–5000) |  | The rail's centre line below the body's top edge, in mm; left out, the middle. The model's origin is on the rail's contact plane, on that line. |
 
 Example:
 

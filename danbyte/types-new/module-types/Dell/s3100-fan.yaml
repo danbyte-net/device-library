@@ -1,0 +1,4 @@
+---
+manufacturer: Dell
+model: S3100-FAN
+comments: 'Field-replaceable, hot-swappable two-fan tray (IG p. 13, 30; CLI show inventory: S3100-FAN). Airflow I/O to power supply (DS).'

@@ -40,6 +40,7 @@ reads** and refuse a newer major.
 | `category` | `switch`, `router`, `firewall`, `server`, `storage`, `access-point`, `wireless-controller`, `load-balancer`, `optical`, `console-server`, `pdu`, `ups`, `patch-panel`, `kvm`, `appliance`, `other`; modules `module` (+ `module_kind`: `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `other`); pluggables `pluggable` (+ `pluggable_kind`: `transceiver`, `plug`, `cord`); `rack`, `rack-kit`. |
 | `vendor`, `vendor_slug`, `model`, `part_number`, `family`, `roles`, `summary` | Text for cards and search. `summary` is one plain sentence, or null. |
 | `u_height`, `airflow`, `weight`, `max_power_w` | Specs, null where unknown. |
+| `din_profiles` | The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`), else empty. A DIN-rail unit has `u_height` 0: show "DIN rail", not "0U". |
 | `ports` | `summary` (ready-made lines like `48 × 1G RJ45 PoE+`) and `groups` (class, type, count, speed_mbps, connector, poe, mgmt) for filters; `interfaces`, `stack_ports` counts. |
 | `module_bays` | Bay name, position and the module part numbers that fit; link them to their own entries. |
 | `pluggable` | For pluggables: `connector`, `fits` (port types it plugs into), `parts` (orderable part numbers), `standard`, `wavelength_nm`, `cable_profile`. |

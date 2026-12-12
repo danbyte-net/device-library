@@ -1,0 +1,4 @@
+---
+manufacturer: Dell
+model: 3.5in SAS/SATA drive, 12G carrier
+comments: 'Hot-plug 3.5-inch drive in the PowerEdge 12th-generation 3.5-inch drive carrier (square release button, lever with four windows, white label), SAS or SATA. Used in: R420. Drawn as the 13G carrier (the R420 front figure shows the same release button and lever; no 12G carrier drawing measured): an estimate; a separate type from the 13G carrier (Danbyte B2). Sled (two flat side rails): an estimate; the drive is the SFF-8301 3.5-inch size, its position behind the face and the sheet sizes are estimates. Dell: mixing drive carriers from other generations of PowerEdge servers is not supported.'

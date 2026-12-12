@@ -98,6 +98,13 @@ def test_strip_danbyte_leaves_netbox_only():
     assert m.strip_danbyte(doc) == UP
 
 
+def test_din_rail_keys_and_aux_ports_are_danbyte_only():
+    doc = m.merge(UP, {"din_profiles": ["ts35"], "din_rail_mm": 62.7,
+                       "aux-ports": {"add": [{"name": "Alarm", "type": "other", "why": "alarm"}]}})
+    assert doc["aux-ports"] == [{"name": "Alarm", "type": "other"}]
+    assert m.strip_danbyte(doc) == UP
+
+
 def test_load_yaml_keeps_dates_as_strings():
     assert m.load_yaml("d: 2027-10-31\nm: 2017-06\n") == {"d": "2027-10-31", "m": "2017-06"}
 

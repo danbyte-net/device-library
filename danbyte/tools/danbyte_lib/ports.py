@@ -22,7 +22,7 @@ _STACK = {
     "cisco-stackwise": "StackWise", "cisco-stackwise-plus": "StackWise Plus",
     "cisco-stackwise-80": "StackWise-80", "cisco-stackwise-160": "StackWise-160",
     "cisco-stackwise-320": "StackWise-320", "cisco-stackwise-480": "StackWise-480",
-    "cisco-stackwise-1t": "StackWise-1T", "juniper-vcp": "VCP",
+    "cisco-stackwise-1t": "StackWise-1T", "juniper-vcp": "VCP", "dell-stacking": "Dell stacking",
     "extreme-summitstack": "SummitStack", "extreme-summitstack-128": "SummitStack-128",
     "extreme-summitstack-256": "SummitStack-256", "extreme-summitstack-512": "SummitStack-512",
 }
@@ -96,6 +96,7 @@ def summary(doc: dict) -> dict:
             poe=poe, mgmt=mgmt)
     for section, cls, suffix in (("console-ports", "console", "console"),
                                  ("console-server-ports", "console", "console server port"),
+                                 ("aux-ports", "aux-port", "aux port"),
                                  ("power-ports", "power-port", "inlet"),
                                  ("power-outlets", "power-outlet", "outlet"),
                                  ("front-ports", "front-port", "front port"),
@@ -105,6 +106,8 @@ def summary(doc: dict) -> dict:
             label = _pretty(t)
             if t == "cisco-stackpower":
                 label, suff = "StackPower", ""
+            elif cls == "aux-port" and t in ("other", ""):
+                label, suff = "", suffix
             else:
                 suff = suffix
             add(cls, t, f"{label} {suff}".strip())

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/200-w-ac-power-supply-(n3000-series).yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: Dell Networking N3000 Series
+  summary: 200 W AC hot-swap power supply for the N3000 Series (N3024 / N3048), C14 inlet with V-Lock.
+  links:
+    - kind: install-guide
+      title: Dell Networking N20xx and N30xx Series Switch Installation Guide
+      url: https://dl.dell.com/manuals/all-products/esuprt_ser_stor_net/esuprt_networking/esuprt_net_fxd_prt_swtchs/networking-n2000-series_install%20guide_en-us.pdf
+    - kind: other
+      title: Dell EMC Networking N-Series User's Configuration Guide
+      url: https://dl.dell.com/manuals/common/networking_nxxug_en-us.pdf
+    - kind: datasheet
+      title: Dell Networking N3000 Series spec sheet (French)
+      url: https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/fr/fr/ESG-Dell-Networking-N3000-Series-Spec-Sheet-French.pdf
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/DELL-N3000-PSU-200W.glb
+  far: assets/Dell/DELL-N3000-PSU-200W.far.glb
+  renders:
+    front: assets/Dell/DELL-N3000-PSU-200W.front.webp
+    rear: assets/Dell/DELL-N3000-PSU-200W.rear.webp
+    iso: assets/Dell/DELL-N3000-PSU-200W.iso.webp
+    model_sha256: e01eff8928bbc78f1e1038fcf0526be3f0809ab98555736b6030cbbb7dc13207
+  leds:
+    STATUS: {source: module.status}

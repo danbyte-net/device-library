@@ -60,7 +60,7 @@ Type: [assetPath](#assetpath)
 
 ### ledBinding
 
-What lights one LED. `source` is where its state comes from; `modules.status` takes the worst status of the modules in matching bays (`bays:`, or inline as `"modules.status: PS-*"`); `only` lights it only in those colours (a failure LED: `[red]`); `device.stack_number` lights one `segment` (a-g) of a seven-segment stack ID display for the device's stack member number, in `color` (default green).
+What lights one LED. `source` is where its state comes from; `modules.status` takes the worst status of the modules in matching bays (`bays:`, or inline as `"modules.status: PS-*"`); `only` lights it only in those colours (a failure LED: `[red]`); `device.stack_number` lights one `segment` (a-g) of a seven-segment stack ID display for the device's stack member number, in `color` (default green); on a two-digit display `digit` says which digit the segment is.
 
 | Key | Type | Required | Description |
 |---|---|---|---|
@@ -69,6 +69,7 @@ What lights one LED. `source` is where its state comes from; `modules.status` ta
 | `only` | list of one of `green`, `amber`, `red`, `blue` |  | Light the LED only in these colours. |
 | `segment` | one of `a`, `b`, `c`, `d`, `e`, `f`, `g` |  | device.stack_number only: the segment this LED is (a top, b top right, c bottom right, d bottom, e bottom left, f top left, g middle). |
 | `color` | one of `green`, `amber`, `red`, `blue` |  | device.stack_number only: the colour the lit segment shows (default green). |
+| `digit` | one of `units`, `tens` |  | device.stack_number only, on a two-digit display: the digit this segment belongs to, `units` or `tens` (the tens digit stays blank below 10). Left out on a one-digit display. |
 
 ### model3d
 
@@ -175,6 +176,14 @@ Type: list of mapping
 |---|---|---|---|
 | `label` | string |  |  |
 | `type` | string |  |  |
+| `description` | string |  |  |
+
+### auxPortFields
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `label` | string |  |  |
+| `type` | one of `usb-a`, `usb-b`, `usb-c`, `usb-mini-b`, `usb-micro-b`, `hdmi`, `mini-hdmi`, `vga`, `dvi`, `displayport`, `mini-displayport`, `sd`, `microsd`, `rp-sma`, `sma`, `n-type`, `mmcx`, `u.fl`, `qma`, `4.3-10`, `rj11`, `audio-3.5mm`, `grounding`, `other` |  | What the connector is: USB, video, card slot, RF, RJ11, audio, grounding, or `other` (an alarm contact, a relay terminal). |
 | `description` | string |  |  |
 
 ### powerPortFields
@@ -336,6 +345,37 @@ Also takes the keys of [consolePortFields](#consoleportfields), [placement](#pla
 | `add` | list of [consoleServerPortAdd](#consoleserverportadd) |  |  |
 | `remove` | [remove](#remove) |  | Components to drop from the upstream list, each with why. Use sparingly; a wrong upstream entry is better fixed upstream. |
 | *other keys* | [consoleServerPortPatch](#consoleserverportpatch) | | Fields to change on a console server port that upstream already has, found by its name. Only the fields given change; `why` is optional on a change. |
+
+### auxPortPatch
+
+Fields to change on an aux port the base already has, found by its name. Only the fields given change; `why` is optional on a change.
+
+Also takes the keys of [auxPortFields](#auxportfields).
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `why` | [why](#why) |  | Why Danbyte adds or changes this: required on every addition and removal, so a reviewer sees it was deliberate and can offer it upstream to NetBox. Name the source (install guide, data sheet, the hardware itself). |
+
+### auxPortAdd
+
+An aux port: a connector no other component list models (USB data, video, card slot, RF, alarm contacts), in Danbyte's fields plus `why`. Added at the end of the list unless `after` / `before` say where.
+
+Also takes the keys of [auxPortFields](#auxportfields), [placement](#placement).
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `name` | [name](#name) | yes | A component name, exactly as in the NetBox YAML (`{module}` placeholders included). |
+| `why` | [why](#why) | yes | Why Danbyte adds or changes this: required on every addition and removal, so a reviewer sees it was deliberate and can offer it upstream to NetBox. Name the source (install guide, data sheet, the hardware itself). |
+
+### auxPortSection
+
+`aux-ports:` patched by name. A Danbyte component list NetBox has no counterpart for, so it is never in an upstream file: `add:` lists them (each with `why`).
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `add` | list of [auxPortAdd](#auxportadd) |  |  |
+| `remove` | [remove](#remove) |  | Components to drop from the upstream list, each with why. Use sparingly; a wrong upstream entry is better fixed upstream. |
+| *other keys* | [auxPortPatch](#auxportpatch) | | Fields to change on an aux port the base already has, found by its name. Only the fields given change; `why` is optional on a change. |
 
 ### powerPortPatch
 
@@ -561,6 +601,7 @@ Port types Danbyte reads that NetBox doesn't list yet, by component class. A mer
 | Key | Type | Required | Description |
 |---|---|---|---|
 | `power-port` | one of `cisco-stackpower` |  | `cisco-stackpower`: a Cisco StackPower receptacle (Catalyst 9300 / 9300X). It carries power between stack members, so it is a power port, not an interface. |
+| `interface` | one of `dell-stacking` |  | `dell-stacking`: a Dell Networking stacking port (the N2000 / N3000 / S3100 mini-SAS SFF-8088 ports). Typed as a stack port so Danbyte draws a stack cable; NetBox has no Dell stacking type. |
 | `front-port` | one of `lc-duplex`, `lc-apc-duplex`, `sc-duplex`, `mpo-8`, `mpo-12`, `mpo-16`, `mpo-24` |  | `lc-duplex`, `lc-apc-duplex`, `sc-duplex`: a duplex coupler as one port of two fibres; `mpo-8` … `mpo-24`: an MPO adapter by its fibre count. Danbyte's panel connector types (they pre-fill the port's fibre count and pick its port part); NetBox has only simplex LC / SC and one `mpo`. |
 | `rear-port` | one of `lc-duplex`, `lc-apc-duplex`, `sc-duplex`, `mpo-8`, `mpo-12`, `mpo-16`, `mpo-24` |  | `lc-duplex`, `lc-apc-duplex`, `sc-duplex`: a duplex coupler as one port of two fibres; `mpo-8` … `mpo-24`: an MPO adapter by its fibre count. Danbyte's panel connector types (they pre-fill the port's fibre count and pick its port part); NetBox has only simplex LC / SC and one `mpo`. |
 

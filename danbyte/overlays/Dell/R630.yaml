@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Dell/PowerEdge-R630.yaml
+meta:
+  category: server
+  roles: [compute]
+  family: PowerEdge
+  summary: 1U two-socket rack server with a front LCD panel; modelled with 8 x 2.5-inch front drives, two PSU bays, three riser slots, a network daughter card slot, the iDRAC port and a serial port.
+  links:
+    - kind: install-guide
+      title: Dell PowerEdge R630 Owner's Manual (PDF)
+      url: https://dl.dell.com/topicspdf/poweredge-r630_owners-manual_en-us.pdf
+    - kind: other
+      title: Dell PowerEdge R630 Technical Guide (PDF)
+      url: https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Dell-PowerEdge-R630-Technical-Guide-v1-6.pdf
+    - kind: datasheet
+      title: Dell PowerEdge R630 Spec Sheet
+      url: https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Dell-PowerEdge-R630-Spec-Sheet.pdf
+  sources:
+    - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerEdge-R630.yaml
+
+# weight 16.9 kg (R630 Technical Guide: 8 x 2.5-inch chassis, the one modelled; upstream 18.5)
+weight: 16.9
+
+# depth_mm (Danbyte B5) = the model with its PSUs seated, ear front to the PSU handle: Dell Za + Zc =
+depth_mm: 721.7
+module-bays:
+  PSU-1:
+    modules: ['750 W AC PSU (86 mm, 13G, PowerEdge R630)']
+  PSU-2:
+    modules: ['750 W AC PSU (86 mm, 13G, PowerEdge R630)']
+  Network Daughter Card slot 1:
+    modules: [4 x 1GbE network daughter card (PowerEdge R630)]
+  add:
+    - name: Drive 0
+      label: '0'
+      position: '0'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 1
+      label: '1'
+      position: '1'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 2
+      label: '2'
+      position: '2'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 3
+      label: '3'
+      position: '3'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 4
+      label: '4'
+      position: '4'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 5
+      label: '5'
+      position: '5'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 6
+      label: '6'
+      position: '6'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+    - name: Drive 7
+      label: '7'
+      position: '7'
+      modules: ['2.5in SAS/SATA drive, 13G carrier']
+      why: drive, then column by column, top first (2 over 3, 4 over 5, 6 over 7)
+
+model3d:
+  file: assets/Dell/R630.glb
+  far: assets/Dell/R630.far.glb
+  empty: filler
+  leds:
+    LCD: {source: device.status}
+    POWER:
+      source: device.status
+      only: [green]
+    ID: {source: device.locate}
+    ACT_iDRAC: {source: none}
+    port:*: {source: interface.oper_status}
+  renders:
+    front: assets/Dell/R630.front.webp
+    rear: assets/Dell/R630.rear.webp
+    iso: assets/Dell/R630.iso.webp
+    model_sha256: aec6034b976f75248c8e9bd65e590762b551dee107eca790d79630f2b6ae558b
+    modules:
+      PSU-1: 750 W AC PSU (86 mm, 13G, PowerEdge R630)
+      PSU-2: 750 W AC PSU (86 mm, 13G, PowerEdge R630)
+      Network Daughter Card slot 1: 4 x 1GbE network daughter card (PowerEdge R630)
+      Drive 0: 2.5in SAS/SATA drive, 13G carrier
+      Drive 1: 2.5in SAS/SATA drive, 13G carrier
+      Drive 2: 2.5in SAS/SATA drive, 13G carrier
+      Drive 3: 2.5in SAS/SATA drive, 13G carrier
+      Drive 4: 2.5in SAS/SATA drive, 13G carrier
+      Drive 5: 2.5in SAS/SATA drive, 13G carrier
+      Drive 6: 2.5in SAS/SATA drive, 13G carrier
+      Drive 7: 2.5in SAS/SATA drive, 13G carrier
+
+# rack_mount (spec 1.11; owner rule for servers, Danbyte B8): the ear blocks are the ears, front at
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: sliding

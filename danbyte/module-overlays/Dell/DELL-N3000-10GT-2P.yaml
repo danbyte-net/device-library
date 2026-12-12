@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Dell/2-port-10gbase-t-module-(n3000-series).yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [uplink]
+  family: Dell Networking N3000 Series
+  summary: 2-port 10G 10GBASE-T expansion module for the N3000 Series rear slot.
+  links:
+    - kind: install-guide
+      title: Dell Networking N20xx and N30xx Series Switch Installation Guide
+      url: https://dl.dell.com/manuals/all-products/esuprt_ser_stor_net/esuprt_networking/esuprt_net_fxd_prt_swtchs/networking-n2000-series_install%20guide_en-us.pdf
+    - kind: other
+      title: Dell EMC Networking N-Series User's Configuration Guide
+      url: https://dl.dell.com/manuals/common/networking_nxxug_en-us.pdf
+    - kind: datasheet
+      title: Dell Networking N3000 Series spec sheet (French)
+      url: https://i.dell.com/sites/csdocuments/Shared-Content_data-Sheets_Documents/fr/fr/ESG-Dell-Networking-N3000-Series-Spec-Sheet-French.pdf
+    - kind: install-guide
+      title: Dell Networking S3100 Series Installation Guide
+      url: https://dl.dell.com/content/manual40229419-dell-networking-s3100-series-installation-guide-march-2022.pdf?language=en-us
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Dell/DELL-N3000-10GT-2P.glb
+  far: assets/Dell/DELL-N3000-10GT-2P.far.glb
+  renders:
+    front: assets/Dell/DELL-N3000-10GT-2P.front.webp
+    rear: assets/Dell/DELL-N3000-10GT-2P.rear.webp
+    iso: assets/Dell/DELL-N3000-10GT-2P.iso.webp
+    model_sha256: ec72ede8677144a669e5d466467f4bd82a141393bb3521fb037d1dee49fe4799
+  leds:
+    ACT_Te1/{module}/1: {source: none}
+    ACT_Te1/{module}/2: {source: none}
+    port:*: {source: interface.oper_status}

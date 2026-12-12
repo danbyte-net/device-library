@@ -1,0 +1,58 @@
+---
+manufacturer: Allied Telesis
+model: IE220-10GHX
+slug: allied-telesis-ie220-10ghx
+part_number: AT-IE220-10GHX
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 1.6
+weight_unit: kg
+comments: Industrial DIN-rail switch, fanless, IP30, -40 to 75 C. DIN rail bracket pre-installed (35 x 7.5 mm rail), two wall brackets in the box (no part numbers published). 65 x 155.4 x 137 mm enclosure only (installation guide Table 13; the data sheet gives 65 x 155 x 137); 71.2 mm over the DIN bracket flanges, 154.6 mm from the power plug to the back of the DIN clip (guide Figure 62). Order codes AT-IE220-10GHX-80 and AT-IE220-10GHX-980 (TAA). Premium licence AT-IE220-FL01 enables 10G on the SFP+ ports and PoE++ / Hi-PoE on ports 1-4.
+console-ports:
+  - name: Console
+    type: rj-45
+power-ports:
+  - name: PWR 1
+    type: dc-terminal
+    maximum_draw: 266
+  - name: PWR 2
+    type: dc-terminal
+    maximum_draw: 266
+interfaces:
+  - name: port1.0.1
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: port1.0.2
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: port1.0.3
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: port1.0.4
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type4-ieee802.3bt
+  - name: port1.0.5
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: port1.0.6
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: port1.0.7
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: port1.0.8
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: port1.0.9
+    type: 10gbase-x-sfpp
+  - name: port1.0.10
+    type: 10gbase-x-sfpp
