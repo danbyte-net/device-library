@@ -129,13 +129,15 @@
           ]
         },
         "din_profiles": {
-          "description": "The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`); empty for anything else. Such a unit has `u_height` 0.",
+          "description": "The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`, `s7-1500`, `s7-300`); empty for anything else. Such a unit has `u_height` 0.",
           "type": "array",
           "items": {
             "enum": [
               "ts35",
               "ts15",
-              "g32"
+              "g32",
+              "s7-1500",
+              "s7-300"
             ]
           }
         },
