@@ -45,7 +45,7 @@ The fields of one catalog entry.
 | `roles` | list of string |  |  |
 | `summary` | [nullableString](#nullablestring) |  |  |
 | `u_height` | number or null |  |  |
-| `din_profiles` | list of one of `ts35`, `ts15`, `g32` |  | The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`); empty for anything else. Such a unit has `u_height` 0. |
+| `din_profiles` | list of one of `ts35`, `ts15`, `g32`, `s7-1500`, `s7-300` |  | The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`, `s7-1500`, `s7-300`); empty for anything else. Such a unit has `u_height` 0. |
 | `airflow` | [nullableString](#nullablestring) |  |  |
 | `weight` | mapping |  |  |
 | `max_power_w` | number or null |  | Sum of the power ports' maximum draw, watts, when given. |

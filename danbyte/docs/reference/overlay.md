@@ -50,7 +50,7 @@ Files: `danbyte/overlays/<Vendor>/<model>.yaml`. Start each with the editor line
 | `height_mm` | number (…–3000) |  | The unit's own height in mm, when it is not a whole number of rack units. |
 | `depth_mm` | number (…–3000) |  | The unit's own depth in mm. |
 | `rack_width` | one of `full`, `half` |  | `half` for a half-width unit (at most 241 mm wide); left out for a full-width one. |
-| `din_profiles` | list of one of `ts35`, `ts15`, `g32` |  | The DIN rails the unit clips onto: `ts35` (35 mm top hat), `ts15` (15 mm miniature), `g32` (G section). A DIN-rail unit has `u_height` 0 and its body size in `width_mm` / `height_mm` / `depth_mm`. |
+| `din_profiles` | list of one of `ts35`, `ts15`, `g32`, `s7-1500`, `s7-300` |  | The DIN rails the unit clips onto: `ts35` (35 mm top hat), `ts15` (15 mm miniature), `g32` (G section), `s7-1500` and `s7-300` (Siemens S7 mounting rails; list `ts35` too for modules that also clip onto a top-hat rail). A DIN-rail unit has `u_height` 0 and its body size in `width_mm` / `height_mm` / `depth_mm`. |
 | `din_rail_mm` | number (0–5000) |  | The rail's centre line below the body's top edge, in mm; left out, the middle. The model's origin is on the rail's contact plane, on that line. |
 
 Example:
