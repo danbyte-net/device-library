@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Huawei/750w-ac-platinum-hot-swap-power-supply-huawei-n2000h-v3.yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: N2000
+  summary: 750 W AC Platinum hot-swap power supply for the Huawei N2000H V3 appliance.
+  links:
+    - kind: install-guide
+      title: N2000H V3 Appliance V100R003 User Guide
+      url: https://support.huawei.com/enterprise/en/doc/EDOC1000157300
+  sources: ['https://support.huawei.com/enterprise/en/doc/EDOC1000157300']
+
+model3d:
+  file: assets/Huawei/HUAWEI-PSU-750W-AC-N2000H.glb
+  far: assets/Huawei/HUAWEI-PSU-750W-AC-N2000H.far.glb
+  renders:
+    front: assets/Huawei/HUAWEI-PSU-750W-AC-N2000H.front.webp
+    rear: assets/Huawei/HUAWEI-PSU-750W-AC-N2000H.rear.webp
+    iso: assets/Huawei/HUAWEI-PSU-750W-AC-N2000H.iso.webp
+    model_sha256: 646502d84ad47f4917e84f46b72b9b3ff29a1e1a393a2181c2d928c0bbee0c17
+  leds:
+    PS_OK: {source: module.status}

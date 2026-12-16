@@ -33,6 +33,6 @@ model3d:
     front: assets/Cisco/PWR-C4-950WAC-R.front.webp
     rear: assets/Cisco/PWR-C4-950WAC-R.rear.webp
     iso: assets/Cisco/PWR-C4-950WAC-R.iso.webp
-    model_sha256: 8ed4ee266ff0262aa5951f38237031425d8739b2dc48d06e4db3b61864d23540
+    model_sha256: dbbdb332dcf5c193b42d158056f092ffc791d01444877c06d07873862c04b2d8
   leds:
     STATUS: {source: module.status}

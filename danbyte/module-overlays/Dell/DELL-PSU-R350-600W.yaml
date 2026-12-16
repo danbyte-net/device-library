@@ -20,6 +20,6 @@ model3d:
     front: assets/Dell/DELL-PSU-R350-600W.front.webp
     rear: assets/Dell/DELL-PSU-R350-600W.rear.webp
     iso: assets/Dell/DELL-PSU-R350-600W.iso.webp
-    model_sha256: d1d20d0f21a8cf072a4a820931e9840c97799140fc0f5c98d9e3ac663221f19d
+    model_sha256: d70b52332ffa826bd68c9cbe0d81e2c38773d26d4c3c897dfa49c513279fb676
   leds:
     PS_OK: {source: module.status}

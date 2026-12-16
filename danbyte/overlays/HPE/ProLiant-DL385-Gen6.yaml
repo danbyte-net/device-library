@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/HPE/ProLiant-DL385-Gen6.yaml
+meta:
+  category: server
+  roles: [compute]
+  family: ProLiant
+  summary: 2U two-socket AMD rack server; modelled with 8 SFF hot-plug drive bays, the slim optical bay, two Common Slot PSU bays, six closed PCI slots, four 1GbE ports, iLO 2 and a serial port.
+  links:
+    - kind: datasheet
+      title: HP ProLiant DL385 G6 QuickSpecs
+      url: https://support.hpe.com/hpesc/public/docDisplay?docId=c04284448&docLocale=en_US
+    - kind: install-guide
+      title: HP ProLiant DL385 G6 Server User Guide
+      url: https://support.hpe.com/hpesc/public/docDisplay?docId=c01759017&docLocale=en_US
+    - kind: other
+      title: HP ProLiant DL385 G6 Server Maintenance and Service Guide
+      url: https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
+  sources:
+    - https://support.hpe.com/hpesc/public/docDisplay?docId=c04284448&docLocale=en_US
+    - https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/HPE/ProLiant-DL380-Gen6.yml
+
+# depth_mm = ear front to the seated PSU handle bar (ESTIMATE: QuickSpecs gives only 27.25 in / 69.98 cm
+depth_mm: 694.0
+module-bays:
+  PSU 1:
+    modules: [503296-B21]
+  PSU 2:
+    modules: [503296-B21]
+  Drive 1:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+    why: 'REVIEW-33 front drive bays, HP numbering from 1 (MSG p. 75 / UG p. 15 ''Hard drive numbering'':'
+  Drive 2:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+  Drive 3:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+  Drive 4:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+  Drive 5:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+  Drive 6:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+  Drive 7:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+  Drive 8:
+    modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
+
+model3d:
+  file: assets/HPE/ProLiant-DL385-Gen6.glb
+  far: assets/HPE/ProLiant-DL385-Gen6.far.glb
+  empty: filler
+  leds:
+    UID: {source: device.locate}
+    HEALTH: {source: device.status}
+    POWER:
+      source: device.status
+      only: [green]
+    UID_REAR: {source: device.locate}
+    SID_PSU_1:
+      source: modules.status
+      bays: [PSU 1]
+      only: [amber]
+    SID_PSU_2:
+      source: modules.status
+      bays: [PSU 2]
+      only: [amber]
+    OVER_TEMP:
+      source: device.status
+      only: [amber]
+    POWER_CAP: {source: none}
+    DIMM_1: {source: none}
+    DIMM_3: {source: none}
+    DIMM_5: {source: none}
+    DIMM_7: {source: none}
+    DIMM_15: {source: none}
+    DIMM_13: {source: none}
+    DIMM_11: {source: none}
+    DIMM_9: {source: none}
+    DIMM_2: {source: none}
+    DIMM_4: {source: none}
+    DIMM_6: {source: none}
+    DIMM_8: {source: none}
+    DIMM_16: {source: none}
+    DIMM_14: {source: none}
+    DIMM_12: {source: none}
+    DIMM_10: {source: none}
+    PROC_1: {source: none}
+    PROC_2: {source: none}
+    FAN_1: {source: none}
+    FAN_2: {source: none}
+    FAN_3: {source: none}
+    FAN_4: {source: none}
+    FAN_5: {source: none}
+    FAN_6: {source: none}
+    ACT_Gig-E 4: {source: none}
+    ACT_Gig-E 3: {source: none}
+    ACT_iLO: {source: none}
+    ACT_Gig-E 1: {source: none}
+    ACT_Gig-E 2: {source: none}
+    port:*: {source: interface.oper_status}
+  renders:
+    front: assets/HPE/ProLiant-DL385-Gen6.front.webp
+    rear: assets/HPE/ProLiant-DL385-Gen6.rear.webp
+    iso: assets/HPE/ProLiant-DL385-Gen6.iso.webp
+    model_sha256: 91ea28ebe342702f242c8f87f1220e62364e5a3983f6e97be297a32603bddfb5
+    modules:
+      PSU 1: 503296-B21
+      PSU 2: 503296-B21
+      Drive 1: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 2: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 3: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 4: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 5: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 6: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 7: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+      Drive 8: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
+
+# rack_mount (spec 1.11; owner rule for servers): the ears are part of the chassis front (front left /
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: sliding

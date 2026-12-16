@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Huawei/OptiX-RTN-905-2F.yaml
+meta:
+  category: other
+  roles: [microwave, backhaul]
+  family: OptiX RTN
+  summary: 1U split-mount microwave IDU for two radio directions with 16 E1, 2 STM-1, 4 GE RJ45, 2 x 2.5GE SFP, 4 x 10GE SFP+ and a -48 V DC input.
+  links:
+    - kind: product-page
+      title: Huawei OptiX RTN 905 product page
+      url: https://support.huawei.com/enterprise/en/enterprise-network-microwave/optix-rtn-905-pid-7704303
+  sources:
+    - https://support.huawei.com/enterprise/en/enterprise-network-microwave/optix-rtn-905-pid-7704303
+    - https://e.huawei.com/eu/products/wireless/microwave/traditional-band
+
+# depth_mm = the model, face to rear (Huawei 220 mm body; the TNC jacks stand about 9 mm in front)
+depth_mm: 220.0
+aux-ports:
+  add:
+    - name: CLK/TOD/MON
+      type: other
+      description: Clock port (CLK) / high-precision time port (TOD) / outdoor cabinet monitoring port (MON), legend 9
+      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component'
+    - name: EXT/S1
+      type: other
+      description: NE cascading port / asynchronous data port, legend 8
+      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component'
+    - name: ALMI/ALMO
+      type: other
+      description: alarm input / output port, legend 10
+      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component'
+
+# model3d (spec section 8); no bays
+model3d:
+  file: assets/Huawei/OptiX-RTN-905-2F.glb
+  far: assets/Huawei/OptiX-RTN-905-2F.far.glb
+  renders:
+    front: assets/Huawei/OptiX-RTN-905-2F.front.webp
+    rear: assets/Huawei/OptiX-RTN-905-2F.rear.webp
+    iso: assets/Huawei/OptiX-RTN-905-2F.iso.webp
+    model_sha256: 115a3de2dd6e4d8c2c80061a6498ac7828e9b62e141958c0972b47b7ab9d1e66
+  leds:
+    STAT: {source: device.status}
+    SRV: {source: none}
+    PWRA: {source: device.status}
+    PWRB: {source: device.status}
+    ACT_IF1: {source: none}
+    ACT_IF2: {source: none}
+    ACT_NMS/COM: {source: none}
+    ACT_CLK/TOD/MON: {source: none}
+    ACT_GE1: {source: none}
+    ACT_GE2: {source: none}
+    ACT_EXT/S1: {source: none}
+    ACT_ALMI/ALMO: {source: none}
+    ACT_GE3: {source: none}
+    ACT_GE4: {source: none}
+    ACT_GE6: {source: none}
+    ACT_GE5: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): 19 in ears flush with the front (QIG-IN p14-19; ear part number NOT FOUND)
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: none

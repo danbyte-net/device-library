@@ -22,7 +22,7 @@ model3d:
     front: assets/Intel/X550-T2-FH.front.webp
     rear: assets/Intel/X550-T2-FH.rear.webp
     iso: assets/Intel/X550-T2-FH.iso.webp
-    model_sha256: 734ecb6c1e06d28f2225aadbdbb6625cf2df9b0ee7cf340633f67d4ba866946c
+    model_sha256: dcacc47ff13271021b586f78d0dd5564cc65a55afcb0f22bc5f4483af6973011
   leds:
     ACT_Ethernet/{module}/1: {source: none}
     ACT_Ethernet/{module}/2: {source: none}

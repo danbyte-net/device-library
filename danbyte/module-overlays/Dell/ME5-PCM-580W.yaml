@@ -30,4 +30,4 @@ model3d:
     front: assets/Dell/ME5-PCM-580W.front.webp
     rear: assets/Dell/ME5-PCM-580W.rear.webp
     iso: assets/Dell/ME5-PCM-580W.iso.webp
-    model_sha256: 846b00143bd36eba7fdbf92be529005bf7b625e329bd1dc74781e2c6b7f2f67e
+    model_sha256: 3800ff630b07a60766a83cc7701ce1d260a5ff240d40989ec36dc84a1884ce8a

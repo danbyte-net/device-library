@@ -26,6 +26,6 @@ model3d:
     front: assets/Dell/DELL-PSU-60MM-1400W.front.webp
     rear: assets/Dell/DELL-PSU-60MM-1400W.rear.webp
     iso: assets/Dell/DELL-PSU-60MM-1400W.iso.webp
-    model_sha256: a351f6c209dad809173f9ce382a6a310944c7875e9afcabb96bed6fcf1fd7ce6
+    model_sha256: eaa4d617246b229ab1693530e4f6a0016ad7c9ca8a9c7e4528e36784ee9f675d
   leds:
     PS_OK: {source: module.status}

@@ -22,7 +22,7 @@ model3d:
     front: assets/Broadcom/BCM957414-N-4140-C.front.webp
     rear: assets/Broadcom/BCM957414-N-4140-C.rear.webp
     iso: assets/Broadcom/BCM957414-N-4140-C.iso.webp
-    model_sha256: 7c62d941af9f8b21bccc37a247883355b94c401325ed26d0e626124f2610d8f8
+    model_sha256: 5ac6a7fdb9e08957262799a09d6633428f1ec24d3abdefc6c6e04212da21cf22
   leds:
     ACT_Ethernet/{module}/1: {source: none}
     ACT_Ethernet/{module}/2: {source: none}

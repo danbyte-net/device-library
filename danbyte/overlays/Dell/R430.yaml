@@ -65,7 +65,7 @@ model3d:
     front: assets/Dell/R430.front.webp
     rear: assets/Dell/R430.rear.webp
     iso: assets/Dell/R430.iso.webp
-    model_sha256: 588e79289e4eaf2b8faa78323936e43146cd9d283b08017f762f0cc9a4320303
+    model_sha256: b965a8ead36cb9f3cef55b9d14f90ec3a4aa1dc0346a66bbbd0d3a600bef1b14
     modules:
       PSU 1: 550 W AC Platinum PSU (narrow, PowerEdge R420 / R430)
       PSU 2: 550 W AC Platinum PSU (narrow, PowerEdge R420 / R430)

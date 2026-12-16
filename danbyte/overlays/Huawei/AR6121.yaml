@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Huawei/AR6121.yaml
+meta:
+  category: router
+  roles: [edge, wan]
+  family: AR6100
+  summary: 1U enterprise router with eight GE RJ45 ports, three GE combo ports (RJ45 or SFP), one 10GE SFP+ port, RJ45 console, USB 3.0 and USB 2.0, two SIC slots and a built-in AC supply.
+  links:
+    - kind: other
+      title: 'NetEngine AR600, AR6100, AR6200, and AR6300 Hardware Description: AR6121'
+      url: https://support.huawei.com/enterprise/en/doc/EDOC1100041787/a917d4ef/ar6121
+    - kind: other
+      title: 'NetEngine AR600, AR6100, AR6200, and AR6300 Hardware Description: Interface Numbering Rules'
+      url: https://support.huawei.com/enterprise/en/doc/EDOC1100041787/34ae71f4/interface-numbering-rules
+    - kind: install-guide
+      title: 'NetEngine AR600, AR6100, AR6200, and AR6300 Hardware Installation and Maintenance Guide: Installing the Router in a Cabinet/Rack'
+      url: https://support.huawei.com/enterprise/en/doc/EDOC1100316318/ebe95442/scenario-5-installing-the-router-into-a-cabinet-rack-ar651-ar651ew-ar651k-ar651-x8-ar651u-a4-ar651w-ar651w-8p-ar651w-x4-ar657w-ar1610-x6-ar6121k-ar6121-ar6121e-ar6121-s-ar6121c-s-ar6121e-s-ar6121ec-s
+  sources:
+    - https://support.huawei.com/enterprise/en/doc/EDOC1100041787/a917d4ef/ar6121
+    - https://support.huawei.com/enterprise/en/doc/EDOC1100316318/ebe95442/scenario-5-installing-the-router-into-a-cabinet-rack-ar651-ar651ew-ar651k-ar651-x8-ar651u-a4-ar651w-ar651w-8p-ar651w-x4-ar657w-ar1610-x6-ar6121k-ar6121-ar6121e-ar6121-s-ar6121c-s-ar6121e-s-ar6121ec-s
+
+# depth_mm = the model, port face to the rear handle (HD maximum depth 225.2 mm; body 220.4 mm)
+depth_mm: 225.2
+
+# model3d (spec section 8); the SIC bays show their fillers
+model3d:
+  file: assets/Huawei/AR6121.glb
+  far: assets/Huawei/AR6121.far.glb
+  empty: filler
+  renders:
+    front: assets/Huawei/AR6121.front.webp
+    rear: assets/Huawei/AR6121.rear.webp
+    iso: assets/Huawei/AR6121.iso.webp
+    model_sha256: 7e152d4fda447360707ec732250549bcde22644b48f11b2c1ba786dfd63778ad
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    iNET: {source: none}
+    CTRL: {source: none}
+    ACT: {source: none}
+    ACT_GE1: {source: none}
+    ACT_GE3: {source: none}
+    ACT_GE5: {source: none}
+    ACT_GE7: {source: none}
+    ACT_GE0: {source: none}
+    ACT_GE2: {source: none}
+    ACT_GE4: {source: none}
+    ACT_GE6: {source: none}
+    ACT_GE9/ETH: {source: none}
+    ACT_GE8/ETH: {source: none}
+    ACT_GE10/ETH: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11 / 1.15): IG-RACK: brackets on both sides close to the front panel or the rear
+rack_mount:
+  ears: true
+  positions: {front: 0, reversed: 0}
+  default: front
+  rails: none

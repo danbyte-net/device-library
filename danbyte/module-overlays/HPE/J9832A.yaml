@@ -22,7 +22,7 @@ model3d:
     front: assets/HPE/J9832A.front.webp
     rear: assets/HPE/J9832A.rear.webp
     iso: assets/HPE/J9832A.iso.webp
-    model_sha256: 7cbbb1e3b46e9160d5713ca0ab338e192d6ccc6cf4e7d8a8b9bd69fb0fc5abf4
+    model_sha256: 8f392825bec2299206c0f87572ee8f712f639368d2e8075f3954913b1238b13b
   leds:
     POWER: {source: module.status}
     FAULT:

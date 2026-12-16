@@ -66,7 +66,7 @@ model3d:
     front: assets/Cisco/C8300-2N2S-6T.front.webp
     rear: assets/Cisco/C8300-2N2S-6T.rear.webp
     iso: assets/Cisco/C8300-2N2S-6T.iso.webp
-    model_sha256: f6d51e905a3f77777dd1c9647922176ae197151c690a3de0327dbdf3005d34de
+    model_sha256: 37f71de2b03e477d44f1eefb2eacfd35f27de89f43355a9f51a1785539394159
   leds:
     STATUS: {source: device.status}
     PWR: {source: device.status}

@@ -24,6 +24,6 @@ model3d:
     front: assets/Dell/S4048-ON-FAN.front.webp
     rear: assets/Dell/S4048-ON-FAN.rear.webp
     iso: assets/Dell/S4048-ON-FAN.iso.webp
-    model_sha256: f32db1a73b67b009500cabc498abd6c74716906ff732d423a3b8e26800ec82ec
+    model_sha256: 32fe3efac23538637d7b09e0974e0c87c1308f3116c3d6cd2a1d181e7b38d9f4
   leds:
     STATUS: {source: module.status}

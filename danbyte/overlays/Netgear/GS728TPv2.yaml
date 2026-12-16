@@ -34,7 +34,7 @@ model3d:
     front: assets/Netgear/GS728TPv2.front.webp
     rear: assets/Netgear/GS728TPv2.rear.webp
     iso: assets/Netgear/GS728TPv2.iso.webp
-    model_sha256: 79ed3de911253322ef844e52e6f735e181bfb5e98a1d3c37c5b360e6ff9f16a6
+    model_sha256: cf6437d56018c2e9a6cb36d0971ee0758bee2ea80b0b2efc08155aa7c355de2c
 
 # rack_mount (spec 1.11): HIG Step 4, the supplied L brackets on the sides, ears flush with the front
 rack_mount:

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Ubiquiti/USW-Pro-XG-8-PoE.yaml
+meta:
+  category: switch
+  family: UniFi
+  summary: Compact desktop / wall switch with 8 x 10GbE RJ45 PoE++ (155 W total) and 2 x 10G SFP+, Etherlighting; powered by an external 210 W AC/DC adapter.
+  links:
+    - kind: datasheet
+      title: Switch Pro XG 8 PoE Tech Specs
+      url: https://techspecs.ui.com/unifi/switching/usw-pro-xg-8-poe
+    - kind: install-guide
+      title: Switch Pro XG 8 PoE Quick Start Guide
+      url: https://dl.ui.com/qig/usw-pro-xg-8-poe/
+    - {kind: product-page, url: 'https://store.ui.com/us/en/products/usw-pro-xg-8-poe'}
+  sources:
+    - https://help.ui.com/hc/en-us/articles/204910134-Understanding-Device-LED-Status-Indicators
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/USW-Pro-XG-8-PoE.yaml
+
+# comments: the two plates and the adapter in the box (QIG index page, tech specs); the unit is
+comments: 'UniFi Switch Pro XG 8PoE, 10G 8-Port Switch with 802.3bt PoE++, (60W w/o PoE) External VDC PSU (8) 1/10 Gigabit 60W PoE++ IEEE 802.3bt, (2) SFP+
+
+
+  Dimensions: 210.4 x 173.8 x 43.7 mm (8.28 x 6.84 x 1.7")
+
+
+  Compact desktop / wall switch (Ubiquiti tech specs). In the box: a polycarbonate desktop base plate, a wall
+
+  plate with M3 screws and anchors, an external 210 W AC/DC adapter with its AC cord. No rack ears or rack kit.
+
+  '
+
+# real size (Danbyte 2026-12-13): tech specs 210.4 x 173.8 x 43.7 mm; the modelled feet add 0.75 mm
+width_mm: 210.4
+height_mm: 43.7
+depth_mm: 173.8
+rack_width: half
+interfaces:
+  SFP+ 1:
+    label: '9'
+    why: 'labels: the SFP+ cages are printed 9 and 10 on the front (Ubiquiti render); names kept from upstream'
+  SFP+ 2: {label: '10'}
+
+# model3d (spec section 8)
+model3d:
+  file: assets/Ubiquiti/USW-Pro-XG-8-PoE.glb
+  far: assets/Ubiquiti/USW-Pro-XG-8-PoE.far.glb
+  renders:
+    front: assets/Ubiquiti/USW-Pro-XG-8-PoE.front.webp
+    rear: assets/Ubiquiti/USW-Pro-XG-8-PoE.rear.webp
+    iso: assets/Ubiquiti/USW-Pro-XG-8-PoE.iso.webp
+    model_sha256: e527ab467f0af77f02fee2889e5d463b0d4643cbf436d69081b79f17e969456b
+  leds:
+    SYSTEM: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (Danbyte 2026-12-13): a compact desktop / wall unit, no ears, no rack kit published
+rack_mount: {ears: false}

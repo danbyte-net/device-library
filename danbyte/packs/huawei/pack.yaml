@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: huawei
+name: Huawei
+version: 1.6.73
+license: CC-BY-4.0
+author: Christian Rose
+description: Huawei AR6121 router, OptiX RTN 905 2F microwave IDU and N2000H V3 storage appliance with its power supplies and drives.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors]
+types:
+  device: [Huawei/AR6121, Huawei/N2000H-V3, Huawei/OptiX-RTN-905-2F]
+  module: [Huawei/HUAWEI-DRIVE-35-N2000H, Huawei/HUAWEI-PSU-750W-AC-N2000H]

@@ -48,7 +48,7 @@ model3d:
     front: assets/Cisco/2911-ISR.front.webp
     rear: assets/Cisco/2911-ISR.rear.webp
     iso: assets/Cisco/2911-ISR.iso.webp
-    model_sha256: 01a80c125ee6a8cd4fbceb10cc9ef72becc24a7e44b8240b7c696caab0227bd1
+    model_sha256: 1261ea61b4f4e1b6da6a46b8bed833fa9cf2a2f33ccefc9087600993cf83a903
     modules: {PSU: PWR-2911-AC}
   leds:
     SYS: {source: device.status}

@@ -22,7 +22,7 @@ model3d:
     front: assets/Intel/E810-CQDA2-FH.front.webp
     rear: assets/Intel/E810-CQDA2-FH.rear.webp
     iso: assets/Intel/E810-CQDA2-FH.iso.webp
-    model_sha256: 62eec68761987b885dbb4b9bd291071838cc90c53b4eb591faf796a5894d0ab4
+    model_sha256: 29baf20e56926aa466393320fb79cb7d32b1a72e115d69d34ea978f4edbd6d40
   leds:
     ACT_Ethernet/{module}/1: {source: none}
     ACT_Ethernet/{module}/2: {source: none}

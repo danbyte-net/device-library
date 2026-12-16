@@ -24,6 +24,6 @@ model3d:
     front: assets/Dell/S4048-ON-PSU-AC.front.webp
     rear: assets/Dell/S4048-ON-PSU-AC.rear.webp
     iso: assets/Dell/S4048-ON-PSU-AC.iso.webp
-    model_sha256: fc1d0f711617f8f6f8d41b7f36acee80eeae50f956d2bea85dbe82b567a1cc8e
+    model_sha256: e1bd444ebc1ce3e3bde5b9d215f3660c4e952f5189022210292192ef5567f0d3
   leds:
     STATUS: {source: module.status}

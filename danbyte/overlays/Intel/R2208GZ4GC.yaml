@@ -59,7 +59,7 @@ model3d:
     front: assets/Intel/R2208GZ4GC.front.webp
     rear: assets/Intel/R2208GZ4GC.rear.webp
     iso: assets/Intel/R2208GZ4GC.iso.webp
-    model_sha256: c471161bba07aa3f40b097ca5bb51dc0b6f504ab5e108b42a581cdf3766246e4
+    model_sha256: 50ebce61128c822b5c7abf9266621a069812723f74c43f58ab3aa7bc5b00a6e1
     modules: {PSU1: FXX750PCRPS, PSU2: FXX750PCRPS}
 
 # rack_mount (spec 1.11): the ears are part of the chassis (TPS Figure 1: 486 mm over the ears, modelled 482.6 = the rack face; faces flush

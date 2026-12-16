@@ -50,7 +50,7 @@ model3d:
     front: assets/Dell/N2048.front.webp
     rear: assets/Dell/N2048.rear.webp
     iso: assets/Dell/N2048.iso.webp
-    model_sha256: 13466f072f42e18f7c9b4ba3011ac0191f9157dd3838fb7c3941f3df6aeccb12
+    model_sha256: 4eebc0d404144bdda3497c4ca854a1b6802447ca9fdb91c14a559a17b72db3ae
   leds:
     ID_a: {source: device.stack_number, segment: a, digit: units}
     ID_b: {source: device.stack_number, segment: b, digit: units}

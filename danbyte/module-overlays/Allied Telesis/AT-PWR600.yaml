@@ -27,7 +27,7 @@ model3d:
     front: assets/AlliedTelesis/AT-PWR600.front.webp
     rear: assets/AlliedTelesis/AT-PWR600.rear.webp
     iso: assets/AlliedTelesis/AT-PWR600.iso.webp
-    model_sha256: cf0a4537a524d30abb9033b7e7c00ba32ed1f6d206ffb11aaa4498cdcbf2875f
+    model_sha256: 8c202bb2ee5b79dc51f25c01c77a81a1ab26e6eb10c46196f11b541f843c387c
   leds:
     PS_OK: {source: module.status}
     FAULT:

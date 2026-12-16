@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: ubiquiti-unifi-switches
+name: Ubiquiti UniFi switches
+version: 1.6.73
+license: CC-BY-4.0
+author: Christian Rose
+description: UniFi Switch Pro XG 8 PoE compact switch.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors, port-parts]
+types:
+  device: [Ubiquiti/USW-Pro-XG-8-PoE]

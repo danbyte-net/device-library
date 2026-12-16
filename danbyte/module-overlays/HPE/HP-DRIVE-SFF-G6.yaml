@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/HPE/2.5in-sas-sata-drive-hp-proliant-g6-sff-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: ProLiant
+  summary: SFF hot-plug SAS or SATA drive in the HP ProLiant G6 SFF drive carrier.
+  links:
+    - kind: other
+      title: HP ProLiant DL385 G6 Server Maintenance and Service Guide
+      url: https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
+  sources: ['https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US']
+
+model3d:
+  file: assets/HPE/HP-DRIVE-SFF-G6.glb
+  far: assets/HPE/HP-DRIVE-SFF-G6.far.glb
+  renders:
+    front: assets/HPE/HP-DRIVE-SFF-G6.front.webp
+    rear: assets/HPE/HP-DRIVE-SFF-G6.rear.webp
+    iso: assets/HPE/HP-DRIVE-SFF-G6.iso.webp
+    model_sha256: b37209606600a9bc7e95623c3bf9ebbcc33e98fb17ca6cf613442280259bff04
+  leds:
+    FAULT:
+      source: module.status
+      only: [amber]
+    ONLINE:
+      source: module.status
+      only: [green]

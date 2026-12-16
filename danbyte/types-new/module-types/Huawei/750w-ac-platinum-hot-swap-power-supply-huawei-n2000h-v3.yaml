@@ -1,0 +1,8 @@
+---
+manufacturer: Huawei
+model: 750W AC Platinum hot-swap power supply, Huawei N2000H V3
+comments: '750 W AC Platinum hot-swap power supply of the Huawei N2000H V3 (user guide p. 21 / 35: 1+1 redundant, rated input 100-240 V AC; HV DC 240 / 380 V versions exist and are not modelled). Face from the user guide rear figure 1-3: inlet (earth side right), green cord-retention clip, PSU indicator, fan with handle bar. Face size and relief are estimates. No Huawei part number found.'
+power-ports:
+  - name: PSU{module}
+    type: iec-60320-c14
+    maximum_draw: 750

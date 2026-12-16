@@ -31,7 +31,7 @@ model3d:
     front: assets/Dell/540-BFLP.front.webp
     rear: assets/Dell/540-BFLP.rear.webp
     iso: assets/Dell/540-BFLP.iso.webp
-    model_sha256: 39f0e0b5f8dab3f00c03215616e90dca07b2f62533825b268564ce7cb0fc92a7
+    model_sha256: 7cd3a667b8bea8cbf455a4d4b21bd3a6af89613076c64053ebc8f21abc38086e
   leds:
     ACT_{module}-25GbE-1: {source: none}
     ACT_{module}-25GbE-2: {source: none}

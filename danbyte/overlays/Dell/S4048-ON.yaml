@@ -85,7 +85,7 @@ model3d:
     front: assets/Dell/S4048-ON.front.webp
     rear: assets/Dell/S4048-ON.rear.webp
     iso: assets/Dell/S4048-ON.iso.webp
-    model_sha256: b7b2f878c50da6345a97e892de8b39d5317eac77c1dbd70097b28970163e23f8
+    model_sha256: 76ace8352fc02624f97279011d4bddaaab84a746c408bef9a5ad502e3886923b
     modules:
       PSU1: S4048, AC Power Supply, I/O Panel to PSU Airflow
       PSU2: S4048, AC Power Supply, I/O Panel to PSU Airflow

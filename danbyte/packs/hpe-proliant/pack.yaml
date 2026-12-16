@@ -2,12 +2,13 @@
 format: danbyte-library/v1
 id: hpe-proliant
 name: HPE ProLiant
-version: 1.6.70
+version: 1.6.73
 license: CC-BY-4.0
 author: Christian Rose
-description: HPE ProLiant rack servers.
+description: HPE ProLiant rack servers with their power supplies and drive carriers.
 blender: 5.3
 spec: 1.15
 requires: [generic-connectors]
 types:
-  device: [HPE/ProLiant_DL360_Gen10, HPE/ProLiant_DL360_Gen10_Plus]
+  device: [HPE/ProLiant-DL385-Gen6, HPE/ProLiant_DL360_Gen10, HPE/ProLiant_DL360_Gen10_Plus]
+  module: [HPE/503296-B21, HPE/HP-DRIVE-SFF-G6]

@@ -73,7 +73,7 @@ model3d:
     front: assets/Dell/ME5212.front.webp
     rear: assets/Dell/ME5212.rear.webp
     iso: assets/Dell/ME5212.iso.webp
-    model_sha256: c42fd971582aeb98d026ddfe47975336489af7d72df743ecf6cd8c93f43db6f6
+    model_sha256: 848525e8869ccae4fb38a25a35b8b3e91e42f51462080ede42057000b3f8341a
     modules:
       Controller 1: 403-BCQU
       Controller 2: 403-BCQU

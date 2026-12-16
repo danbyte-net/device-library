@@ -50,7 +50,7 @@ model3d:
     front: assets/Sophos/XGS-3100.front.webp
     rear: assets/Sophos/XGS-3100.rear.webp
     iso: assets/Sophos/XGS-3100.iso.webp
-    model_sha256: ba44e5a1fdd3a1205cc3996d599c51df894cfd4352fb6f39f2cf777b57432e29
+    model_sha256: dd223b90055260e3b17c4437c4d01f9ff28c615acbf7426b0e42dd61e45064b5
   leds:
     INT: {source: device.status}
     EXT: {source: none}

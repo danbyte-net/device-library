@@ -17,6 +17,6 @@ model3d:
     front: assets/Generic/GEN-SW-NM-6X.front.webp
     rear: assets/Generic/GEN-SW-NM-6X.rear.webp
     iso: assets/Generic/GEN-SW-NM-6X.iso.webp
-    model_sha256: 61550eff0ed478add83551476e9795e05f1d97d995b82c49ceccb4f4fed63cab
+    model_sha256: 8e41c8699e9de6836122293c991c30d9bb52df66b665fccb65cabe05987af573
   leds:
     port:*: {source: interface.oper_status}

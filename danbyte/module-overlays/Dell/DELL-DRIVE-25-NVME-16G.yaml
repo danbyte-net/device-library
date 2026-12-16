@@ -21,7 +21,7 @@ model3d:
     front: assets/Dell/DELL-DRIVE-25-NVME-16G.front.webp
     rear: assets/Dell/DELL-DRIVE-25-NVME-16G.rear.webp
     iso: assets/Dell/DELL-DRIVE-25-NVME-16G.iso.webp
-    model_sha256: f83eb03737199092e47ac4c9915608d6b2f0a1495ce0134de57e98ed702e4348
+    model_sha256: f3ad8f7c75634d1203cc8c88b53049c7400dd8f737c9b81796e850e2457767f1
   leds:
     ACT: {source: none}
     STATUS: {source: module.status}

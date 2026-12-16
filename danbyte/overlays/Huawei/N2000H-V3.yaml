@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Huawei/N2000H-V3.yaml
+meta:
+  category: storage
+  roles: [nas]
+  family: N2000
+  summary: 4U NAS storage appliance with 24 front and 12 rear 3.5-inch hot-swap bays, 4 rear bays in two I/O modules, two 750 W hot-swap PSUs, management and service RJ45, VGA, serial and USB.
+  links:
+    - kind: install-guide
+      title: N2000H V3 Appliance V100R003 User Guide
+      url: https://support.huawei.com/enterprise/en/doc/EDOC1000157300
+    - kind: other
+      title: Huawei N2000 V3 documentation (N2000 / N2000 V3 / N2000H V3 bulletin)
+      url: https://support.huawei.com/enterprise/en/intelligent-servers/n2000-v3-pid-21599274/doc
+  sources:
+    - https://support.huawei.com/enterprise/en/doc/EDOC1000157300
+    - https://support.huawei.com/enterprise/en/intelligent-servers/n2000-v3-pid-21599274/doc
+
+# depth_mm = the model with its modules seated, ear thumbscrews to the rear D-sub posts = the 748 mm of
+depth_mm: 748.0
+module-bays:
+  PSU 1:
+    modules: ['750W AC Platinum hot-swap power supply, Huawei N2000H V3']
+  PSU 2:
+    modules: ['750W AC Platinum hot-swap power supply, Huawei N2000H V3']
+  Disk 0:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+    why: 'REVIEW-33 drive bays, Huawei numbering (user guide p. 11-22): front 0-23 ''numbered 0 to 23 from top'
+  Disk 1:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 2:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 3:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 4:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 5:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 6:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 7:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 8:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 9:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 10:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 11:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 12:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 13:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 14:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 15:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 16:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 17:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 18:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 19:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 20:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 21:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 22:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Disk 23:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 0:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 1:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 2:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 3:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 4:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 5:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 6:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 7:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 8:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 9:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 10:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  Rear 11:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  A0:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  B0:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  A1:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+  B1:
+    modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
+
+model3d:
+  file: assets/Huawei/N2000H-V3.glb
+  far: assets/Huawei/N2000H-V3.far.glb
+  empty: filler
+  leds:
+    ETH_1: {source: none}
+    ETH_2: {source: none}
+    ETH_3: {source: none}
+    ETH_4: {source: none}
+    DIAG: {source: device.status}
+    HEALTH: {source: device.status}
+    UID: {source: device.locate}
+    POWER:
+      source: device.status
+      only: [green]
+    UID_REAR: {source: device.locate}
+    ACT_GE0: {source: none}
+    ACT_GE1: {source: none}
+    ACT_MGMT: {source: none}
+    port:*: {source: interface.oper_status}
+  renders:
+    front: assets/Huawei/N2000H-V3.front.webp
+    rear: assets/Huawei/N2000H-V3.rear.webp
+    iso: assets/Huawei/N2000H-V3.iso.webp
+    model_sha256: 34964bbca684d5c5bba00ec7bd318480ffd2ab0fc88c47840c2ce2f301d9c987
+    modules:
+      PSU 1: 750W AC Platinum hot-swap power supply, Huawei N2000H V3
+      PSU 2: 750W AC Platinum hot-swap power supply, Huawei N2000H V3
+      Disk 0: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 1: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 2: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 3: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 4: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 5: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 6: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 7: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 8: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 9: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 10: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 11: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 12: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 13: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 14: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 15: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 16: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 17: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 18: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 19: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 20: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 21: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 22: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Disk 23: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 0: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 1: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 2: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 3: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 4: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 5: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 6: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 7: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 8: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 9: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 10: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      Rear 11: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      A0: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      B0: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      A1: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+      B1: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
+
+# rack_mount (spec 1.11): front mounting ear plates (user guide 'Installing a Front Mounting Ear Plate';
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: fixed

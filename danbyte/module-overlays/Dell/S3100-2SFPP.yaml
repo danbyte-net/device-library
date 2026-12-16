@@ -24,7 +24,7 @@ model3d:
     front: assets/Dell/S3100-2SFPP.front.webp
     rear: assets/Dell/S3100-2SFPP.rear.webp
     iso: assets/Dell/S3100-2SFPP.iso.webp
-    model_sha256: 1c22d978a956f1a7272d7e2401bfb906c75a9a6706b7bd5c57ee70c24637afdf
+    model_sha256: 731f3e90bee57f383a9a55470e7cba23e7fba21906cda476d87feeca13bbe734
   leds:
     ACT1: {source: none}
     ACT2: {source: none}

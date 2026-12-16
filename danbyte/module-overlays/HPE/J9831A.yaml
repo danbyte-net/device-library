@@ -22,7 +22,7 @@ model3d:
     front: assets/HPE/J9831A.front.webp
     rear: assets/HPE/J9831A.rear.webp
     iso: assets/HPE/J9831A.iso.webp
-    model_sha256: 7b6170ecef6be177d029c1912ec0826e6d2b4954438460d3ea57820207640485
+    model_sha256: b337061bfc40a2f88cd3da19c10a0b09c6d894c0fe7c51c9f1a08039840f3541
   leds:
     POWER: {source: module.status}
     FAULT:

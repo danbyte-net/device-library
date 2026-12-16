@@ -23,4 +23,4 @@ model3d:
     front: assets/Dell/4H60R.front.webp
     rear: assets/Dell/4H60R.rear.webp
     iso: assets/Dell/4H60R.iso.webp
-    model_sha256: b91bf30e45b07187a0fab0221b19b2a9f2935e9640b8c8e36788cc5cf1970cea
+    model_sha256: 982dc0fb1ddbfe29ae7b7c95c1388a231f72df9a2994d7f3cf6297e726d3673f

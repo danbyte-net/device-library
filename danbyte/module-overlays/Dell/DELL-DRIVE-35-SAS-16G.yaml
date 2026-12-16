@@ -21,7 +21,7 @@ model3d:
     front: assets/Dell/DELL-DRIVE-35-SAS-16G.front.webp
     rear: assets/Dell/DELL-DRIVE-35-SAS-16G.rear.webp
     iso: assets/Dell/DELL-DRIVE-35-SAS-16G.iso.webp
-    model_sha256: ca1cdd4cd63195386b9d3c7edb6f4400ac8c4c08bf9cbc8f9ee230f38fe73f11
+    model_sha256: d9432f3f16696eabd6f1a237a40b40d0a919c9fd1bd35875a35ac66a1e75a621
   leds:
     ACT: {source: none}
     STATUS: {source: module.status}

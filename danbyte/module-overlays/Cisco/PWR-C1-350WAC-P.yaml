@@ -34,7 +34,7 @@ model3d:
     front: assets/Cisco/PWR-C1-350WAC-P.front.webp
     rear: assets/Cisco/PWR-C1-350WAC-P.rear.webp
     iso: assets/Cisco/PWR-C1-350WAC-P.iso.webp
-    model_sha256: fa40844da28e1a109e49adab39fd2d6e83a478544a0e59da7d5052eef27f615e
+    model_sha256: 71a45b8e4d86188b11804705b8b6a63b861272c7305b5ed7debaedcda7cb89d3
   leds:
     AC_OK: {source: module.status}
     PS_OK: {source: module.status}

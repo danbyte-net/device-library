@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/CW9172I.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Wireless 9172
+  summary: 'Indoor Wi-Fi 7 (802.11be) access point with internal antennas: three 2x2 radios (2.4, 5 and 6 GHz), one 2.5G multigigabit PoE uplink (802.3at), a 54 V DC input, RJ-45 console and USB 2.0.'
+  links:
+    - kind: datasheet
+      title: Cisco Wireless 9172 Series Access Points Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/wireless-9172-series-access-points-ds.html
+    - kind: install-guide
+      title: Cisco Wireless 9172I Series Wi-Fi 7 Access Point Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/cw917x/c9172i/b-hig-cw9172i.html
+    - kind: install-guide
+      title: Cisco Wireless CW9172 Access Point Deployment Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9172-dg.html
+    - kind: support
+      title: Cisco Wireless 9172 Series Access Points - Support
+      url: https://www.cisco.com/c/en/us/support/wireless/wireless-9172-series-access-points/series.html
+  sources: ['https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9172-dg.html']
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+width_mm: 200
+height_mm: 200
+depth_mm: 57
+
+# model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
+model3d:
+  file: assets/Cisco/CW9172I.glb
+  far: assets/Cisco/CW9172I.far.glb
+  renders:
+    front: assets/Cisco/CW9172I.front.webp
+    rear: assets/Cisco/CW9172I.rear.webp
+    iso: assets/Cisco/CW9172I.iso.webp
+    model_sha256: a0daeb9f3b5d6182741712e2c94da1af2f8fa00488796a60c042e6fcfa8af514
+  leds:
+    STATUS: {source: device.status}

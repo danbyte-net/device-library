@@ -47,6 +47,6 @@ model3d:
     front: assets/Cisco/C9120AXI-E.front.webp
     rear: assets/Cisco/C9120AXI-E.rear.webp
     iso: assets/Cisco/C9120AXI-E.iso.webp
-    model_sha256: 4eb3e376654e3a6b3be5d19f437150fe8413ff9f3fdf1d5326c1b13b74dfc433
+    model_sha256: 50ecb87cac337cfed362b29b5e15e332fc194b2bfe7a0e85643ce32a28fb87a5
   leds:
     STATUS: {source: device.status}

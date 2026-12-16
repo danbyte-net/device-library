@@ -25,6 +25,6 @@ model3d:
     front: assets/Cisco/C9K-T1-FANTRAY.front.webp
     rear: assets/Cisco/C9K-T1-FANTRAY.rear.webp
     iso: assets/Cisco/C9K-T1-FANTRAY.iso.webp
-    model_sha256: 0abcc656bff277787bfaa1191a596b614ff96e2fb51e4157c41f89075f4108ed
+    model_sha256: 2a795b803d5cd57d5edd71c6392fb98d989f562ed8f4a5ce1ebd6ccef86a23f5
   leds:
     STATUS: {source: module.status}

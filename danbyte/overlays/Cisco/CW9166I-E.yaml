@@ -46,6 +46,6 @@ model3d:
     front: assets/Cisco/CW9166I-E.front.webp
     rear: assets/Cisco/CW9166I-E.rear.webp
     iso: assets/Cisco/CW9166I-E.iso.webp
-    model_sha256: 38317957d9ed14a88204a2b100cf515955ec8a607bcea8d49e030a855ed4125a
+    model_sha256: 4961c1247fce85f8633d92bfd1a292a1909bd4bab8b0e4483f1fcaa9577caec7
   leds:
     STATUS: {source: device.status}

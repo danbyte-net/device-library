@@ -44,6 +44,6 @@ model3d:
     front: assets/Cisco/C9130AXI-E.front.webp
     rear: assets/Cisco/C9130AXI-E.rear.webp
     iso: assets/Cisco/C9130AXI-E.iso.webp
-    model_sha256: 691e3fa19af218f756d593fdf6d1dab107f87c2c68a2f0f0961d90fe0b12f59b
+    model_sha256: 0bd9f503d60264e4dbdc1dc7ad522849f9ae3ef8a3327a197aa40aedb201f908
   leds:
     STATUS: {source: device.status}

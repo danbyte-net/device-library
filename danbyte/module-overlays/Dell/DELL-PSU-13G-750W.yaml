@@ -20,6 +20,6 @@ model3d:
     front: assets/Dell/DELL-PSU-13G-750W.front.webp
     rear: assets/Dell/DELL-PSU-13G-750W.rear.webp
     iso: assets/Dell/DELL-PSU-13G-750W.iso.webp
-    model_sha256: 2ade58d746ab5cf1e37d0684306e40dc4af68fd76ee9206c05a3ed4751d5987c
+    model_sha256: 1729000da2caf20e52d55a8dbb913fd38461098a94205ee43a17e3ba55ddf106
   leds:
     PS_OK: {source: module.status}

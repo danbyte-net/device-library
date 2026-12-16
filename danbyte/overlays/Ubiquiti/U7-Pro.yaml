@@ -39,6 +39,6 @@ model3d:
     front: assets/Ubiquiti/U7-Pro.front.webp
     rear: assets/Ubiquiti/U7-Pro.rear.webp
     iso: assets/Ubiquiti/U7-Pro.iso.webp
-    model_sha256: a7aebf4395ba443b311df2de67343168e959b39b2e3b10fc58fb5768b728c115
+    model_sha256: a04f195179b7bc7b86d032c6fb97ab6369beffcf7a32f7272c4e899509250056
   leds:
     STATUS: {source: device.status}

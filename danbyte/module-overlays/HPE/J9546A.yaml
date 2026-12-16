@@ -28,7 +28,7 @@ model3d:
     front: assets/HPE/J9546A.front.webp
     rear: assets/HPE/J9546A.rear.webp
     iso: assets/HPE/J9546A.iso.webp
-    model_sha256: 4254bc3500a3b2043d1ecec90495f2eab494322481c19840aa8898bfd834cb90
+    model_sha256: 12c61807bc5e5d3625a0b0dd45d0af477fbf71f015812c2e40bd5077cfae3a86
   leds:
     port:*: {source: interface.oper_status}
     MODE_1: {source: none}

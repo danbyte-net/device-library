@@ -40,7 +40,7 @@ model3d:
     front: assets/Ubiquiti/UNAS-Pro-4.front.webp
     rear: assets/Ubiquiti/UNAS-Pro-4.rear.webp
     iso: assets/Ubiquiti/UNAS-Pro-4.iso.webp
-    model_sha256: 48ca858fe056b2e2e88e42b464d24cbe27221a3ad7896b31168aebb8f47700e9
+    model_sha256: f859fa6fb343e7e4805164a0f8e59b55df3762320de371a31a55d5eeb5b66f24
     modules:
       Drive 1: UNAS Pro 4 Drive Tray
       Drive 2: UNAS Pro 4 Drive Tray
