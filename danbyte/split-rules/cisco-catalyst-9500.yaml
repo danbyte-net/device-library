@@ -63,9 +63,17 @@ packs:
     name: Ubiquiti UniFi storage
     description: UniFi UNAS Pro 4 network storage with its drive tray.
     requires: [generic-connectors]
+  ubiquiti-unifi-switches:
+    name: Ubiquiti UniFi switches
+    description: UniFi Switch Pro XG 8 PoE compact switch.
+    requires: [generic-connectors, port-parts]
   hp-workstations:
     name: HP workstations
     description: HP Z2 Mini desktop workstation.
+    requires: [generic-connectors]
+  huawei:
+    name: Huawei
+    description: Huawei AR6121 router, OptiX RTN 905 2F microwave IDU and N2000H V3 storage appliance with its power supplies and drives.
     requires: [generic-connectors]
   netgear-switches:
     name: Netgear switches
@@ -85,7 +93,7 @@ packs:
     requires: [generic-connectors]
   hpe-proliant:
     name: HPE ProLiant
-    description: HPE ProLiant rack servers.
+    description: HPE ProLiant rack servers with their power supplies and drive carriers.
     requires: [generic-connectors]
   intel-servers:
     name: Intel server systems
@@ -124,7 +132,7 @@ packs:
     requires: [generic-connectors, port-parts]
   access-points:
     name: Access points
-    description: Wireless access points - Cisco Catalyst 9100 and CW9166, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
+    description: Wireless access points - Cisco Catalyst 9100, CW9166 and CW9170, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
     requires: [generic-connectors]
   port-parts:
     name: Port parts
@@ -421,3 +429,17 @@ rules:
     pack: cisco-isr-g2
   - match: "module/Cisco/PWR-2911-*"
     pack: cisco-isr-g2
+  - match: "module/HPE/503296-B21"
+    pack: hpe-proliant
+  - match: "module/HPE/503296-B21"
+    why:
+      "power-ports/{module}": "named as the model's port:PSU{module} inlet, so the DL385 Gen6's PSU 1 and PSU 2 bays give power ports PSU1 and PSU2 (pack note on ProLiant-DL385-Gen6); upstream names it {module}"
+      "power-ports/PSU{module}": "named as the model's port:PSU{module} inlet, so the DL385 Gen6's PSU 1 and PSU 2 bays give power ports PSU1 and PSU2 (pack note on ProLiant-DL385-Gen6); upstream names it {module}"
+  - match: "module/HPE/HP-DRIVE-*"
+    pack: hpe-proliant
+  - match: "device/Huawei/*"
+    pack: huawei
+  - match: "module/Huawei/*"
+    pack: huawei
+  - match: "device/Ubiquiti/USW-*"
+    pack: ubiquiti-unifi-switches

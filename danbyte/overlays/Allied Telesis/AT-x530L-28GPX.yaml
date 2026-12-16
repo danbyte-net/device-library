@@ -35,7 +35,7 @@ model3d:
     front: assets/AlliedTelesis/AT-x530L-28GPX.front.webp
     rear: assets/AlliedTelesis/AT-x530L-28GPX.rear.webp
     iso: assets/AlliedTelesis/AT-x530L-28GPX.iso.webp
-    model_sha256: a0169c5d82bc6c8e9b89a09c711bd6f24956c061f2dacbaae300d39379c0db9e
+    model_sha256: c270ff66820b65bf11a2d25c4f87a0ac8cec10dee3659a361c5c8b1f18dfc63a
   leds:
     ID_a: {source: device.stack_number, segment: a}
     ID_b: {source: device.stack_number, segment: b}

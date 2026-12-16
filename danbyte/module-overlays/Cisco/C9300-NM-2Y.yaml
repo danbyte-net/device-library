@@ -31,6 +31,6 @@ model3d:
     front: assets/Cisco/C9300-NM-2Y.front.webp
     rear: assets/Cisco/C9300-NM-2Y.rear.webp
     iso: assets/Cisco/C9300-NM-2Y.iso.webp
-    model_sha256: b374696b664827377449c16cbb9d63e23efc3dfc9a1fbcebcb89d48622f35d58
+    model_sha256: 5a92a74f48b451a894934a7f1630a84439c62c63f5b529b9af09abc28980d4fb
   leds:
     port:*: {source: interface.oper_status}

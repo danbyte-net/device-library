@@ -27,6 +27,6 @@ model3d:
     front: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.front.webp
     rear: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.rear.webp
     iso: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.iso.webp
-    model_sha256: 9b52d0feb5e1d49a98c4246347029b8f6982d274c11bd102394cc9a6a1d1df12
+    model_sha256: 051c08b5ad6e7621725c18363d57562ebe45a065787f99c59e4e4cfe73ed1b5b
   leds:
     STATUS: {source: module.status}

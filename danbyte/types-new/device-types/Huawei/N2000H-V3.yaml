@@ -1,0 +1,147 @@
+---
+manufacturer: Huawei
+model: N2000H V3
+slug: huawei-n2000h-v3
+u_height: 4
+is_full_depth: true
+weight: 57
+weight_unit: kg
+comments: 'Huawei N2000H V3 Appliance (V100R003), 4U NAS storage appliance. Technical details: [N2000H V3 Appliance V100R003 User Guide](https://support.huawei.com/enterprise/en/doc/EDOC1000157300) (Issue 04, 2018-11-06; behind the Huawei login, read as a Huawei doc via manualshive.com (https://manualshive.com/en/manual/huawei/n2000h-v3/169760)). 19 in mounting ears shown fitted (separate parts, kit part number not found); 447 mm taken as the body width. Not modelled: the front bezel, the four internal disks, internal fans, PCIe cards (closed covers).'
+console-ports:
+  - name: Serial
+    type: de-9
+interfaces:
+  - name: GE0
+    type: 1000base-t
+  - name: GE1
+    type: 1000base-t
+  - name: MGMT
+    type: 1000base-t
+    mgmt_only: true
+module-bays:
+  - name: PSU 1
+    label: '1'
+    position: '1'
+  - name: PSU 2
+    label: '2'
+    position: '2'
+  - name: Disk 0
+    label: '0'
+    position: Disk 0
+  - name: Disk 1
+    label: '1'
+    position: Disk 1
+  - name: Disk 2
+    label: '2'
+    position: Disk 2
+  - name: Disk 3
+    label: '3'
+    position: Disk 3
+  - name: Disk 4
+    label: '4'
+    position: Disk 4
+  - name: Disk 5
+    label: '5'
+    position: Disk 5
+  - name: Disk 6
+    label: '6'
+    position: Disk 6
+  - name: Disk 7
+    label: '7'
+    position: Disk 7
+  - name: Disk 8
+    label: '8'
+    position: Disk 8
+  - name: Disk 9
+    label: '9'
+    position: Disk 9
+  - name: Disk 10
+    label: '10'
+    position: Disk 10
+  - name: Disk 11
+    label: '11'
+    position: Disk 11
+  - name: Disk 12
+    label: '12'
+    position: Disk 12
+  - name: Disk 13
+    label: '13'
+    position: Disk 13
+  - name: Disk 14
+    label: '14'
+    position: Disk 14
+  - name: Disk 15
+    label: '15'
+    position: Disk 15
+  - name: Disk 16
+    label: '16'
+    position: Disk 16
+  - name: Disk 17
+    label: '17'
+    position: Disk 17
+  - name: Disk 18
+    label: '18'
+    position: Disk 18
+  - name: Disk 19
+    label: '19'
+    position: Disk 19
+  - name: Disk 20
+    label: '20'
+    position: Disk 20
+  - name: Disk 21
+    label: '21'
+    position: Disk 21
+  - name: Disk 22
+    label: '22'
+    position: Disk 22
+  - name: Disk 23
+    label: '23'
+    position: Disk 23
+  - name: Rear 0
+    label: '0'
+    position: Rear 0
+  - name: Rear 1
+    label: '1'
+    position: Rear 1
+  - name: Rear 2
+    label: '2'
+    position: Rear 2
+  - name: Rear 3
+    label: '3'
+    position: Rear 3
+  - name: Rear 4
+    label: '4'
+    position: Rear 4
+  - name: Rear 5
+    label: '5'
+    position: Rear 5
+  - name: Rear 6
+    label: '6'
+    position: Rear 6
+  - name: Rear 7
+    label: '7'
+    position: Rear 7
+  - name: Rear 8
+    label: '8'
+    position: Rear 8
+  - name: Rear 9
+    label: '9'
+    position: Rear 9
+  - name: Rear 10
+    label: '10'
+    position: Rear 10
+  - name: Rear 11
+    label: '11'
+    position: Rear 11
+  - name: A0
+    label: A0
+    position: A0
+  - name: B0
+    label: B0
+    position: B0
+  - name: A1
+    label: A1
+    position: A1
+  - name: B1
+    label: B1
+    position: B1

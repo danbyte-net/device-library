@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/CW9174I.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Wireless 9174
+  summary: 'Indoor Wi-Fi 7 (802.11be) access point with internal antennas: 2.4, 5 and 6 GHz radios, one 5G multigigabit PoE uplink (802.3bt), a 54 V DC input, RJ-45 console and USB 2.0.'
+  links:
+    - kind: datasheet
+      title: Cisco Wireless 9174 Series Access Points Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/wireless-9174-series-access-points-ds.html
+    - kind: install-guide
+      title: Cisco Wireless 9174I Series Wi-Fi 7 Access Point Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/cw917x/c9174I/b-hig-cw9174i/hardware-features.html
+    - kind: install-guide
+      title: Cisco Wireless CW9174 Access Point Deployment Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9174-dg.html
+    - kind: support
+      title: Cisco Wireless 9174 Series Access Points - Support
+      url: https://www.cisco.com/c/en/us/support/wireless/catalyst-9174-series-access-points/series.html
+  sources: ['https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9174-dg.html']
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+width_mm: 226
+height_mm: 226
+depth_mm: 53.5
+
+# model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
+model3d:
+  file: assets/Cisco/CW9174I.glb
+  far: assets/Cisco/CW9174I.far.glb
+  renders:
+    front: assets/Cisco/CW9174I.front.webp
+    rear: assets/Cisco/CW9174I.rear.webp
+    iso: assets/Cisco/CW9174I.iso.webp
+    model_sha256: 053ab31d2ffb4f025913f4198f8056d78b069a1d5c4ba36319b7932aa96d7121
+  leds:
+    STATUS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    SPEED_0: {source: none}

@@ -19,7 +19,7 @@ model3d:
     front: assets/Fortinet/FG-200F.front.webp
     rear: assets/Fortinet/FG-200F.rear.webp
     iso: assets/Fortinet/FG-200F.iso.webp
-    model_sha256: d1d813d1db5a012bb0fa60c8a41f02e192e6f23adaab4e638fbd091c738a3423
+    model_sha256: cce0256479e2663f1feaea92a72456c6848b6e1685d33fbc88df0fbd7b8ce591
   leds:
     STATUS: {source: device.status}
     ALARM: {source: none}

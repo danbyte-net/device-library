@@ -25,7 +25,7 @@ model3d:
     front: assets/Intel/XL710-QDA2-FH.front.webp
     rear: assets/Intel/XL710-QDA2-FH.rear.webp
     iso: assets/Intel/XL710-QDA2-FH.iso.webp
-    model_sha256: 8f0ce9461802520bec01a84d7a5a1c9006b02c8e920be232a5f4d721e8868586
+    model_sha256: b968033527a02814a0679b288083a879c6a0f284a1432f162298fe4afb7e1313
   leds:
     ACT_Ethernet/{module}/1: {source: none}
     ACT_Ethernet/{module}/2: {source: none}

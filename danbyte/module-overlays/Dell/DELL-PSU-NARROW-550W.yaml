@@ -26,6 +26,6 @@ model3d:
     front: assets/Dell/DELL-PSU-NARROW-550W.front.webp
     rear: assets/Dell/DELL-PSU-NARROW-550W.rear.webp
     iso: assets/Dell/DELL-PSU-NARROW-550W.iso.webp
-    model_sha256: 11e5c32e7473f9d3b4c58684a0dfb4913efa57f84ef8e445202474e79f460bf6
+    model_sha256: 78d06b0ec5e35abfc2e617bee36c96a7fc373de6a9de15574328e00881a84d30
   leds:
     PS_OK: {source: module.status}

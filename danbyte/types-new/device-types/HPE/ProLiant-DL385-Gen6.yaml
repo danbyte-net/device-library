@@ -1,0 +1,61 @@
+---
+manufacturer: HPE
+model: ProLiant DL385 Gen6
+slug: hpe-proliant-dl385-gen6
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 20.41
+weight_unit: kg
+comments: '[HP ProLiant DL385 G6 QuickSpecs](https://support.hpe.com/hpesc/public/docDisplay?docId=c04284448&docLocale=en_US). HP chassis part numbers: 572431-B21 (SFF CTO, the one modelled), 573104-B21 (LFF CTO, 6 x 3.5-inch, no optical drive).'
+console-ports:
+  - name: Serial
+    type: de-9
+interfaces:
+  - name: Gig-E 1
+    label: NIC 1
+    type: 1000base-t
+  - name: Gig-E 2
+    label: NIC 2
+    type: 1000base-t
+  - name: Gig-E 3
+    label: NIC 3
+    type: 1000base-t
+  - name: Gig-E 4
+    label: NIC 4
+    type: 1000base-t
+  - name: iLO
+    label: iLO 2
+    type: 1000base-t
+    mgmt_only: true
+module-bays:
+  - name: PSU 1
+    label: '1'
+    position: '1'
+  - name: PSU 2
+    label: '2'
+    position: '2'
+  - name: Drive 1
+    label: '1'
+    position: '1'
+  - name: Drive 2
+    label: '2'
+    position: '2'
+  - name: Drive 3
+    label: '3'
+    position: '3'
+  - name: Drive 4
+    label: '4'
+    position: '4'
+  - name: Drive 5
+    label: '5'
+    position: '5'
+  - name: Drive 6
+    label: '6'
+    position: '6'
+  - name: Drive 7
+    label: '7'
+    position: '7'
+  - name: Drive 8
+    label: '8'
+    position: '8'

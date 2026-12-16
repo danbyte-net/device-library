@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Cisco/C9105AXI-E.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Catalyst 9105AX
+  summary: 'Compact indoor Wi-Fi 6 (802.11ax) access point with internal antennas: two 2x2 radios (2.4 and 5 GHz), one 1G PoE uplink (802.3af) and an RJ-45 console.'
+  lifecycle:
+    end_of_sale: '2026-12-31'
+    end_of_security_updates: '2031-12-31'
+    end_of_support: '2031-12-31'
+    source: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/meraki-wi-fi-6-indoor-access-points-eol.html
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 9105 Series Access Points Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/datasheet-c78-744062.html
+    - kind: install-guide
+      title: Cisco Catalyst 9105AXI Access Point Getting Started Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/9105ax/quick/guide/ap9105axi-getstart.html
+    - kind: install-guide
+      title: Access Point Mounting Instructions
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/mounting/guide/apmount.html
+    - kind: eol-notice
+      title: End-of-Sale and End-of-Life Announcement for the Cisco and Meraki Wi-Fi 6 Indoor Access Points (EOL15855, Amended)
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/meraki-wi-fi-6-indoor-access-points-eol.html
+  sources:
+    - https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/guide-c07-744444.html
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Cisco/C9105AXI-E.yaml
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+width_mm: 150
+height_mm: 150
+depth_mm: 30
+console-ports:
+  remove:
+    - name: usb
+      why: 'upstream''s console port ''usb'' (usb-mini-b) removed: the C9105AXI has no USB port (no USB at all on the AXI: the data sheet and the deployment guide list USB only for the C9105AXW); no opening is modelled mounting (REVIEW-41 1): modelled as delivered, without a bracket. The AP has NO feet: its back is flat with two keyhole recesses for the bracket''s guide pins, so the model''s origin is the plane of the flat back. The bracket is a separate part (AIR-AP-BRACKET-8 by default: deployment guide and…'
+
+# model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
+model3d:
+  file: assets/Cisco/C9105AXI-E.glb
+  far: assets/Cisco/C9105AXI-E.far.glb
+  renders:
+    front: assets/Cisco/C9105AXI-E.front.webp
+    rear: assets/Cisco/C9105AXI-E.rear.webp
+    iso: assets/Cisco/C9105AXI-E.iso.webp
+    model_sha256: 6cceee29e67d52f17190443adcdd9a3b81978238ad3164997b9564406cba28ad
+  leds:
+    STATUS: {source: device.status}

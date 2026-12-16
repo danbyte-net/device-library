@@ -352,7 +352,7 @@ model3d:
     front: assets/HPE/J9822A.front.webp
     rear: assets/HPE/J9822A.rear.webp
     iso: assets/HPE/J9822A.iso.webp
-    model_sha256: dc1cbd332b09e7521224aed458a145152f7cc1d7bbf49bcfdba1ca990e7cef13
+    model_sha256: 6762721067c2d4a2238238fdcfc7b57f2c9b26bbb32f71054b0d5adc37134ded
     modules: {A: J9993A, B: J9987A, C: J9546A, Fan1: J9832A}
 
 # no drawing of the 5066-3043 bracket was found: its hole positions in the model are ESTIMATES (as the 5406R kit)

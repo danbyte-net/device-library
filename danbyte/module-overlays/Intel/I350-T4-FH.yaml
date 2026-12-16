@@ -25,7 +25,7 @@ model3d:
     front: assets/Intel/I350-T4-FH.front.webp
     rear: assets/Intel/I350-T4-FH.rear.webp
     iso: assets/Intel/I350-T4-FH.iso.webp
-    model_sha256: afb36a237f63511f01d52c53b3e67d40796d5cb29754956f9e5d742dbbdb2e3a
+    model_sha256: 59a2142cf97d12840d706e9f3a1e7647ee3d5a11e23008b8c3f2f2ddb1866179
   leds:
     SPEED_Ethernet/{module}/1: {source: none}
     SPEED_Ethernet/{module}/2: {source: none}

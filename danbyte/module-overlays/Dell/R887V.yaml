@@ -24,7 +24,7 @@ model3d:
     front: assets/Dell/R887V.front.webp
     rear: assets/Dell/R887V.rear.webp
     iso: assets/Dell/R887V.iso.webp
-    model_sha256: 98cd8edf4147d87fb2a5c0d78ffc20a6891186e21e71ea3dfc85dac0638be9cd
+    model_sha256: e6f8b924e56332e808f0a0fe2ccfbad8f51ab57b6502d3bd4b70b0e9c7dd30ff
   leds:
     ACT_{module}-25GbE-0: {source: none}
     ACT_{module}-25GbE-2: {source: none}

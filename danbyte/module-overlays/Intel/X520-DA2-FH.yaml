@@ -23,7 +23,7 @@ model3d:
     front: assets/Intel/X520-DA2-FH.front.webp
     rear: assets/Intel/X520-DA2-FH.rear.webp
     iso: assets/Intel/X520-DA2-FH.iso.webp
-    model_sha256: d5473c6061dfa3d10dc930565e59e2efb72274dc83472e6fe34071579e2d77dd
+    model_sha256: d9bbc14afb0c805f2d01a2d25d958a96af26d2d9a54333f4980e587a971c8052
   leds:
     ACT_Ethernet/{module}/1: {source: none}
     ACT_Ethernet/{module}/2: {source: none}

@@ -2,19 +2,23 @@
 format: danbyte-library/v1
 id: access-points
 name: Access points
-version: 1.6.70
+version: 1.6.73
 license: CC-BY-4.0
 author: Christian Rose
-description: Wireless access points - Cisco Catalyst 9100 and CW9166, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
+description: Wireless access points - Cisco Catalyst 9100, CW9166 and CW9170, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
 blender: 5.3
 spec: 1.15
 requires: [generic-connectors]
 types:
   device:
+    - Cisco/C9105AXI-E
     - Cisco/C9120AXI-E
     - Cisco/C9130AXI-E
     - Cisco/C9136I-E
     - Cisco/CW9166I-E
+    - Cisco/CW9172I
+    - Cisco/CW9174I
+    - Cisco/CW9176I
     - HPE/AP-303H
     - Ubiquiti/U6-Lite
     - Ubiquiti/U6-Pro

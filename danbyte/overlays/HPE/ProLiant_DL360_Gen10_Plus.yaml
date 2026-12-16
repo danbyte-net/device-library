@@ -34,7 +34,7 @@ model3d:
     front: assets/HPE/ProLiant_DL360_Gen10_Plus.front.webp
     rear: assets/HPE/ProLiant_DL360_Gen10_Plus.rear.webp
     iso: assets/HPE/ProLiant_DL360_Gen10_Plus.iso.webp
-    model_sha256: cdcae3d5f591e556a893d9af18ff89f7588494ee674060032445963b2f225586
+    model_sha256: a35b1fc66cfc33058f01754d9fc7fdd680c7eeb9a91905070dcb6e045ac1e402
     modules: {PSU1: 865408-B21, PSU2: 865408-B21}
   leds:
     POWER: {source: device.status}

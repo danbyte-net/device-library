@@ -20,6 +20,6 @@ model3d:
     front: assets/Dell/DELL-PSU-86MM-2400W.front.webp
     rear: assets/Dell/DELL-PSU-86MM-2400W.rear.webp
     iso: assets/Dell/DELL-PSU-86MM-2400W.iso.webp
-    model_sha256: 5b05bbabdf0627283417edc98dc7aa3588912754f2d9477bccbe74e825c3947e
+    model_sha256: 175fee9d763290ae5ccfad4f8cd042d57bfa2096109eeab698ae2b89a764de29
   leds:
     PS_OK: {source: module.status}

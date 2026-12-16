@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/CW9176I.yaml
+meta:
+  category: access-point
+  roles: [wireless, access]
+  family: Wireless 9176
+  summary: 'Indoor Wi-Fi 7 (802.11be) access point with internal antennas: three 4x4 radios (2.4 / 5, 5 and 6 GHz), one 10G multigigabit PoE uplink (802.3bt), RJ-45 console and USB 2.0.'
+  links:
+    - kind: datasheet
+      title: Cisco Wireless 9176 Series Access Points Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/wireless/wireless-9176-series-access-points-ds.html
+    - kind: install-guide
+      title: Cisco Wireless 9176I Series Wi-Fi 7 Access Point Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/cw917x/c9176I/b-hig-cw9176i.html
+    - kind: install-guide
+      title: Cisco Wireless CW9176 Access Point Deployment Guide
+      url: https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9176-dg.html
+    - kind: support
+      title: Cisco Wireless 9176 Series Access Points - Support
+      url: https://www.cisco.com/c/en/us/support/wireless/wireless-9176-series-access-points/series.html
+  sources: ['https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9176-dg.html']
+
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+width_mm: 240
+height_mm: 240
+depth_mm: 55
+
+# model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
+model3d:
+  file: assets/Cisco/CW9176I.glb
+  far: assets/Cisco/CW9176I.far.glb
+  renders:
+    front: assets/Cisco/CW9176I.front.webp
+    rear: assets/Cisco/CW9176I.rear.webp
+    iso: assets/Cisco/CW9176I.iso.webp
+    model_sha256: f41a2f84f503e13f6f26b3cbbe09b294eaca3ef129150c459a74cbea5b92051d
+  leds:
+    STATUS: {source: device.status}

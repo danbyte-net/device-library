@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+format: danbyte-library/v1
+upstream: module-types/HPE/503296-B21.yaml
+meta:
+  category: module
+  module_kind: psu
+  roles: [power]
+  family: ProLiant
+  summary: 460 W Common Slot hot-plug AC power supply (C14 inlet) for the HP ProLiant DL385 G6.
+  links:
+    - kind: datasheet
+      title: HP ProLiant DL385 G6 QuickSpecs
+      url: https://support.hpe.com/hpesc/public/docDisplay?docId=c04284448&docLocale=en_US
+    - kind: other
+      title: HP ProLiant DL385 G6 Server Maintenance and Service Guide
+      url: https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
+  sources:
+    - https://support.hpe.com/hpesc/public/docDisplay?docId=c04284448&docLocale=en_US
+    - https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
+
+
+comments: 'HP Common Slot hot-plug AC power supply, 100-240 VAC (QuickSpecs p. 19 / 23, specifications p. 44-45); spare 536404-001 (assembly 499249-001) (MSG p. 20). Face from the MSG p. 70 rear figure and product photos: fan in a black housing with a blue hub label, C14 inlet turned vertical with the earth side left in a raised surround (figure; HP text: ''One IEC Power cord''), folding loop handle across the lower fan, release tab, power LED (green = normal, MSG p. 71). Face size, handle reach and the LED / tab positions are estimates.'
+power-ports:
+  remove:
+    - name: '{module}'
+      why: named as the model's port:PSU{module} inlet, so the DL385 Gen6's PSU 1 and PSU 2 bays give power ports PSU1 and PSU2 (pack note on ProLiant-DL385-Gen6); upstream names it {module}
+  add:
+    - name: PSU{module}
+      type: iec-60320-c14
+      maximum_draw: 460
+      why: named as the model's port:PSU{module} inlet, so the DL385 Gen6's PSU 1 and PSU 2 bays give power ports PSU1 and PSU2 (pack note on ProLiant-DL385-Gen6); upstream names it {module}
+
+model3d:
+  file: assets/HPE/503296-B21.glb
+  far: assets/HPE/503296-B21.far.glb
+  renders:
+    front: assets/HPE/503296-B21.front.webp
+    rear: assets/HPE/503296-B21.rear.webp
+    iso: assets/HPE/503296-B21.iso.webp
+    model_sha256: 52bae0c1d13e5029d4ed5398cbd37defc1e83861d71c7c4502124217e0229e3f
+  leds:
+    PS_OK: {source: module.status}

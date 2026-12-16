@@ -37,6 +37,6 @@ model3d:
     front: assets/Ubiquiti/U6-Pro.front.webp
     rear: assets/Ubiquiti/U6-Pro.rear.webp
     iso: assets/Ubiquiti/U6-Pro.iso.webp
-    model_sha256: e6da7802687e7f40b95e675c336894c7dc31a46e03bffac816e304c0f261413e
+    model_sha256: d4ecd34f4766c361f47106c753442cbd7ea893a7a60984e5ba4fd88fea88f45b
   leds:
     STATUS: {source: device.status}

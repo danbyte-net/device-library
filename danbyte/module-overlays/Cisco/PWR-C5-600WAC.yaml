@@ -28,7 +28,7 @@ model3d:
     front: assets/Cisco/PWR-C5-600WAC.front.webp
     rear: assets/Cisco/PWR-C5-600WAC.rear.webp
     iso: assets/Cisco/PWR-C5-600WAC.iso.webp
-    model_sha256: 3501921c745c123884a7a996c9dc4426ea413a57939a7478b4c3f33fcab78706
+    model_sha256: e0767bc8c628f02b9caf87a7fe547a4721f8c6989a9f5a823644236484c671d3
   leds:
     AC_OK: {source: module.status}
     PS_OK: {source: module.status}

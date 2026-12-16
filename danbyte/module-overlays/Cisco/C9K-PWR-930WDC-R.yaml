@@ -25,7 +25,7 @@ model3d:
     front: assets/Cisco/C9K-PWR-930WDC-R.front.webp
     rear: assets/Cisco/C9K-PWR-930WDC-R.rear.webp
     iso: assets/Cisco/C9K-PWR-930WDC-R.iso.webp
-    model_sha256: 91aab0f9bba2314df6ced5e43e1f074a918700e7c797372e773a7b33600c4222
+    model_sha256: 713148de24357f8e7940f39f3000346182dc53c91d8d00f8c7ac18abc1da3945
   leds:
     PS_OK: {source: module.status}
     FAIL:

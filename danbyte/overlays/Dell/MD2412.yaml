@@ -121,7 +121,7 @@ model3d:
     front: assets/Dell/MD2412.front.webp
     rear: assets/Dell/MD2412.rear.webp
     iso: assets/Dell/MD2412.iso.webp
-    model_sha256: b2867f359cb54fffbe491ca9a87dd28ba368c65668ee0906435325ede7c48aba
+    model_sha256: ce0df4dac053846ed946b29ed97c58257a940d9018c5c2a54e1c7cbf70354a36
     modules:
       EMM1: PowerVault MD2412 EMM
       EMM2: PowerVault MD2412 EMM

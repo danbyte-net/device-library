@@ -140,7 +140,7 @@ model3d:
     front: assets/Dell/R740.front.webp
     rear: assets/Dell/R740.rear.webp
     iso: assets/Dell/R740.iso.webp
-    model_sha256: 838592638f7bb15e4c332d2f4fb6d4e125a9f92031e0e8b9b857c50c6d85ecbc
+    model_sha256: c4d7519b1675063dc67f796e297349c6f17167beeb25f83a369e3b8968d5ed6f
     modules:
       PSU-1: DELL-PSU-14G-86MM-1100W
       PSU-2: DELL-PSU-14G-86MM-1100W

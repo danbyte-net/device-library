@@ -30,7 +30,7 @@ model3d:
     front: assets/Dell/DELL-N3000-SFPP-2P.front.webp
     rear: assets/Dell/DELL-N3000-SFPP-2P.rear.webp
     iso: assets/Dell/DELL-N3000-SFPP-2P.iso.webp
-    model_sha256: 65d34b2c8e3b23ef1c4c9d2ba90e0032e690e8fedda6b8af3d33957b39abfd4c
+    model_sha256: 8f1ab9c54dc4e55f7a55f52374b7bb18792c1aa7de618bbcb064ae8dd01991b4
   leds:
     ACT_Te1/{module}/1: {source: none}
     ACT_Te1/{module}/2: {source: none}

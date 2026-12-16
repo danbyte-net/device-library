@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Huawei/3.5in-sas-sata-drive-huawei-n2000h-v3-carrier.yaml
+meta:
+  category: module
+  module_kind: drive
+  roles: [storage]
+  family: N2000
+  summary: 3.5-inch hot-swap SAS or SATA drive in the Huawei N2000H V3 drive carrier.
+  links:
+    - kind: install-guide
+      title: N2000H V3 Appliance V100R003 User Guide
+      url: https://support.huawei.com/enterprise/en/doc/EDOC1000157300
+  sources: ['https://support.huawei.com/enterprise/en/doc/EDOC1000157300']
+
+model3d:
+  file: assets/Huawei/HUAWEI-DRIVE-35-N2000H.glb
+  far: assets/Huawei/HUAWEI-DRIVE-35-N2000H.far.glb
+  renders:
+    front: assets/Huawei/HUAWEI-DRIVE-35-N2000H.front.webp
+    rear: assets/Huawei/HUAWEI-DRIVE-35-N2000H.rear.webp
+    iso: assets/Huawei/HUAWEI-DRIVE-35-N2000H.iso.webp
+    model_sha256: 3eb9b00a4fa50041810f872703ae3b6301e3d4d55e4e52285909ed70cea0458c
+  leds:
+    ACT: {source: none}
+    FAULT:
+      source: module.status
+      only: [amber]

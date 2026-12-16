@@ -31,6 +31,6 @@ model3d:
     front: assets/HPE/865408-B21.front.webp
     rear: assets/HPE/865408-B21.rear.webp
     iso: assets/HPE/865408-B21.iso.webp
-    model_sha256: 2b31deb54fa6dceaaf092b9fde9539f6f10b24b672f0c2862c44b75e3eec82fc
+    model_sha256: 06101efbd2729b2c5c98d8c7dd9ce04eecc475bf53acd627349db85f7814b184
   leds:
     STATUS: {source: module.status}

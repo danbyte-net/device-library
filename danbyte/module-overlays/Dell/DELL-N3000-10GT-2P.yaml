@@ -30,7 +30,7 @@ model3d:
     front: assets/Dell/DELL-N3000-10GT-2P.front.webp
     rear: assets/Dell/DELL-N3000-10GT-2P.rear.webp
     iso: assets/Dell/DELL-N3000-10GT-2P.iso.webp
-    model_sha256: ec72ede8677144a669e5d466467f4bd82a141393bb3521fb037d1dee49fe4799
+    model_sha256: d6d80fa729ca1c1d30b17a0caea48c9bf86a37ea32d7d767b4f4d1751307ebcf
   leds:
     ACT_Te1/{module}/1: {source: none}
     ACT_Te1/{module}/2: {source: none}

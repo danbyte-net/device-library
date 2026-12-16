@@ -27,6 +27,6 @@ model3d:
     front: assets/Intel/FXX750PCRPS.front.webp
     rear: assets/Intel/FXX750PCRPS.rear.webp
     iso: assets/Intel/FXX750PCRPS.iso.webp
-    model_sha256: e6cc27f2ffdedce67a7b612c2b8392e079429cb7cce323aacf5c86ff14059441
+    model_sha256: 49fed1035c5f40649adb087c39641b23ad942e8006fc75bd6d55d1bc69bc5ef5
   leds:
     STATUS: {source: module.status}

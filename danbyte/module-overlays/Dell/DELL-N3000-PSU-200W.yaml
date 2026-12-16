@@ -27,6 +27,6 @@ model3d:
     front: assets/Dell/DELL-N3000-PSU-200W.front.webp
     rear: assets/Dell/DELL-N3000-PSU-200W.rear.webp
     iso: assets/Dell/DELL-N3000-PSU-200W.iso.webp
-    model_sha256: e01eff8928bbc78f1e1038fcf0526be3f0809ab98555736b6030cbbb7dc13207
+    model_sha256: a4f3b5afd3c0e5fdae54e503235c09782ace49da7ff8a3c92e613598c47a936c
   leds:
     STATUS: {source: module.status}

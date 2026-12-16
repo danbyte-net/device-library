@@ -24,6 +24,6 @@ model3d:
     front: assets/Cisco/C9K-PWR-1600WAC-R.front.webp
     rear: assets/Cisco/C9K-PWR-1600WAC-R.rear.webp
     iso: assets/Cisco/C9K-PWR-1600WAC-R.iso.webp
-    model_sha256: 1470de2563af2b5ed8b1e4ab73c2967d9ec40ac0ed1eaebf3bdd9f069c651b1e
+    model_sha256: 458905e82c4b16b26ef2ce36396e7c2e56e46d718851bc9393a3fb442502921a
   leds:
     STATUS: {source: module.status}

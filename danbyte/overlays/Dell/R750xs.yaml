@@ -197,7 +197,7 @@ model3d:
     front: assets/Dell/R750xs.front.webp
     rear: assets/Dell/R750xs.rear.webp
     iso: assets/Dell/R750xs.iso.webp
-    model_sha256: 5563c4bf2a03c649046a646dbfcd8e59360538b3fe81ce1e629b642d55fa82bf
+    model_sha256: 4cbcb4ae87a19a7394243b9e6cbad346804373d3175e8a2c846516b7b5fc1f29
     modules:
       PSU-1: DELL-PSU-60MM-1400W
       PSU-2: DELL-PSU-60MM-1400W

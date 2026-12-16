@@ -37,7 +37,7 @@ model3d:
     front: assets/Cisco/PWR-C1-715WAC.front.webp
     rear: assets/Cisco/PWR-C1-715WAC.rear.webp
     iso: assets/Cisco/PWR-C1-715WAC.iso.webp
-    model_sha256: 43c9de05714b0732a8046ca8e57ec63ab2d1cb00749f8e5ef542ecb77d9faecc
+    model_sha256: 0d8f869161c6f733d76f8ba4ff6adf4507c9639825797887126bbe4af07eca0f
   leds:
     AC_OK: {source: module.status}
     PS_OK: {source: module.status}

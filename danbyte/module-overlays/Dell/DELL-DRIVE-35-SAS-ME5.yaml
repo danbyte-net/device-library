@@ -22,7 +22,7 @@ model3d:
     front: assets/Dell/DELL-DRIVE-35-SAS-ME5.front.webp
     rear: assets/Dell/DELL-DRIVE-35-SAS-ME5.rear.webp
     iso: assets/Dell/DELL-DRIVE-35-SAS-ME5.iso.webp
-    model_sha256: c699ee4895e8aec01e5ef781a3bca7de2f27b0bcbcbeeaeef045831f7fdf91d8
+    model_sha256: 9e8cf4615430b6221c98a365dc838f19117c2705d4cf6e5ca3671ba7a59f6116
   leds:
     ACT: {source: none}
     FAULT:
