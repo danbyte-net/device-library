@@ -150,6 +150,17 @@ def test_rules_supply_meta_and_whys(tmp_path):
     assert "# photo rendered\nfront_image: true" in (repo.danbyte / "overlays/Acme/X1.yaml").read_text()
 
 
+def test_a_pack_may_require_a_library_pack_from_another_source(tmp_path):
+    repo, pack = _setup(tmp_path)
+    write(repo.danbyte / "packs/generic-connectors/pack.yaml", "id: generic-connectors\n")
+    rules = write(tmp_path / "rules.yaml", "packs:\n  acme-pack:\n    name: Acme\n"
+                  "    requires: [generic-connectors]\n  other:\n    requires: [no-such-pack]\n"
+                  'rules:\n  - match: "*/Acme/*"\n    pack: [acme-pack, other]\n')
+    rep = split_pack(repo, pack, rules_path=rules)
+    assert rep.problems == ["pack other: requires no-such-pack, which is not defined"]
+    assert m.load_file(repo.danbyte / "packs/acme-pack/pack.yaml")["requires"] == ["generic-connectors"]
+
+
 def test_existing_files_are_not_overwritten_without_force(tmp_path):
     repo, pack = _setup(tmp_path)
     split_pack(repo, pack)
