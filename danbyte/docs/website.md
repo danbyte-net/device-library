@@ -37,7 +37,7 @@ reads** and refuse a newer major.
 |---|---|
 | `id` | `<kind>/<Vendor>/<name>`, e.g. `device/Cisco/C9300-48P`. Stable; use it in URLs with `slug`. |
 | `kind` | `device`, `module`, `pluggable`, `rack-type`, `rack-kit`. |
-| `category` | `switch`, `router`, `firewall`, `server`, `storage`, `access-point`, `wireless-controller`, `load-balancer`, `optical`, `console-server`, `pdu`, `ups`, `patch-panel`, `kvm`, `appliance`, `plc`, `io-module`, `power-supply`, `other`; modules `module` (+ `module_kind`: `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `other`); pluggables `pluggable` (+ `pluggable_kind`: `transceiver`, `plug`, `cord`); `rack`, `rack-kit`. |
+| `category` | `switch`, `router`, `firewall`, `server`, `storage`, `access-point`, `wireless-controller`, `load-balancer`, `optical`, `console-server`, `pdu`, `ups`, `patch-panel`, `kvm`, `appliance`, `plc`, `io-module`, `communication-module`, `interface-module`, `power-supply`, `other`; modules `module` (+ `module_kind`: `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `drive`, `io-module`, `communication-module`, `interface-module`, `other`); pluggables `pluggable` (+ `pluggable_kind`: `transceiver`, `plug`, `cord`); `rack`, `rack-kit`. |
 | `vendor`, `vendor_slug`, `model`, `part_number`, `family`, `roles`, `summary` | Text for cards and search. `summary` is one plain sentence, or null. |
 | `u_height`, `airflow`, `weight`, `max_power_w` | Specs, null where unknown. |
 | `din_profiles` | The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`, `s7-1500`, `s7-300`), else empty. A DIN-rail unit has `u_height` 0: show "DIN rail", not "0U". |

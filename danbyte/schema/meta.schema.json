@@ -8,18 +8,18 @@
   "additionalProperties": false,
   "properties": {
     "category": {
-      "description": "The entry's category, from a closed list so the website's filters stay small. Device types use one of the hardware categories (industrial control: `plc` for controllers and their communication modules, `io-module` for I/O and interface modules, `power-supply` for DIN-rail power supplies; industrial switches stay `switch` with the `industrial` role); module types use `module` (plus `module_kind`); pluggables use `pluggable`; rack types `rack`; rack kits `rack-kit`.",
+      "description": "The entry's category, from a closed list so the website's filters stay small. Device types use one of the hardware categories (industrial control: `plc` for controllers, `io-module`, `communication-module` and `interface-module` for the modules around them, `power-supply` for DIN-rail power supplies; industrial switches stay `switch` with the `industrial` role); module types use `module` (plus `module_kind`); pluggables use `pluggable`; rack types `rack`; rack kits `rack-kit`.",
       "enum": [
         "switch", "router", "firewall", "server", "storage", "access-point",
         "wireless-controller", "load-balancer", "optical", "console-server", "pdu", "ups",
-        "patch-panel", "kvm", "appliance", "plc", "io-module", "power-supply", "other",
+        "patch-panel", "kvm", "appliance", "plc", "io-module", "communication-module", "interface-module", "power-supply", "other",
         "module", "pluggable", "rack", "rack-kit"
       ],
       "examples": ["switch"]
     },
     "module_kind": {
       "description": "Module types only: what kind of module it is.",
-      "enum": ["psu", "fan", "network-module", "supervisor", "line-card", "stack-kit", "drive", "other"],
+      "enum": ["psu", "fan", "network-module", "supervisor", "line-card", "stack-kit", "drive", "io-module", "communication-module", "interface-module", "other"],
       "examples": ["psu"]
     },
     "roles": {
