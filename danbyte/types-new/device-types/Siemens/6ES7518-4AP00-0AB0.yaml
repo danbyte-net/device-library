@@ -1,0 +1,25 @@
+---
+manufacturer: Siemens
+model: CPU 1518-4 PN/DP
+slug: siemens-cpu-1518-4-pn-dp
+part_number: 6ES7518-4AP00-0AB0
+u_height: 0
+is_full_depth: false
+weight: 2079
+weight_unit: g
+comments: 175 x 147 x 129 mm, 2079 g (equipment manual, tech. data). SIOS lists 6ES7518-4AP00-0AB0 as a spare part (no date). The RJ45 sockets face down behind the left panel (modelled in the underside behind it, positions estimated); X80 and X4 behind the panels, anchors on their cable exits.
+interfaces:
+  - name: X1 P1 R
+    type: 100base-tx
+  - name: X1 P2 R
+    type: 100base-tx
+  - name: X2 P1
+    type: 100base-tx
+  - name: X3 P1
+    type: 100base-tx
+  - name: X4
+    type: other
+    description: PROFIBUS DP
+power-ports:
+  - name: X80
+    type: dc-terminal

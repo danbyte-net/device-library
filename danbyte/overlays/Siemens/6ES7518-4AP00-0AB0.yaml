@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6ES7518-4AP00-0AB0.yaml
+meta:
+  category: plc
+  family: S7-1500
+  summary: 'S7-1500 CPU in a 175 mm housing (spare part status): 6 MB program / 60 MB data, 6.1 cm display, PROFINET X1 (2 ports), X2, Ethernet X3, PROFIBUS DP X4.'
+  links:
+    - kind: install-guide
+      title: CPU 1518-4 PN/DP Equipment Manual (A5E32334527)
+      url: https://support.industry.siemens.com/cs/attachments/81164632/s71500_cpu1518_4_pndp_manual_en-US_en-US.pdf
+    - kind: install-guide
+      title: S7-1500/ET 200MP System Manual (A5E03461182)
+      url: https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/81164632/s71500_cpu1518_4_pndp_manual_en-US_en-US.pdf
+    - https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 175.0
+height_mm: 147.0
+depth_mm: 129.25
+din_profiles: [s7-1500, ts35]
+din_rail_mm: 69.5
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6ES7518-4AP00-0AB0.glb
+  far: assets/Siemens/6ES7518-4AP00-0AB0.far.glb
+  renders:
+    front: assets/Siemens/6ES7518-4AP00-0AB0.front.webp
+    rear: assets/Siemens/6ES7518-4AP00-0AB0.rear.webp
+    iso: assets/Siemens/6ES7518-4AP00-0AB0.iso.webp
+    model_sha256: ca938ee413690688fb5e8b2f1a3391bd92c26082e71ebea08ab1016c1f5d58f5
+  leds:
+    RUN: {source: device.status}
+    ERROR: {source: none}
+    MAINT: {source: none}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

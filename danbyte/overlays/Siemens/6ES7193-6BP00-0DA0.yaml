@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6ES7193-6BP00-0DA0.yaml
+meta:
+  category: io-module
+  family: ET 200SP
+  summary: 'ET 200SP BaseUnit type A0, 15 mm, light (opens a new potential group): 16 push-in process terminals plus L+ / M; takes one 15 mm I/O module.'
+  links:
+    - kind: install-guide
+      title: ET 200SP BaseUnits Equipment Manual (A5E03727049)
+      url: https://support.industry.siemens.com/cs/attachments/59753521/et200sp_base_units_manual_en-US_en-US.pdf
+    - kind: install-guide
+      title: ET 200SP Distributed I/O system, System Manual (A5E03576849)
+      url: https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/59753521/et200sp_base_units_manual_en-US_en-US.pdf
+    - https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 15.0
+height_mm: 117.0
+depth_mm: 35.25
+din_profiles: [ts35]
+din_rail_mm: 58.0
+module-bays:
+  Module:
+    modules: [6ES7131-6BF01-0BA0]
+    why: one bay per BaseUnit (Danbyte 2026-12-13); the module sits on the BaseUnit's top front
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6ES7193-6BP00-0DA0.glb
+  far: assets/Siemens/6ES7193-6BP00-0DA0.far.glb
+  renders:
+    front: assets/Siemens/6ES7193-6BP00-0DA0.front.webp
+    rear: assets/Siemens/6ES7193-6BP00-0DA0.rear.webp
+    iso: assets/Siemens/6ES7193-6BP00-0DA0.iso.webp
+    model_sha256: f18e1bcbcb16d478df556207f023ad3fbbd03f6ec4cc1fb1853d98452d5cef30
+    modules: {Module: 6ES7131-6BF01-0BA0}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

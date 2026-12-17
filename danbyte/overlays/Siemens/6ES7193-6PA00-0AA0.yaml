@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6ES7193-6PA00-0AA0.yaml
+meta:
+  category: io-module
+  family: ET 200SP
+  summary: 'ET 200SP server module: terminates the backplane bus at the right end of the station and holds three spare fuses; 7 mm.'
+  links:
+    - kind: install-guide
+      title: ET 200SP Server module Manual (A5E03575337)
+      url: https://cache.industry.siemens.com/dl/files/531/63257531/att_838009/v1/et200sp_server_module_manual_en-US_en-US.pdf
+    - kind: install-guide
+      title: ET 200SP Distributed I/O system, System Manual (A5E03576849)
+      url: https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://cache.industry.siemens.com/dl/files/531/63257531/att_838009/v1/et200sp_server_module_manual_en-US_en-US.pdf
+    - https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 7.0
+height_mm: 117.0
+depth_mm: 36.25
+din_profiles: [ts35]
+din_rail_mm: 58.0
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6ES7193-6PA00-0AA0.glb
+  far: assets/Siemens/6ES7193-6PA00-0AA0.far.glb
+  renders:
+    front: assets/Siemens/6ES7193-6PA00-0AA0.front.webp
+    rear: assets/Siemens/6ES7193-6PA00-0AA0.rear.webp
+    iso: assets/Siemens/6ES7193-6PA00-0AA0.iso.webp
+    model_sha256: b9daceff11dd7bf22040d2182f7ebeb4d4b9132c84bd7723fa0e956a2a019f82
+
+# not a rack device: no ears
+rack_mount: {ears: false}

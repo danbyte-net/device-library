@@ -1,0 +1,75 @@
+---
+manufacturer: Siemens
+model: SCALANCE XC324-4
+slug: siemens-scalance-xc324-4
+part_number: 6GK5328-4TS00-2AC2
+u_height: 0
+is_full_depth: false
+weight: 1.9
+weight_unit: kg
+comments: 210 x 147 x 125 mm, 1900 g (operating instructions, technical data). Front from the Siemens dimension drawing G_IK10_XX_51371; SFP+ ports numbered P25-P28 after the RJ45 ports (estimate). Wall bracket not modelled (DIN rule).
+interfaces:
+  - name: P1
+    type: 1000base-t
+  - name: P2
+    type: 1000base-t
+  - name: P3
+    type: 1000base-t
+  - name: P4
+    type: 1000base-t
+  - name: P5
+    type: 1000base-t
+  - name: P6
+    type: 1000base-t
+  - name: P7
+    type: 1000base-t
+  - name: P8
+    type: 1000base-t
+  - name: P9
+    type: 1000base-t
+  - name: P10
+    type: 1000base-t
+  - name: P11
+    type: 1000base-t
+  - name: P12
+    type: 1000base-t
+  - name: P13
+    type: 1000base-t
+  - name: P14
+    type: 1000base-t
+  - name: P15
+    type: 1000base-t
+  - name: P16
+    type: 1000base-t
+  - name: P17
+    type: 1000base-t
+  - name: P18
+    type: 1000base-t
+  - name: P19
+    type: 1000base-t
+  - name: P20
+    type: 1000base-t
+  - name: P21
+    type: 1000base-t
+  - name: P22
+    type: 1000base-t
+  - name: P23
+    type: 1000base-t
+  - name: P24
+    type: 1000base-t
+  - name: P25
+    type: 10gbase-x-sfpp
+  - name: P26
+    type: 10gbase-x-sfpp
+  - name: P27
+    type: 10gbase-x-sfpp
+  - name: P28
+    type: 10gbase-x-sfpp
+console-ports:
+  - name: Console
+    type: usb-b
+power-ports:
+  - name: Power 1
+    type: dc-terminal
+  - name: Power 2
+    type: dc-terminal

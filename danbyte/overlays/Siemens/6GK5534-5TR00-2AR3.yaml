@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK5534-5TR00-2AR3.yaml
+meta:
+  category: switch
+  family: SCALANCE XR-500
+  summary: '19-inch 1U managed Industrial Ethernet switch: 24 x SFP, 8 x SFP+, 2 x 10G RJ45, USB-B console, C-PLUG slot, signalling contact, 24 V AC/DC (-2AR3).'
+  links:
+    - kind: install-guide
+      title: SCALANCE XR-500 Operating Instructions (C79000-G8976-C692)
+      url: https://support.industry.siemens.com/cs/attachments/110003424/BA_SCALANCE-XR-500-HWGEN2_76_en-US.pdf
+    - kind: product-page
+      title: SCALANCE XR502-32
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK5534-5TR00-2AR3
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/110003424/BA_SCALANCE-XR-500-HWGEN2_76_en-US.pdf
+    - https://sieportal.siemens.com/en-ww/products-services/detail/6GK5534-5TR00-2AR3
+
+aux-ports:
+  add:
+    - name: X10
+      type: other
+      description: signalling contact X10 F1 / F2
+      why: the signalling contact X10, terminals F1 / F2
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5534-5TR00-2AR3.glb
+  far: assets/Siemens/6GK5534-5TR00-2AR3.far.glb
+  renders:
+    front: assets/Siemens/6GK5534-5TR00-2AR3.front.webp
+    rear: assets/Siemens/6GK5534-5TR00-2AR3.rear.webp
+    iso: assets/Siemens/6GK5534-5TR00-2AR3.iso.webp
+    model_sha256: a75a0633a749ced488a75e4cf547e0768a24b127ac45ddc1561de2c7688bf611
+  leds:
+    F: {source: none}
+    L1: {source: device.status}
+    L2: {source: device.status}
+    RM: {source: none}
+    SB: {source: none}
+    DM1: {source: none}
+    DM2: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount (spec 1.11): the two 19-inch brackets come with the unit (no separate part number);
+rack_mount:
+  ears: true
+  positions: {front: 11.3}
+  default: front
+  rails: none

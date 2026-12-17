@@ -1,0 +1,10 @@
+---
+manufacturer: Siemens
+model: AQ 4xU/I ST
+slug: siemens-aq-4xu-i-st
+part_number: 6ES7532-5HD00-0AB0
+u_height: 0
+is_full_depth: false
+weight: 0.31
+weight_unit: kg
+comments: 35 x 147 x 129 mm, 310 g (equipment manual, tech. data). Modelled with the front cover closed; front connector not included (40-pole, under the cover). Shield bracket / terminal / infeed element (accessories) not modelled.

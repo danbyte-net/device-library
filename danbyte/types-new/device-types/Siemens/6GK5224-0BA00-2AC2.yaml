@@ -1,0 +1,67 @@
+---
+manufacturer: Siemens
+model: SCALANCE XC224
+slug: siemens-scalance-xc224
+part_number: 6GK5224-0BA00-2AC2
+u_height: 0
+is_full_depth: false
+weight: 0.88
+weight_unit: kg
+comments: 120 x 147 x 125 mm, 880 g (operating instructions, technical data). Front from the Siemens dimension drawing G_IK10_XX_93134. Fastening plate with securing bar.
+interfaces:
+  - name: P1
+    type: 100base-tx
+  - name: P2
+    type: 100base-tx
+  - name: P3
+    type: 100base-tx
+  - name: P4
+    type: 100base-tx
+  - name: P5
+    type: 100base-tx
+  - name: P6
+    type: 100base-tx
+  - name: P7
+    type: 100base-tx
+  - name: P8
+    type: 100base-tx
+  - name: P9
+    type: 100base-tx
+  - name: P10
+    type: 100base-tx
+  - name: P11
+    type: 100base-tx
+  - name: P12
+    type: 100base-tx
+  - name: P13
+    type: 100base-tx
+  - name: P14
+    type: 100base-tx
+  - name: P15
+    type: 100base-tx
+  - name: P16
+    type: 100base-tx
+  - name: P17
+    type: 100base-tx
+  - name: P18
+    type: 100base-tx
+  - name: P19
+    type: 100base-tx
+  - name: P20
+    type: 100base-tx
+  - name: P21
+    type: 100base-tx
+  - name: P22
+    type: 100base-tx
+  - name: P23
+    type: 100base-tx
+  - name: P24
+    type: 100base-tx
+console-ports:
+  - name: Console
+    type: rj-11
+power-ports:
+  - name: Power 1
+    type: dc-terminal
+  - name: Power 2
+    type: dc-terminal

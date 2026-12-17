@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6EP1332-4BA00.yaml
+meta:
+  category: power-supply
+  family: S7-1500
+  summary: 'PM 1507 load power supply for the S7-1500 rail: 1 AC 120/230 V in, 24 V DC / 3 A out, 50 mm; operation / fault / stand-by LEDs, stand-by switch behind the flap.'
+  links:
+    - kind: install-guide
+      title: SIMATIC PM1507 24 V/3 A; 8 A Operating Instructions (A5E51835916)
+      url: https://support.industry.siemens.com/cs/attachments/64161778/A5E51835916-1-XB_OP-INST_SIMATIC-PM1507_2022-12-07.pdf
+    - kind: install-guide
+      title: S7-1500/ET 200MP System Manual (A5E03461182)
+      url: https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/64161778/A5E51835916-1-XB_OP-INST_SIMATIC-PM1507_2022-12-07.pdf
+    - https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 50.0
+height_mm: 147.0
+depth_mm: 129.0
+din_profiles: [s7-1500, ts35]
+din_rail_mm: 69.5
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6EP1332-4BA00.glb
+  far: assets/Siemens/6EP1332-4BA00.far.glb
+  renders:
+    front: assets/Siemens/6EP1332-4BA00.front.webp
+    rear: assets/Siemens/6EP1332-4BA00.rear.webp
+    iso: assets/Siemens/6EP1332-4BA00.iso.webp
+    model_sha256: ccbc2126513412460ac674bee9676e7241999aa583bd6441aeb8997929645db4
+  leds:
+    OPERATION: {source: device.status}
+    FAULT: {source: none}
+    STANDBY: {source: none}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

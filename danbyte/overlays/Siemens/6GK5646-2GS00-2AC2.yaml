@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK5646-2GS00-2AC2.yaml
+meta:
+  category: firewall
+  family: SCALANCE SC-600
+  summary: 'Industrial security appliance (firewall, VPN): 6 x RJ45 (P5C / P6C combo with 2 SFP slots), RJ45 console, digital input, signalling contact, redundant 12-24 V DC; DIN rail or wall.'
+  links:
+    - kind: install-guide
+      title: SCALANCE SC-600 Operating Instructions (C79000-G8976-C453)
+      url: https://support.industry.siemens.com/cs/attachments/110004049/BA_SCALANCE-SC-600_76_en-US.pdf
+    - kind: product-page
+      title: SCALANCE SC646-2C
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK5646-2GS00-2AC2
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/110004049/BA_SCALANCE-SC-600_76_en-US.pdf
+    - https://sieportal.siemens.com/en-ww/products-services/detail/6GK5646-2GS00-2AC2
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 60.0
+height_mm: 149.45
+depth_mm: 126.97
+din_profiles: [ts35]
+din_rail_mm: 73.5
+aux-ports:
+  add:
+    - name: DI
+      type: other
+      description: digital input DI1 / DI2 (X1)
+      why: 'X1: signalling contact F1 / F2 and digital input DI1 / DI2 (2-pole each)'
+    - name: FAULT
+      type: other
+      description: signalling contact F1 / F2 (X1)
+      why: 'X1: signalling contact F1 / F2 and digital input DI1 / DI2 (2-pole each)'
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5646-2GS00-2AC2.glb
+  far: assets/Siemens/6GK5646-2GS00-2AC2.far.glb
+  renders:
+    front: assets/Siemens/6GK5646-2GS00-2AC2.front.webp
+    rear: assets/Siemens/6GK5646-2GS00-2AC2.rear.webp
+    iso: assets/Siemens/6GK5646-2GS00-2AC2.iso.webp
+    model_sha256: 04383de4f09c447843a6806f7184e3d8b5f21d768f7125173685f6bedecfe661
+  leds:
+    F: {source: none}
+    RM: {source: none}
+    SB: {source: none}
+    DM1: {source: none}
+    DM2: {source: none}
+    L1: {source: device.status}
+    L2: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

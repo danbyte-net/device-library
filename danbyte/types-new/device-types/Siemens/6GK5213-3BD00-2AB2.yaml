@@ -1,0 +1,51 @@
+---
+manufacturer: Siemens
+model: SCALANCE XB213-3
+slug: siemens-scalance-xb213-3
+part_number: 6GK5213-3BD00-2AB2
+u_height: 0
+is_full_depth: false
+weight: 0.5
+weight_unit: kg
+comments: 120 x 117.1 x 108.6 mm, 500 g (operating instructions, technical data). Front from the Siemens dimension drawing G_IK10_XX_92186. Order number 6GK5 213-3BD00-2AB2 as printed on the unit in the Siemens product image P_IK10_XX_01978 (the operating instructions list 6GK5 213-3BD00- only).
+interfaces:
+  - name: P1
+    type: 100base-tx
+  - name: P2
+    type: 100base-tx
+  - name: P3
+    type: 100base-tx
+  - name: P4
+    type: 100base-tx
+  - name: P5
+    type: 100base-tx
+  - name: P6
+    type: 100base-tx
+  - name: P7
+    type: 100base-tx
+  - name: P8
+    type: 100base-tx
+  - name: P9
+    type: 100base-tx
+  - name: P10
+    type: 100base-tx
+  - name: P11
+    type: 100base-tx
+  - name: P12
+    type: 100base-tx
+  - name: P13
+    type: 100base-tx
+  - name: P14
+    type: 100base-fx
+  - name: P15
+    type: 100base-fx
+  - name: P16
+    type: 100base-fx
+console-ports:
+  - name: Console
+    type: rj-11
+power-ports:
+  - name: Power 1
+    type: dc-terminal
+  - name: Power 2
+    type: dc-terminal

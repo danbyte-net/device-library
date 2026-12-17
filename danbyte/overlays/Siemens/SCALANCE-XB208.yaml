@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/SCALANCE-XB208.yaml
+meta:
+  category: switch
+  roles: [industrial, access]
+  family: SCALANCE XB-200
+  summary: Industrial Ethernet switch XB-200, 8 x 10/100 Mbit/s RJ45 with link / RX LEDs in the jacks, RJ-11 console, two 3-pin 24 V DC blocks; DIN rail.
+  links:
+    - kind: install-guide
+      title: SCALANCE XB-200 Operating Instructions (07/2025)
+      url: https://support.industry.siemens.com/cs/attachments/109993793/BA_SCALANCE-XB-200_76_en-US.pdf
+    - kind: product-page
+      title: SCALANCE XB208
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK5208-0BA00-2AB2
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/109993793/BA_SCALANCE-XB-200_76_en-US.pdf
+    - https://sieportal.siemens.com/en-ww/products-services/detail/6GK5208-0BA00-2AB2
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Siemens/SCALANCE-XB208.yaml
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 40.0
+height_mm: 117.1
+depth_mm: 125.3
+din_profiles: [ts35]
+din_rail_mm: 58.4
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5208-0BA00-2AB2.glb
+  far: assets/Siemens/6GK5208-0BA00-2AB2.far.glb
+  renders:
+    front: assets/Siemens/6GK5208-0BA00-2AB2.front.webp
+    rear: assets/Siemens/6GK5208-0BA00-2AB2.rear.webp
+    iso: assets/Siemens/6GK5208-0BA00-2AB2.iso.webp
+    model_sha256: aba8322fa91ebbdf0caf6428c814777f14f540f895e09e0abaad4d729cc304e9
+  leds:
+    F: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

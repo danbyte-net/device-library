@@ -1,0 +1,13 @@
+---
+manufacturer: Siemens
+model: PS 60W 24/48/60VDC
+slug: siemens-ps-60w-24-48-60vdc
+part_number: 6ES7505-0RA00-0AB0
+u_height: 0
+is_full_depth: false
+weight: 0.6
+weight_unit: kg
+comments: 70 x 147 x 129 mm, 600 g (equipment manual, tech. data); 148 mm high including the input plug, which stands 1 mm below the housing (dimension drawing G_ST70_XX_98423), so height_mm is 148. The input plug sits behind the front flap; the cable leaves at the bottom.
+power-ports:
+  - name: Input
+    type: dc-terminal

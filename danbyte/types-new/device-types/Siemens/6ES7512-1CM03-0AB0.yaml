@@ -1,0 +1,18 @@
+---
+manufacturer: Siemens
+model: CPU 1512C-1 PN
+slug: siemens-cpu-1512c-1-pn
+part_number: 6ES7512-1CM03-0AB0
+u_height: 0
+is_full_depth: false
+weight: 1233
+weight_unit: g
+comments: '110 x 147 x 129 mm, 1233 g with front connectors (equipment manual, tech. data). On-board I/O X10 / X11 / X12 are front connectors under the closed covers: geometry only. Channel LED mapping not found.'
+interfaces:
+  - name: X1 P1 R
+    type: 100base-tx
+  - name: X1 P2 R
+    type: 100base-tx
+power-ports:
+  - name: X80
+    type: dc-terminal

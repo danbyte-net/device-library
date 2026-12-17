@@ -1,0 +1,11 @@
+---
+manufacturer: Siemens
+model: BU15-P16+A0+2D
+slug: siemens-bu15-p16-a0-2d
+part_number: 6ES7193-6BP00-0DA0
+u_height: 0
+is_full_depth: false
+comments: '15 x 117 mm (BaseUnits manual 7.3.3); 35 mm deep without the I/O module. Terminals: geometry only.'
+module-bays:
+  - name: Module
+    position: '1'
