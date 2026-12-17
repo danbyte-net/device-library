@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK5328-4TS00-2AC2.yaml
+meta:
+  category: switch
+  roles: [industrial, access]
+  family: SCALANCE XC-300
+  summary: Managed layer-2 Industrial Ethernet switch, 24 x 10/100/1000 Mbit/s RJ45 and 4 SFP+ slots (1/10 Gbit/s), USB-B console, CLP slot, redundant 24 V DC.
+  links:
+    - kind: install-guide
+      title: SCALANCE XC-300 Operating Instructions (06/2026)
+      url: https://support.industry.siemens.com/cs/attachments/110003420/BA_SCALANCE-XC-300_76_en-US.pdf
+  sources: ['https://support.industry.siemens.com/cs/attachments/110003420/BA_SCALANCE-XC-300_76_en-US.pdf']
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 210.0
+height_mm: 149.45
+depth_mm: 127.35
+din_profiles: [ts35]
+din_rail_mm: 93.5
+aux-ports:
+  add:
+    - name: FAULT
+      type: other
+      description: signalling contact
+      why: the 2-pin signalling contact F1 / F2
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5328-4TS00-2AC2.glb
+  far: assets/Siemens/6GK5328-4TS00-2AC2.far.glb
+  renders:
+    front: assets/Siemens/6GK5328-4TS00-2AC2.front.webp
+    rear: assets/Siemens/6GK5328-4TS00-2AC2.rear.webp
+    iso: assets/Siemens/6GK5328-4TS00-2AC2.iso.webp
+    model_sha256: 48529567e37de4aadb65c03f64f115c140f5063acd88fd855293b9d8ebb795a2
+  leds:
+    F: {source: none}
+    RM: {source: none}
+    SB: {source: none}
+    DM1: {source: none}
+    DM2: {source: none}
+    L1: {source: device.status}
+    L2: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

@@ -1,0 +1,67 @@
+---
+manufacturer: Siemens
+model: SCALANCE XC316-8
+slug: siemens-scalance-xc316-8
+part_number: 6GK5324-8TS00-2AC2
+u_height: 0
+is_full_depth: false
+weight: 1.8
+weight_unit: kg
+comments: 210 x 147 x 125 mm, 1800 g (operating instructions, technical data). Front from the Siemens dimension drawing G_IK10_XX_51367. Wall bracket not modelled (DIN rule).
+interfaces:
+  - name: P1
+    type: 1000base-t
+  - name: P2
+    type: 1000base-t
+  - name: P3
+    type: 1000base-t
+  - name: P4
+    type: 1000base-t
+  - name: P5
+    type: 1000base-t
+  - name: P6
+    type: 1000base-t
+  - name: P7
+    type: 1000base-t
+  - name: P8
+    type: 1000base-t
+  - name: P9
+    type: 1000base-t
+  - name: P10
+    type: 1000base-t
+  - name: P11
+    type: 1000base-t
+  - name: P12
+    type: 1000base-t
+  - name: P13
+    type: 1000base-t
+  - name: P14
+    type: 1000base-t
+  - name: P15
+    type: 1000base-t
+  - name: P16
+    type: 1000base-t
+  - name: P17
+    type: 10gbase-x-sfpp
+  - name: P18
+    type: 10gbase-x-sfpp
+  - name: P19
+    type: 10gbase-x-sfpp
+  - name: P20
+    type: 10gbase-x-sfpp
+  - name: P21
+    type: 10gbase-x-sfpp
+  - name: P22
+    type: 10gbase-x-sfpp
+  - name: P23
+    type: 10gbase-x-sfpp
+  - name: P24
+    type: 10gbase-x-sfpp
+console-ports:
+  - name: Console
+    type: usb-b
+power-ports:
+  - name: Power 1
+    type: dc-terminal
+  - name: Power 2
+    type: dc-terminal

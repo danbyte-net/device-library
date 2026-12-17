@@ -1,0 +1,20 @@
+---
+manufacturer: Siemens
+model: CPU 1515-2 PN
+slug: siemens-cpu-1515-2-pn
+part_number: 6ES7515-2AN03-0AB0
+u_height: 0
+is_full_depth: false
+weight: 456
+weight_unit: g
+comments: 70 x 147 x 129 mm, 456 g (equipment manual 11/2026, tech. data). Display flap and right panel modelled closed; X1 / X2 sockets, the card slot and the 4-pole X80 plug on the underside (manual figure 2-5).
+interfaces:
+  - name: X1 P1 R
+    type: 100base-tx
+  - name: X1 P2 R
+    type: 100base-tx
+  - name: X2 P1
+    type: 100base-tx
+power-ports:
+  - name: X80
+    type: dc-terminal

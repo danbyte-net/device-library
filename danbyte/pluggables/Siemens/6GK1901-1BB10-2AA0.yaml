@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/pluggable.schema.json
+format: danbyte-library/v1
+meta:
+  category: pluggable
+  roles: [copper, cord]
+  family: Industrial Ethernet FastConnect
+  summary: 'Siemens IE FC RJ45 Plug 180 2x2 (6GK1901-1BB10-2AA0): metal RJ45 field plug, 180 degree outlet, 10/100 Mbit/s.'
+  links:
+    - kind: product-page
+      title: IE FC RJ45 Plug 180 2x2
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK1901-1BB10-2AA0
+  sources: ['https://sieportal.siemens.com/en-ww/products-services/detail/6GK1901-1BB10-2AA0']
+
+name: IE FC RJ45 Plug 180 2x2
+kind: plug
+connector: rj45
+fits: [1000base-t, 2.5gbase-t, 5gbase-t, 10gbase-t, 100base-tx, rj-45, 8p8c]
+comments: 'Siemens IE FC RJ45 Plug 180 2x2, order number 6GK1901-1BB10-2AA0 (SiePortal technical data: 13.7 x 16 x 55 mm, 35 g, metal enclosure, 180 degree cable outlet, cable 6.5 mm, 4 cut-and-clamp contacts). Satin nickel housing with the lid and the latch lever on the part''s +Y (the latch side; it lands in the XC-200 pocket notch), black RJ45 nose with 8 gold blades, 6.5 mm cable ending at the cable empty. Detail of the lid / IDC window from the Siemens photo (estimate). CABLE is recoloured by Danbyte (the Siemens FC cable is green).'
+cable: {profile: round, jacket_mm: 6.5, min_bend_mm: 40}
+model3d:
+  file: assets/Siemens/6GK1901-1BB10-2AA0.glb
+  renders:
+    front: assets/Siemens/6GK1901-1BB10-2AA0.front.webp
+    rear: assets/Siemens/6GK1901-1BB10-2AA0.rear.webp
+    iso: assets/Siemens/6GK1901-1BB10-2AA0.iso.webp
+    model_sha256: b0a58473137e519de8723b796214c01f97dbdcc94dd405bb33b0195ab4439598

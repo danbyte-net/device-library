@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK5876-4AA00-2BA2.yaml
+meta:
+  category: router
+  family: SCALANCE M-800
+  summary: Industrial LTE router (EU), 4 x RJ45 P1-P4, two SMA antenna sockets A1 / A2 (no antennas), digital input and output, SET button, PLUG and mini-SIM slot; DIN rail or wall.
+  links:
+    - kind: install-guide
+      title: SCALANCE M874 / M876 Operating Instructions (C79000-G8976-C331)
+      url: https://support.industry.siemens.com/cs/attachments/110007166/BA_SCALANCE-M87x_76.pdf
+    - kind: product-page
+      title: SCALANCE M876-4
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK5876-4AA00-2BA2
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/110007166/BA_SCALANCE-M87x_76.pdf
+    - https://sieportal.siemens.com/en-ww/products-services/detail/6GK5876-4AA00-2BA2
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 34.8
+height_mm: 147.0
+depth_mm: 136.6
+din_profiles: [ts35]
+din_rail_mm: 73.5
+aux-ports:
+  add:
+    - name: A2
+      type: other
+      description: SMA female antenna socket
+      why: A1 / A2 SMA antenna sockets (no antennas modelled), DI / DO 2-pole blocks
+    - name: A1
+      type: other
+      description: SMA female antenna socket
+      why: A1 / A2 SMA antenna sockets (no antennas modelled), DI / DO 2-pole blocks
+    - name: DI
+      type: other
+      description: digital input (2-pole)
+      why: A1 / A2 SMA antenna sockets (no antennas modelled), DI / DO 2-pole blocks
+    - name: DO
+      type: other
+      description: digital output (2-pole)
+      why: A1 / A2 SMA antenna sockets (no antennas modelled), DI / DO 2-pole blocks
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5876-4AA00-2BA2.glb
+  far: assets/Siemens/6GK5876-4AA00-2BA2.far.glb
+  renders:
+    front: assets/Siemens/6GK5876-4AA00-2BA2.front.webp
+    rear: assets/Siemens/6GK5876-4AA00-2BA2.rear.webp
+    iso: assets/Siemens/6GK5876-4AA00-2BA2.iso.webp
+    model_sha256: 9afb02d441ee7c0b2f47ed0909578aae88c3f5bfcdfd9529454002ec52fde464
+  leds:
+    F: {source: none}
+    L: {source: device.status}
+    SC: {source: none}
+    Q: {source: none}
+    VPN: {source: none}
+    DI: {source: none}
+    DO: {source: none}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

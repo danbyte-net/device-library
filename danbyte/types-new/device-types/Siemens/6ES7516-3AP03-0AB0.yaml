@@ -1,0 +1,23 @@
+---
+manufacturer: Siemens
+model: CPU 1516-3 PN/DP
+slug: siemens-cpu-1516-3-pn-dp
+part_number: 6ES7516-3AP03-0AB0
+u_height: 0
+is_full_depth: false
+weight: 469
+weight_unit: g
+comments: 70 x 147 x 129 mm, 469 g (equipment manual, tech. data). The PROFIBUS X3 9-pin D-sub sits behind the right panel (manual figure 3-4); its anchor is on the cable exit below that panel.
+interfaces:
+  - name: X1 P1 R
+    type: 100base-tx
+  - name: X1 P2 R
+    type: 100base-tx
+  - name: X2 P1
+    type: 100base-tx
+  - name: X3
+    type: other
+    description: PROFIBUS DP
+power-ports:
+  - name: X80
+    type: dc-terminal

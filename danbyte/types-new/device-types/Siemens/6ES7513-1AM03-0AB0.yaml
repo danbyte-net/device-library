@@ -1,0 +1,18 @@
+---
+manufacturer: Siemens
+model: CPU 1513-1 PN
+slug: siemens-cpu-1513-1-pn
+part_number: 6ES7513-1AM03-0AB0
+u_height: 0
+is_full_depth: false
+weight: 336
+weight_unit: g
+comments: 35 x 147 x 129 mm, 336 g (equipment manual, tech. data). The front is line for line the CPU 1511-1 PN (manual figure A-1); PROFINET sockets on the underside; the front panel is modelled closed.
+interfaces:
+  - name: X1 P1 R
+    type: 100base-tx
+  - name: X1 P2 R
+    type: 100base-tx
+power-ports:
+  - name: X80
+    type: dc-terminal

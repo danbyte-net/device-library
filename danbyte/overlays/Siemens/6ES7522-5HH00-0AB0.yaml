@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6ES7522-5HH00-0AB0.yaml
+meta:
+  category: io-module
+  family: S7-1500
+  summary: S7-1500 relay output module, 16 outputs 230 V AC / 2 A, standard, 35 mm; 40-pole front connector under the front cover, labelling strip in the cover.
+  links:
+    - kind: install-guide
+      title: DQ 16x230VAC/2A ST Relay Equipment Manual (A5E34934019)
+      url: https://support.industry.siemens.com/cs/attachments/109475445/s71500_dq16x230vac_2a_st_manual_en-US_en-US.pdf
+    - kind: install-guide
+      title: S7-1500/ET 200MP System Manual (A5E03461182)
+      url: https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/109475445/s71500_dq16x230vac_2a_st_manual_en-US_en-US.pdf
+    - https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 35.0
+height_mm: 147.0
+depth_mm: 129.25
+din_profiles: [s7-1500, ts35]
+din_rail_mm: 69.5
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6ES7522-5HH00-0AB0.glb
+  far: assets/Siemens/6ES7522-5HH00-0AB0.far.glb
+  renders:
+    front: assets/Siemens/6ES7522-5HH00-0AB0.front.webp
+    rear: assets/Siemens/6ES7522-5HH00-0AB0.rear.webp
+    iso: assets/Siemens/6ES7522-5HH00-0AB0.iso.webp
+    model_sha256: beaff115d2cb0a9ebab3e1ace5f7cedae6ab6bcb9c56c6d2e18aec2b3e031a19
+  leds:
+    RUN: {source: device.status}
+    ERROR: {source: none}
+    MAINT: {source: none}
+    CH0: {source: none}
+    CH1: {source: none}
+    CH2: {source: none}
+    CH3: {source: none}
+    CH4: {source: none}
+    CH5: {source: none}
+    CH6: {source: none}
+    CH7: {source: none}
+    PWR1: {source: none}
+    CH8: {source: none}
+    CH9: {source: none}
+    CH10: {source: none}
+    CH11: {source: none}
+    CH12: {source: none}
+    CH13: {source: none}
+    CH14: {source: none}
+    CH15: {source: none}
+    PWR2: {source: none}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

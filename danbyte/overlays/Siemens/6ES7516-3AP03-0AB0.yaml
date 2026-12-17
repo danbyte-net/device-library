@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6ES7516-3AP03-0AB0.yaml
+meta:
+  category: plc
+  family: S7-1500
+  summary: 'S7-1500 CPU in a 70 mm housing: 2 MB program / 7.5 MB data, 6.1 cm display, PROFINET IRT X1 (2 ports), PROFINET RT X2 and PROFIBUS DP X3.'
+  links:
+    - kind: install-guide
+      title: CPU 1516-3 PN/DP Equipment Manual (A5E46418484)
+      url: https://support.industry.siemens.com/cs/attachments/110008565/s71500_cpu1516_3_pn_dp_manual_en-US_en-US.pdf
+    - kind: install-guide
+      title: S7-1500/ET 200MP System Manual (A5E03461182)
+      url: https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/110008565/s71500_cpu1516_3_pn_dp_manual_en-US_en-US.pdf
+    - https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 70.0
+height_mm: 147.0
+depth_mm: 129.0
+din_profiles: [s7-1500, ts35]
+din_rail_mm: 69.5
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6ES7516-3AP03-0AB0.glb
+  far: assets/Siemens/6ES7516-3AP03-0AB0.far.glb
+  renders:
+    front: assets/Siemens/6ES7516-3AP03-0AB0.front.webp
+    rear: assets/Siemens/6ES7516-3AP03-0AB0.rear.webp
+    iso: assets/Siemens/6ES7516-3AP03-0AB0.iso.webp
+    model_sha256: 569658fe1d6b8cac848bb9440cac89e6343f5809aa34285a58026278d82482e8
+  leds:
+    RUN: {source: device.status}
+    ERROR: {source: none}
+    MAINT: {source: none}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

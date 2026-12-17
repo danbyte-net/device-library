@@ -7,7 +7,7 @@ from danbyte_lib import build_pack
 from danbyte_lib import merge as m
 from danbyte_lib.repo import Repo
 
-from helpers import PACK_FIXTURE, REPO
+from helpers import PACK_FIXTURE, REPO, source_of
 
 repo = Repo(REPO)
 PACK = "cisco-catalyst-9300"
@@ -48,7 +48,7 @@ def test_every_file_is_the_pack_authors_file():
         for rel, blob in files.items():
             if rel == "pack.yaml" or not rel.endswith(".yaml"):
                 continue
-            src = PACK_FIXTURE / rel
+            src = source_of(pack) / rel
             assert src.is_file(), rel
             # The library writes front ports in the upstream form
             # (port-mappings); the pack may still use the older one.

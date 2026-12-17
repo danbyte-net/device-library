@@ -702,7 +702,8 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
                     split[pid].setdefault(kind, []).append(ref)
         for pid, extra in defs.items():
             for need in extra.get("requires") or []:
-                if str(need) not in defs:
+                # Defined here, or a library pack from another source folder.
+                if str(need) not in defs and not (dan / "packs" / str(need) / "pack.yaml").is_file():
                     report.problems.append(f"pack {pid}: requires {need}, which is not defined")
             # A pack the rules mark `port_parts: true` ships the library's
             # port parts (every one, not just this source's).

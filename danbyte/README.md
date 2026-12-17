@@ -43,6 +43,11 @@ into overlays with:
 danbyte-lib split-pack <folder> --rules danbyte/split-rules/<source>.yaml --force
 ```
 
+A pack's `requires` may name a pack defined in the same rules file or one already in the library.
+Each source also has a test fixture, `tools/tests/fixtures/<source>.zip`: its YAML files (sorted
+names, deflated, dated 2020-01-01), edited where the library edits a file by hand. The tests check
+every library pack against the source its rules file defines it in.
+
 ## Licences
 
 - Overlays, pluggable and rack data, schemas and tools: **CC0-1.0**.

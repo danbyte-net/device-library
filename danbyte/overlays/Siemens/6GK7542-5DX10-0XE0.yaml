@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK7542-5DX10-0XE0.yaml
+meta:
+  category: communication-module
+  family: S7-1500
+  summary: S7-1500 communications module CM 1542-5 for PROFIBUS DP, 35 mm; one 9-pin D-sub (RS485) behind the front cover.
+  links:
+    - kind: install-guide
+      title: CM 1542-5 Operating Instructions (C79000-G8976-C290)
+      url: https://support.industry.siemens.com/cs/attachments/110005452/GH_CM1542-5_76_en-US.pdf
+    - kind: install-guide
+      title: S7-1500/ET 200MP System Manual (A5E03461182)
+      url: https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/110005452/GH_CM1542-5_76_en-US.pdf
+    - https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 35.0
+height_mm: 147.0
+depth_mm: 129.0
+din_profiles: [s7-1500, ts35]
+din_rail_mm: 69.5
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK7542-5DX10-0XE0.glb
+  far: assets/Siemens/6GK7542-5DX10-0XE0.far.glb
+  renders:
+    front: assets/Siemens/6GK7542-5DX10-0XE0.front.webp
+    rear: assets/Siemens/6GK7542-5DX10-0XE0.rear.webp
+    iso: assets/Siemens/6GK7542-5DX10-0XE0.iso.webp
+    model_sha256: 3e15e5f6174c4e27c027c56b1b431a94f97b21a6307d4be39fee25830300d458
+  leds:
+    RUN: {source: device.status}
+    ERROR: {source: none}
+    MAINT: {source: none}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

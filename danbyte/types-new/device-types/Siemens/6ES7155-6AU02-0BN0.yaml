@@ -1,0 +1,16 @@
+---
+manufacturer: Siemens
+model: IM 155-6 PN ST
+slug: siemens-im-155-6-pn-st
+part_number: 6ES7155-6AU02-0BN0
+u_height: 0
+is_full_depth: false
+weight: 0.12
+weight_unit: kg
+comments: 50 x 117 x 74 mm, 120 g without BusAdapter (equipment manual 11/2023, tech. data). The PROFINET ports are on the BusAdapter module.
+power-ports:
+  - name: X80
+    type: dc-terminal
+module-bays:
+  - name: BusAdapter
+    position: X1

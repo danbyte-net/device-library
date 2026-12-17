@@ -1,8 +1,11 @@
-"""Every type converted from the cisco-catalyst-9500 pack merges back to the
-pack's own (edit-in-place) YAML: same interfaces, bays, power ports, model3d.
+"""Every type converted from a source pack merges back to that pack's own
+(edit-in-place) YAML: same interfaces, bays, power ports, model3d.
 
-The fixtures are the pack's YAML files as split (v1.6.67), copied unchanged but for
-the N3048's `rack_mount: front`, which no rack_mount reads (left out of its overlay)."""
+The fixtures are each source's YAML files as split, copied unchanged but where
+the library edits a file by hand: e.g. cisco-catalyst-9500's N3048
+`rack_mount: front`, which no rack_mount reads (left out of its overlay), and
+siemens-industrial's label_strips (not in the library yet) and its weights given
+to 3 decimals in kg, written in grams."""
 import json
 
 import pytest
@@ -12,11 +15,17 @@ from danbyte_lib import merge as m
 from danbyte_lib.repo import Repo
 from danbyte_lib.split_pack import comparable, normalise
 
-from helpers import PACK_FIXTURE, REPO
+from helpers import PACK_FIXTURE, PACK_SOURCES, REPO, SOURCES
 
 repo = Repo(REPO)
-PAIRS = [("device", p) for p in sorted((PACK_FIXTURE / "device-types").glob("*/*.yaml"))] + \
-        [("module", p) for p in sorted((PACK_FIXTURE / "module-types").glob("*/*.yaml"))]
+
+
+def _each(pattern):
+    return [p for src in SOURCES.values() for p in sorted(src.glob(pattern))]
+
+
+PAIRS = [("device", p) for p in _each("device-types/*/*.yaml")] + \
+        [("module", p) for p in _each("module-types/*/*.yaml")]
 
 
 def _ids(pairs):
@@ -47,7 +56,7 @@ def test_preview_of_c9300_overlays_matches_the_pack(ref, capsys):
     assert got == want
 
 
-ACC = sorted((PACK_FIXTURE / "accessory-types").glob("*/*.yaml"))
+ACC = _each("accessory-types/*/*.yaml")
 
 
 @pytest.mark.parametrize("src", ACC, ids=[f"{p.parent.name}/{p.stem}" for p in ACC])
@@ -59,8 +68,8 @@ def test_pluggable_is_the_accessory(src):
     assert e.data["meta"]["category"] == "pluggable"
 
 
-KITS = sorted((PACK_FIXTURE / "rack-kits").glob("*/*/kit.yaml"))
-RACKS = sorted((PACK_FIXTURE / "rack-types").glob("*/*.yaml"))
+KITS = _each("rack-kits/*/*/kit.yaml")
+RACKS = _each("rack-types/*/*.yaml")
 
 
 @pytest.mark.parametrize("src", KITS + RACKS, ids=[p.parent.name if p.name == "kit.yaml" else p.stem
@@ -76,26 +85,33 @@ def test_racks_are_the_pack_racks(src):
 
 
 def test_pack_lists_every_converted_entry():
-    # The source folder is split into several library packs: together they
-    # list every entry of the source, each at least once.
-    src = m.load_file(PACK_FIXTURE / "pack.yaml")
-    listed: dict[str, set] = {}
+    # Each source folder is split into one or more library packs, each at the
+    # source's version: together they list every entry of the source, each at
+    # least once. Every library pack comes from a source.
+    listed: dict[str, dict[str, set]] = {name: {} for name in SOURCES}
     ids = set()
     for path in sorted((REPO / "danbyte/packs").glob("*/pack.yaml")):
         pack = m.load_file(path)
         ids.add(pack["id"])
+        assert pack["id"] in PACK_SOURCES, path
+        source = PACK_SOURCES[pack["id"]]
+        src = m.load_file(SOURCES[source] / "pack.yaml")
         assert pack["version"] == src["version"], path
         for need in pack.get("requires", []):
             assert (REPO / "danbyte/packs" / need / "pack.yaml").is_file(), (path, need)
         for kind, refs in pack.get("types", {}).items():
-            listed.setdefault(kind, set()).update(r.split("/", 1)[1] for r in refs)
+            listed[source].setdefault(kind, set()).update(r.split("/", 1)[1] for r in refs)
     assert len(ids) == len(list((REPO / "danbyte/packs").glob("*/pack.yaml")))
-    # The source names its rack kits and types under either spelling.
-    for kind, keys in (("device", ("device",)), ("module", ("module",)), ("pluggable", ("accessory",)),
-                       ("rack-kit", ("rack-kit", "rack_kit")), ("rack-type", ("rack-type", "rack_type", "rack"))):
-        named = next((src["types"][k] for k in keys if k in src["types"]), None)
-        if named is not None:
-            assert listed[kind] == set(named), kind
+    assert set(PACK_SOURCES) == ids
+    for source, folder in SOURCES.items():
+        src = m.load_file(folder / "pack.yaml")
+        # The source names its rack kits and types under either spelling.
+        for kind, keys in (("device", ("device",)), ("module", ("module",)), ("pluggable", ("accessory",)),
+                           ("rack-kit", ("rack-kit", "rack_kit")),
+                           ("rack-type", ("rack-type", "rack_type", "rack"))):
+            named = next((src["types"][k] for k in keys if k in src["types"]), None)
+            if named is not None:
+                assert listed[source][kind] == set(named), (source, kind)
 
 
 def test_every_addition_says_why():

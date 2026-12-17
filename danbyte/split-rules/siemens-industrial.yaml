@@ -1,0 +1,27 @@
+# split-pack rules for the 3D workflow's working folder `siemens-industrial`:
+# the library pack its entries go into, and the reasons its YAML does not
+# carry itself. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/siemens-industrial.yaml --force
+# The library's Siemens bases were edited after the split (no label_strips,
+# 3-decimal kg weights in grams); a re-run writes them back.
+packs:
+  siemens-industrial:
+    name: Siemens Industrial
+    description: SIMATIC S7-1500 CPUs with their signal, communication and power modules, ET 200MP and ET 200SP distributed I/O, SCALANCE industrial Ethernet switches, S-600 and SC-600 security appliances, an M-800 LTE router and the IE FC RJ45 plug.
+    requires: [generic-connectors]
+
+rules:
+  - match: "*/Siemens/*"
+    pack: siemens-industrial
+  - match: "device/Siemens/6GK5408-8GS00-2AM2"
+    why:
+      "aux-ports/FAULT": the 2-pin signalling contact F1 / F2
+  - match: "device/Siemens/6GK5416-4GS00-2AM2"
+    why:
+      "aux-ports/FAULT": the 2-pin signalling contact F1 / F2
+  - match: "device/Siemens/6GK5534-*-2AR3"
+    why:
+      "aux-ports/X10": the signalling contact X10, terminals F1 / F2
+  - match: "device/Siemens/6GK5615-0AA00-2AA2"
+    why:
+      "aux-ports/D[IO]": "the 2-pole digital input DI and digital output DO blocks: contacts, not network ports"

@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6ES7155-6AU02-0BN0.yaml
+meta:
+  category: interface-module
+  family: ET 200SP
+  summary: ET 200SP PROFINET interface module, 50 mm, BusAdapter slot (BA 2xRJ45 or BA 2xFC carries X1 P1 R / X1 P2 R), 24 V DC supply X80; up to 32 ET 200SP modules.
+  links:
+    - kind: install-guide
+      title: IM 155-6 PN ST Equipment Manual (A5E53132379)
+      url: https://docs.rs-online.com/8eca/A700000015024730.pdf
+    - kind: install-guide
+      title: ET 200SP Distributed I/O system, System Manual (A5E03576849)
+      url: https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://docs.rs-online.com/8eca/A700000015024730.pdf
+    - https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 50.0
+height_mm: 117.0
+depth_mm: 74.25
+din_profiles: [ts35]
+din_rail_mm: 58.0
+module-bays:
+  BusAdapter:
+    modules: [6ES7193-6AR00-0AA0, 6ES7193-6AF00-0AA0]
+    why: the BusAdapter slot (BA 2xRJ45 / BA 2xFC, system manual table B-1); no BusAdapter model yet
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6ES7155-6AU02-0BN0.glb
+  far: assets/Siemens/6ES7155-6AU02-0BN0.far.glb
+  renders:
+    front: assets/Siemens/6ES7155-6AU02-0BN0.front.webp
+    rear: assets/Siemens/6ES7155-6AU02-0BN0.rear.webp
+    iso: assets/Siemens/6ES7155-6AU02-0BN0.iso.webp
+    model_sha256: b3f0a3022683763ed50e1258f924879af884de291a342b37d69a5f11d1861801
+  leds:
+    RN: {source: device.status}
+    ER: {source: none}
+    MT: {source: none}
+    PWR: {source: device.status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

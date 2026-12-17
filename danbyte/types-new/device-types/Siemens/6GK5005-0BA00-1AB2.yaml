@@ -1,0 +1,24 @@
+---
+manufacturer: Siemens
+model: SCALANCE XB005
+slug: siemens-scalance-xb005
+part_number: 6GK5005-0BA00-1AB2
+u_height: 0
+is_full_depth: false
+weight: 165
+weight_unit: g
+comments: 45 x 100 x 82.1 mm (87 with the rail clip; 115.3 high with the power plug below), 165 g (operating instructions, technical data). Front from the Siemens dimension drawing G_IK10_XX_90234.
+interfaces:
+  - name: P1
+    type: 100base-tx
+  - name: P2
+    type: 100base-tx
+  - name: P3
+    type: 100base-tx
+  - name: P4
+    type: 100base-tx
+  - name: P5
+    type: 100base-tx
+power-ports:
+  - name: Power
+    type: dc-terminal

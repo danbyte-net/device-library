@@ -1,0 +1,18 @@
+---
+manufacturer: Siemens
+model: CPU 1511C-1 PN
+slug: siemens-cpu-1511c-1-pn
+part_number: 6ES7511-1CL03-0AB0
+u_height: 0
+is_full_depth: false
+weight: 943
+weight_unit: g
+comments: '85 x 147 x 129 mm, 943 g (equipment manual, tech. data). On-board I/O X10 / X11 are front connectors under the closed covers: geometry only (Danbyte). Channel LED mapping not found: windows only.'
+interfaces:
+  - name: X1 P1 R
+    type: 100base-tx
+  - name: X1 P2 R
+    type: 100base-tx
+power-ports:
+  - name: X80
+    type: dc-terminal

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Siemens/6ES7131-6BF01-0BA0.yaml
+meta:
+  category: module
+  module_kind: io-module
+  family: ET 200SP
+  summary: ET 200SP digital input module, 8 inputs 24 V DC, standard, 15 mm, for BaseUnit type A0; DIAG, channel and PWR LEDs.
+  links:
+    - kind: install-guide
+      title: DI 8x24VDC ST Manual (A5E03574157)
+      url: https://storage.tameson.com/asset/Products/Manuals/EN/e2ruw_other_en_1.pdf
+    - kind: install-guide
+      title: ET 200SP Distributed I/O system, System Manual (A5E03576849)
+      url: https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+  sources:
+    - https://storage.tameson.com/asset/Products/Manuals/EN/e2ruw_other_en_1.pdf
+    - https://cache.industry.siemens.com/dl/files/293/58649293/att_863460/v1/et200sp_system_manual_en-US_en-US.pdf
+
+# model3d (spec section 8); module frame: origin on the front face, bottom centre, +Y into the bay
+model3d:
+  file: assets/Siemens/6ES7131-6BF01-0BA0.glb
+  far: assets/Siemens/6ES7131-6BF01-0BA0.far.glb
+  renders:
+    front: assets/Siemens/6ES7131-6BF01-0BA0.front.webp
+    rear: assets/Siemens/6ES7131-6BF01-0BA0.rear.webp
+    iso: assets/Siemens/6ES7131-6BF01-0BA0.iso.webp
+    model_sha256: 34d88d34fb9d28e3147b027a70f46966b45c9ca1eb3220ee773eca96bec6bcc4
+  leds:
+    DIAG: {source: module.status}
+    CH0: {source: none}
+    CH1: {source: none}
+    CH2: {source: none}
+    CH3: {source: none}
+    CH4: {source: none}
+    CH5: {source: none}
+    CH6: {source: none}
+    CH7: {source: none}
+    PWR: {source: none}

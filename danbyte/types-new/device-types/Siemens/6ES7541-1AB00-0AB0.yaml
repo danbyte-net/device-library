@@ -1,0 +1,14 @@
+---
+manufacturer: Siemens
+model: CM PtP RS422/485 HF
+slug: siemens-cm-ptp-rs422-485-hf
+part_number: 6ES7541-1AB00-0AB0
+u_height: 0
+is_full_depth: false
+weight: 0.22
+weight_unit: kg
+comments: '35 x 127 x 147 mm, 0.22 kg (manual, tech. data: 127 deep; the SiePortal drawing gives 129, which is modelled). Same housing and face as the BA (shared manual figure).'
+interfaces:
+  - name: X1
+    type: other
+    description: RS422/RS485

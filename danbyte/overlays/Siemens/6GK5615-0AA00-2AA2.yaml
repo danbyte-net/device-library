@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK5615-0AA00-2AA2.yaml
+meta:
+  category: firewall
+  family: SCALANCE S-600
+  summary: 'Industrial security module (firewall, VPN): 5 x RJ45 P1-P5, digital input and output, SET button, 5-pole power block, PLUG slot on the rear; DIN rail or wall.'
+  links:
+    - kind: install-guide
+      title: SCALANCE S605 / S615 Operating Instructions (C79000-G8976-C389)
+      url: https://support.industry.siemens.com/cs/attachments/110007163/BA_SCALANCE-S605-S615_76.pdf
+    - kind: product-page
+      title: SCALANCE S615
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK5615-0AA00-2AA2
+  sources:
+    - https://support.industry.siemens.com/cs/attachments/110007163/BA_SCALANCE-S605-S615_76.pdf
+    - https://sieportal.siemens.com/en-ww/products-services/detail/6GK5615-0AA00-2AA2
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 34.8
+height_mm: 150.8
+depth_mm: 137.0
+din_profiles: [ts35]
+din_rail_mm: 73.5
+aux-ports:
+  add:
+    - name: DI
+      type: other
+      description: digital input (2-pole)
+      why: 'the 2-pole digital input DI and digital output DO blocks: contacts, not network ports'
+    - name: DO
+      type: other
+      description: digital output (2-pole)
+      why: 'the 2-pole digital input DI and digital output DO blocks: contacts, not network ports'
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5615-0AA00-2AA2.glb
+  far: assets/Siemens/6GK5615-0AA00-2AA2.far.glb
+  renders:
+    front: assets/Siemens/6GK5615-0AA00-2AA2.front.webp
+    rear: assets/Siemens/6GK5615-0AA00-2AA2.rear.webp
+    iso: assets/Siemens/6GK5615-0AA00-2AA2.iso.webp
+    model_sha256: b3300bf5915260ab81e1761949391762dfee551a11f84cb2f6f20b3e1d2ee31b
+  leds:
+    F: {source: none}
+    L: {source: device.status}
+    VPN: {source: none}
+    DI: {source: none}
+    DO: {source: none}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

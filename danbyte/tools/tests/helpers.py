@@ -28,7 +28,35 @@ def _unpacked(name: str) -> Path:
     return out
 
 
-PACK_FIXTURE = _unpacked("cisco-catalyst-9500")
+# The source packs the library is split from, by name: each has its rules in
+# danbyte/split-rules/<name>.yaml and its YAML files in fixtures/<name>.zip.
+SPLIT_RULES = REPO / "danbyte" / "split-rules"
+SOURCES = {p.stem: _unpacked(p.stem) for p in sorted(SPLIT_RULES.glob("*.yaml"))}
+PACK_FIXTURE = SOURCES["cisco-catalyst-9500"]
+
+
+def _pack_sources() -> dict[str, str]:
+    """Library pack id -> the source it is split from: the packs its rules
+    define, else the one pack named as the source."""
+    from danbyte_lib import merge as m
+    from danbyte_lib.split_pack import load_pack_defs
+
+    out: dict[str, str] = {}
+    for name, folder in SOURCES.items():
+        ids = list(load_pack_defs(SPLIT_RULES / f"{name}.yaml")) or \
+            [str(m.load_file(folder / "pack.yaml").get("id") or name)]
+        for pid in ids:
+            assert pid not in out, f"pack {pid} is split from both {out[pid]} and {name}"
+            out[pid] = name
+    return out
+
+
+PACK_SOURCES = _pack_sources()
+
+
+def source_of(pack: str) -> Path:
+    """The unpacked source fixture a library pack is split from."""
+    return SOURCES[PACK_SOURCES[pack]]
 
 
 def write(path: Path, text: str) -> Path:

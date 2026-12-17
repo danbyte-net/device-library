@@ -1,0 +1,10 @@
+---
+manufacturer: Siemens
+model: AI 8xU/I/RTD/TC ST
+slug: siemens-ai-8xu-i-rtd-tc-st
+part_number: 6ES7531-7KF00-0AB0
+u_height: 0
+is_full_depth: false
+weight: 0.31
+weight_unit: kg
+comments: 35 x 147 x 129 mm, 310 g (equipment manual, tech. data). Modelled with the front cover closed; front connector not included (40-pole, under the cover). Shield bracket / terminal / infeed element (accessories) not modelled.

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/SCALANCE-XC208.yaml
+meta:
+  category: switch
+  roles: [industrial, access]
+  family: SCALANCE XC-200
+  summary: Managed compact Industrial Ethernet switch, 8 x 10/100 Mbit/s RJ45, RJ-11 console, redundant 24 V DC supply, signalling contact, C-PLUG slot; DIN rail or wall.
+  links:
+    - kind: install-guide
+      title: SCALANCE XC-200 Operating Instructions
+      url: https://cache.industry.siemens.com/dl/files/149/109743149/att_1133069/v1/BA_SCALANCE-XC-200_76.pdf
+    - kind: install-guide
+      title: SCALANCE XC-200 Operating Instructions (06/2026)
+      url: https://support.industry.siemens.com/cs/attachments/110003421/BA_SCALANCE-XC-200_76_en-US.pdf
+    - kind: product-page
+      title: SCALANCE XC208
+      url: https://sieportal.siemens.com/en-ww/products-services/detail/6GK5208-0BA00-2AC2
+  sources:
+    - https://cache.industry.siemens.com/dl/files/149/109743149/att_1133069/v1/BA_SCALANCE-XC-200_76.pdf
+    - https://support.industry.siemens.com/cs/attachments/110003421/BA_SCALANCE-XC-200_76_en-US.pdf
+    - https://sieportal.siemens.com/en-ww/products-services/detail/6GK5208-0BA00-2AC2
+    - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Siemens/SCALANCE-XC208.yaml
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 60.0
+height_mm: 149.45
+depth_mm: 127.17
+din_profiles: [ts35]
+din_rail_mm: 93.5
+aux-ports:
+  add:
+    - name: FAULT
+      type: other
+      description: signalling contact
+      why: the 2-pin signalling contact F1 / F2 (operating instructions p83)
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5208-0BA00-2AC2.glb
+  far: assets/Siemens/6GK5208-0BA00-2AC2.far.glb
+  renders:
+    front: assets/Siemens/6GK5208-0BA00-2AC2.front.webp
+    rear: assets/Siemens/6GK5208-0BA00-2AC2.rear.webp
+    iso: assets/Siemens/6GK5208-0BA00-2AC2.iso.webp
+    model_sha256: fe5cae8f4f7f96e20c7f01e641458e71d84e0a998b9d5246196b73308a6b63c4
+  leds:
+    F: {source: none}
+    RM: {source: none}
+    SB: {source: none}
+    DM1: {source: none}
+    DM2: {source: none}
+    L1: {source: device.status}
+    L2: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}

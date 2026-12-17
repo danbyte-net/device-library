@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: siemens-industrial
+name: Siemens Industrial
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: SIMATIC S7-1500 CPUs with their signal, communication and power modules, ET 200MP and ET 200SP distributed I/O, SCALANCE industrial Ethernet switches, S-600 and SC-600 security appliances, an M-800 LTE router and the IE FC RJ45 plug.
+blender: 5.3
+spec: 1.15
+requires: [generic-connectors]
+types:
+  device:
+    - Siemens/6EP1332-4BA00
+    - Siemens/6EP1333-4BA00
+    - Siemens/6ES7155-5AA00-0AC0
+    - Siemens/6ES7155-5AA01-0AB0
+    - Siemens/6ES7155-6AU02-0BN0
+    - Siemens/6ES7193-6BP00-0DA0
+    - Siemens/6ES7193-6PA00-0AA0
+    - Siemens/6ES7505-0RA00-0AB0
+    - Siemens/6ES7511-1AL03-0AB0
+    - Siemens/6ES7511-1CL03-0AB0
+    - Siemens/6ES7512-1CM03-0AB0
+    - Siemens/6ES7513-1AM03-0AB0
+    - Siemens/6ES7515-2AN03-0AB0
+    - Siemens/6ES7516-3AP03-0AB0
+    - Siemens/6ES7517-3AP00-0AB0
+    - Siemens/6ES7518-4AP00-0AB0
+    - Siemens/6ES7521-1BH10-0AA0
+    - Siemens/6ES7521-1BL00-0AB0
+    - Siemens/6ES7522-1BL01-0AB0
+    - Siemens/6ES7522-5HH00-0AB0
+    - Siemens/6ES7531-7KF00-0AB0
+    - Siemens/6ES7532-5HD00-0AB0
+    - Siemens/6ES7540-1AB00-0AA0
+    - Siemens/6ES7541-1AB00-0AB0
+    - Siemens/6GK5005-0BA00-1AB2
+    - Siemens/6GK5008-0BA00-1AB2
+    - Siemens/6GK5206-2BS00-2AC2
+    - Siemens/6GK5213-3BD00-2AB2
+    - Siemens/6GK5216-4BS00-2AC2
+    - Siemens/6GK5224-0BA00-2AC2
+    - Siemens/6GK5324-8TS00-2AC2
+    - Siemens/6GK5328-4TS00-2AC2
+    - Siemens/6GK5408-8GS00-2AM2
+    - Siemens/6GK5416-4GS00-2AM2
+    - Siemens/6GK5534-2TR00-2AR3
+    - Siemens/6GK5534-3TR00-2AR3
+    - Siemens/6GK5534-4TR00-2AR3
+    - Siemens/6GK5534-5TR00-2AR3
+    - Siemens/6GK5615-0AA00-2AA2
+    - Siemens/6GK5632-2GS00-2AC2
+    - Siemens/6GK5636-2GS00-2AC2
+    - Siemens/6GK5646-2GS00-2AC2
+    - Siemens/6GK5876-4AA00-2BA2
+    - Siemens/6GK7542-5DX10-0XE0
+    - Siemens/6GK7543-1AX10-0XE0
+    - Siemens/SCALANCE-XB208
+    - Siemens/SCALANCE-XB216
+    - Siemens/SCALANCE-XC208
+  module: [Siemens/6ES7131-6BF01-0BA0]
+  pluggable: [Siemens/6GK1901-1BB10-2AA0]

@@ -1,0 +1,88 @@
+---
+manufacturer: Siemens
+model: SCALANCE XR526-8
+slug: siemens-scalance-xr526-8
+part_number: 6GK5534-2TR00-2AR3
+u_height: 1
+is_full_depth: false
+comments: 446 x 43.6 x 352.6 mm behind the bracket plane, faceplate 11.3 mm ahead of it, rear protrusion 11 mm (24 V AC/DC variant -2AR3, the one modelled; -3AR3 / -4AR3 = AC single / redundant, not modelled). 19-inch brackets and 8 Torx M3x5 screws in the box.
+interfaces:
+  - name: P1
+    type: 1000base-t
+  - name: P2
+    type: 1000base-t
+  - name: P3
+    type: 1000base-t
+  - name: P4
+    type: 1000base-t
+  - name: P5
+    type: 1000base-t
+  - name: P6
+    type: 1000base-t
+  - name: P7
+    type: 1000base-t
+  - name: P8
+    type: 1000base-t
+  - name: P9
+    type: 1000base-t
+  - name: P10
+    type: 1000base-t
+  - name: P11
+    type: 1000base-t
+  - name: P12
+    type: 1000base-t
+  - name: P13_SFP
+    type: 10gbase-x-sfpp
+  - name: P14_SFP
+    type: 10gbase-x-sfpp
+  - name: P15_SFP
+    type: 10gbase-x-sfpp
+  - name: P16_SFP
+    type: 10gbase-x-sfpp
+  - name: P17
+    type: 1000base-t
+  - name: P18
+    type: 1000base-t
+  - name: P19
+    type: 1000base-t
+  - name: P20
+    type: 1000base-t
+  - name: P21
+    type: 1000base-t
+  - name: P22
+    type: 1000base-t
+  - name: P23
+    type: 1000base-t
+  - name: P24
+    type: 1000base-t
+  - name: P25
+    type: 1000base-t
+  - name: P26
+    type: 1000base-t
+  - name: P27
+    type: 1000base-t
+  - name: P28
+    type: 1000base-t
+  - name: P29_SFP
+    type: 10gbase-x-sfpp
+  - name: P30_SFP
+    type: 10gbase-x-sfpp
+  - name: P31_SFP
+    type: 10gbase-x-sfpp
+  - name: P32_SFP
+    type: 10gbase-x-sfpp
+  - name: P33
+    type: 10gbase-t
+  - name: P34
+    type: 10gbase-t
+console-ports:
+  - name: CONSOLE
+    type: usb-b
+    description: USB-B console
+power-ports:
+  - name: Power 1
+    type: dc-terminal
+    description: 24 V AC/DC (-2AR3 variant), 2-pole plug L1+ / M1
+  - name: Power 2
+    type: dc-terminal
+    description: 24 V AC/DC (-2AR3 variant), 2-pole plug M2 / L2+, redundant

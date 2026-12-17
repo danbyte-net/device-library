@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Siemens/6GK5008-0BA00-1AB2.yaml
+meta:
+  category: switch
+  roles: [industrial, access]
+  family: SCALANCE XB-000
+  summary: Unmanaged Industrial Ethernet switch XB-000, 8 x 10/100 Mbit/s RJ45 with LEDs in the jacks, one 3-pin 24 V DC block from below; DIN rail.
+  links:
+    - kind: install-guide
+      title: SCALANCE XB-000 Operating Instructions (01/2025)
+      url: https://support.industry.siemens.com/cs/attachments/109978069/BA_SCALANCE-XB-000_76_en-US.pdf
+  sources: ['https://support.industry.siemens.com/cs/attachments/109978069/BA_SCALANCE-XB-000_76_en-US.pdf']
+
+# DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
+width_mm: 45.25
+height_mm: 115.55
+depth_mm: 87.35
+din_profiles: [ts35]
+din_rail_mm: 49.9
+
+# model3d (spec section 8); the photos are framed to width_mm x height_mm
+model3d:
+  file: assets/Siemens/6GK5008-0BA00-1AB2.glb
+  far: assets/Siemens/6GK5008-0BA00-1AB2.far.glb
+  renders:
+    front: assets/Siemens/6GK5008-0BA00-1AB2.front.webp
+    rear: assets/Siemens/6GK5008-0BA00-1AB2.rear.webp
+    iso: assets/Siemens/6GK5008-0BA00-1AB2.iso.webp
+    model_sha256: 5010d89b283b6350f1d8fd68a46a2befa33ddfd85ed6b1874a38315672679de9
+  leds:
+    L: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# not a rack device: no ears
+rack_mount: {ears: false}
