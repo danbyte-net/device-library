@@ -4,6 +4,7 @@ format: danbyte-library/v1
 upstream: danbyte/types-new/device-types/Siemens/6GK5632-2GS00-2AC2.yaml
 meta:
   category: firewall
+  roles: [industrial, security]
   family: SCALANCE SC-600
   summary: 'Industrial security appliance (firewall, VPN): 2 combo ports (RJ45 P1C / P2C or SFP), RJ45 console, digital input, signalling contact, redundant 12-24 V DC, C-PLUG; DIN rail or wall.'
   links:

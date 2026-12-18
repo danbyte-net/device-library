@@ -3,9 +3,8 @@
 
 The fixtures are each source's YAML files as split, copied unchanged but where
 the library edits a file by hand: e.g. cisco-catalyst-9500's N3048
-`rack_mount: front`, which no rack_mount reads (left out of its overlay), and
-siemens-industrial's label_strips (not in the library yet) and its weights given
-to 3 decimals in kg, written in grams."""
+`rack_mount: front`, which no rack_mount reads (left out of its overlay).
+siemens-industrial's are its own files since 0.1.1."""
 import json
 
 import pytest

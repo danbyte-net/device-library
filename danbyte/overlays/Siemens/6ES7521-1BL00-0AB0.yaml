@@ -20,7 +20,7 @@ meta:
 # DIN-rail device (Danbyte 2026-12-06 / 2026-12-13): width / height / depth_mm = the model's bbox; origin
 width_mm: 35.0
 height_mm: 147.0
-depth_mm: 128.89
+depth_mm: 129.0
 din_profiles: [s7-1500, ts35]
 din_rail_mm: 69.5
 
@@ -32,7 +32,7 @@ model3d:
     front: assets/Siemens/6ES7521-1BL00-0AB0.front.webp
     rear: assets/Siemens/6ES7521-1BL00-0AB0.rear.webp
     iso: assets/Siemens/6ES7521-1BL00-0AB0.iso.webp
-    model_sha256: 093ac15be1319abf803d92fc406639499050e79ec2bbf1b31b3dc469d97e9c01
+    model_sha256: e5612bfff29d6420ecc29c39fea21e1e933e6458b8e0853fc470a18f4ca05a55
   leds:
     RUN: {source: device.status}
     ERROR: {source: none}
