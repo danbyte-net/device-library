@@ -4,6 +4,7 @@ format: danbyte-library/v1
 upstream: danbyte/types-new/device-types/Siemens/6GK5416-4GS00-2AM2.yaml
 meta:
   category: switch
+  roles: [industrial, distribution]
   family: SCALANCE XM-400
   summary: Managed modular Industrial Ethernet switch, 16 x RJ45 (P1C-P4C combo with 4 SFP slots), MGMT RJ45, RJ-11 console, redundant 24 V DC, signalling contact, KEY-PLUG slot; DIN or S7 rail.
   links:

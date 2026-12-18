@@ -32,7 +32,7 @@ model3d:
     front: assets/Siemens/6EP1333-4BA00.front.webp
     rear: assets/Siemens/6EP1333-4BA00.rear.webp
     iso: assets/Siemens/6EP1333-4BA00.iso.webp
-    model_sha256: 05bac36015fb8b2f83cd438e446b6492b096e7da34995aff0e39040d4a228e38
+    model_sha256: 53a531b3b7152a043e496f89be5d0beefc69d7ab5d56eb528463332904961242
   leds:
     OPERATION: {source: device.status}
     FAULT: {source: none}

@@ -4,6 +4,7 @@ format: danbyte-library/v1
 upstream: danbyte/types-new/device-types/Siemens/6GK5534-3TR00-2AR3.yaml
 meta:
   category: switch
+  roles: [industrial, distribution]
   family: SCALANCE XR-500
   summary: '19-inch 1U managed Industrial Ethernet switch: 20 x RJ45, 4 x SFP, 8 x SFP+, 2 x 10G RJ45, USB-B console, C-PLUG slot, signalling contact, 24 V AC/DC (-2AR3).'
   links:
@@ -32,7 +33,7 @@ model3d:
     front: assets/Siemens/6GK5534-3TR00-2AR3.front.webp
     rear: assets/Siemens/6GK5534-3TR00-2AR3.rear.webp
     iso: assets/Siemens/6GK5534-3TR00-2AR3.iso.webp
-    model_sha256: 193d93cbe5f58495c676a1ad3b4811f6d0f767d665968b703d4c6c3ecbe47538
+    model_sha256: 54ee5e0586b2908c02dc90d17eb080d4d41a15111eee0fc608413ea5505a2d60
   leds:
     F: {source: none}
     L1: {source: device.status}

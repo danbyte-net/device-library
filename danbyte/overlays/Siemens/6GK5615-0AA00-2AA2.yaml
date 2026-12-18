@@ -4,6 +4,7 @@ format: danbyte-library/v1
 upstream: danbyte/types-new/device-types/Siemens/6GK5615-0AA00-2AA2.yaml
 meta:
   category: firewall
+  roles: [industrial, security]
   family: SCALANCE S-600
   summary: 'Industrial security module (firewall, VPN): 5 x RJ45 P1-P5, digital input and output, SET button, 5-pole power block, PLUG slot on the rear; DIN rail or wall.'
   links:

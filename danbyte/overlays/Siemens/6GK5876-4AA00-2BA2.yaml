@@ -4,6 +4,7 @@ format: danbyte-library/v1
 upstream: danbyte/types-new/device-types/Siemens/6GK5876-4AA00-2BA2.yaml
 meta:
   category: router
+  roles: [industrial, wan]
   family: SCALANCE M-800
   summary: Industrial LTE router (EU), 4 x RJ45 P1-P4, two SMA antenna sockets A1 / A2 (no antennas), digital input and output, SET button, PLUG and mini-SIM slot; DIN rail or wall.
   links:

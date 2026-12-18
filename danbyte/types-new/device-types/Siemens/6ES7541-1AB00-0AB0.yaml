@@ -11,4 +11,4 @@ comments: '35 x 127 x 147 mm, 0.22 kg (manual, tech. data: 127 deep; the SiePort
 interfaces:
   - name: X1
     type: other
-    description: RS422/RS485
+    description: RS-422/485

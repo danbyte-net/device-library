@@ -2,8 +2,6 @@
 # the library pack its entries go into, and the reasons its YAML does not
 # carry itself. Meta comes from the pack's own files.
 #   danbyte-lib split-pack <folder> --rules danbyte/split-rules/siemens-industrial.yaml --force
-# The library's Siemens bases were edited after the split (no label_strips,
-# 3-decimal kg weights in grams); a re-run writes them back.
 packs:
   siemens-industrial:
     name: Siemens Industrial

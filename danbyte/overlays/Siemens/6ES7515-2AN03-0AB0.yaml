@@ -32,7 +32,7 @@ model3d:
     front: assets/Siemens/6ES7515-2AN03-0AB0.front.webp
     rear: assets/Siemens/6ES7515-2AN03-0AB0.rear.webp
     iso: assets/Siemens/6ES7515-2AN03-0AB0.iso.webp
-    model_sha256: 3f0d8e1b80eac8893edcf5ddbcd0fa04fc2b4e285c009f3dabb7b64f5a44d4de
+    model_sha256: 655f0d3169eeccb7f9ca635d1b546529d6db7111486cf4a9fbd8c22a71e9bfa5
   leds:
     RUN: {source: device.status}
     ERROR: {source: none}
