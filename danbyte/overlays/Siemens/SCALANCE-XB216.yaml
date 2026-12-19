@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=../../schema/overlay.schema.json
-# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
 format: danbyte-library/v1
-upstream: danbyte/types-new/device-types/Siemens/SCALANCE-XB216.yaml
+upstream: device-types/Siemens/SCALANCE-XB216.yaml
 meta:
   category: switch
   roles: [industrial, access]
@@ -25,6 +24,25 @@ height_mm: 117.1
 depth_mm: 125.3
 din_profiles: [ts35]
 din_rail_mm: 58.4
+interfaces:
+  fastethernet 0/1:
+    label: P1
+    why: label = the port number printed on the unit (P1..P16, Siemens dimension drawing)
+  fastethernet 0/2: {label: P2}
+  fastethernet 0/3: {label: P3}
+  fastethernet 0/4: {label: P4}
+  fastethernet 0/5: {label: P5}
+  fastethernet 0/6: {label: P6}
+  fastethernet 0/7: {label: P7}
+  fastethernet 0/8: {label: P8}
+  fastethernet 0/9: {label: P9}
+  fastethernet 0/10: {label: P10}
+  fastethernet 0/11: {label: P11}
+  fastethernet 0/12: {label: P12}
+  fastethernet 0/13: {label: P13}
+  fastethernet 0/14: {label: P14}
+  fastethernet 0/15: {label: P15}
+  fastethernet 0/16: {label: P16}
 
 # model3d (spec section 8); the photos are framed to width_mm x height_mm
 model3d:

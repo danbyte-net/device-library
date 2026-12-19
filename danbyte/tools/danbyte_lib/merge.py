@@ -51,6 +51,7 @@ wants).
 from __future__ import annotations
 
 import copy
+import re
 from typing import Any, Iterable
 
 import yaml
@@ -107,9 +108,20 @@ _Loader.yaml_implicit_resolvers = {
 }
 
 
+_VC_POSITION = re.compile(r"\{vc_position(?::(\d+))?\}")
+
+
 def load_yaml(text_or_stream) -> Any:
-    """Parse YAML safely, keeping dates as strings."""
-    return yaml.load(text_or_stream, Loader=_Loader)  # noqa: S506 - SafeLoader subclass
+    """Parse YAML safely, keeping dates as strings. NetBox's stack-member
+    token reads as the number it has outside a stack (``{vc_position:1}`` is
+    ``1``): the overlays, the models' port anchors and every Danbyte version
+    name ports as stack member 1."""
+    text = text_or_stream if isinstance(text_or_stream, (str, bytes)) else text_or_stream.read()
+    if isinstance(text, bytes):
+        text = text.decode("utf-8")
+    if "{vc_position" in text:
+        text = _VC_POSITION.sub(lambda hit: hit.group(1) or "0", text)
+    return yaml.load(text, Loader=_Loader)  # noqa: S506 - SafeLoader subclass
 
 
 def load_file(path) -> Any:

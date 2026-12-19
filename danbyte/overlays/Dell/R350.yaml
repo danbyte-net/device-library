@@ -18,7 +18,13 @@ meta:
 
 # weight 13.14 kg (R350 Technical Specifications Table 2, 4 x 3.5-inch chassis, the one modelled; upstream 13)
 weight: 13.14
+drop:
+  - {key: comments, why: the spec sheet's facts are in meta and the links above}
 module-bays:
+  remove:
+    - {name: PCIe slot 1, why: the 3D model has no bay anchors for the PCIe slots yet}
+    - {name: PCIe slot 2, why: the 3D model has no bay anchors for the PCIe slots yet}
+    - {name: PCIe slot 3, why: the 3D model has no bay anchors for the PCIe slots yet}
   PSU-1:
     modules: [DELL-PSU-R350-600W]
   PSU-2:
