@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: siemens-industrial
 name: Siemens Industrial
-version: 0.1.1
+version: 0.1.2
 license: CC-BY-4.0
 author: Christian Rose
 description: SIMATIC S7-1500 CPUs with their signal, communication and power modules, ET 200MP and ET 200SP distributed I/O, SCALANCE industrial Ethernet switches, S-600 and SC-600 security appliances, an M-800 LTE router and the IE FC RJ45 plug.

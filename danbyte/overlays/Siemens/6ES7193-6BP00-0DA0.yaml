@@ -32,6 +32,7 @@ module-bays:
 model3d:
   file: assets/Siemens/6ES7193-6BP00-0DA0.glb
   far: assets/Siemens/6ES7193-6BP00-0DA0.far.glb
+  empty: nothing
   renders:
     front: assets/Siemens/6ES7193-6BP00-0DA0.front.webp
     rear: assets/Siemens/6ES7193-6BP00-0DA0.rear.webp

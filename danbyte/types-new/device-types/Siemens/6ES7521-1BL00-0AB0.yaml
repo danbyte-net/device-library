@@ -8,3 +8,7 @@ is_full_depth: false
 weight: 0.26
 weight_unit: kg
 comments: 35 x 147 x 129 mm, 260 g (equipment manual, tech. data); front connector not included. Modelled with the front cover closed.
+power-ports:
+  - name: L+
+    type: dc-terminal
+    description: Supply L+ at the front connector
