@@ -5,6 +5,7 @@ slug: siemens-cm-ptp-rs422-485-ba
 part_number: 6ES7540-1AB00-0AA0
 u_height: 0
 is_full_depth: false
+is_powered: false
 weight: 0.22
 weight_unit: kg
 comments: '35 x 127 x 147 mm, 0.22 kg (manual, tech. data: 127 deep; the SiePortal drawing gives 129, which is modelled). Same housing and face as the HF (shared manual figure); only the prints differ.'
