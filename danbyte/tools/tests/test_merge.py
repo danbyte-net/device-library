@@ -109,6 +109,11 @@ def test_load_yaml_keeps_dates_as_strings():
     assert m.load_yaml("d: 2027-10-31\nm: 2017-06\n") == {"d": "2027-10-31", "m": "2017-06"}
 
 
+def test_load_yaml_names_ports_as_stack_member_one():
+    doc = m.load_yaml("a: [Gi{vc_position:1}/0/1, 'x{vc_position}/1', 'Te{vc_position:1}/{module}/1']")
+    assert doc == {"a": ["Gi1/0/1", "x0/1", "Te1/{module}/1"]}
+
+
 def test_rewrite_paths():
     doc = {"model3d": {"file": "assets/A/x.glb", "far": "assets/A/x.far.glb",
                        "renders": {"iso": "assets/A/x.iso.webp", "model_sha256": "assets/no"}}}
