@@ -6,6 +6,8 @@ Writes into an output folder::
     items/<vendor>/<slug>.json   the row plus the merged record (#/$defs/item)
     vendors.json                 counts per vendor (#/$defs/vendors)
     assets/...                   the glb / far glb / webp files the rows name
+    community.json, community/   the upstream types with no entry here
+                                 (danbyte_lib.community)
 
 The site never parses YAML; everything it sorts, filters and shows is here.
 """
@@ -19,7 +21,7 @@ from pathlib import Path
 
 from . import merge as m
 from . import yamlio
-from . import ports, schemas
+from . import community, ports, schemas
 from .repo import Entry, Repo, slugify
 
 FORMAT = "danbyte-library/catalog/v1"
@@ -158,9 +160,10 @@ def _hq_beside(repo: Repo, block: dict) -> str | None:
 
 
 def build(repo: Repo, out: Path, *, today: dt.date | None = None, copy_assets: bool = True,
-          build_packs: bool = False) -> dict:
+          build_packs: bool = False, copy_community: bool = True) -> dict:
     """Build the catalog into ``out``. Returns ``{entries, items, assets,
-    packs, problems}``. ``build_packs`` also writes each pack's zip (the
+    packs, community, problems}``. ``copy_community``: also the community
+    types' YAML files and zips, not only their index. ``build_packs`` also writes each pack's zip (the
     file Danbyte installs) under ``packs/`` and lists them in ``packs.json``."""
     today = today or dt.date.today()
     out = Path(out)
@@ -258,7 +261,11 @@ def build(repo: Repo, out: Path, *, today: dt.date | None = None, copy_assets: b
     (out / "packs.json").write_text(json.dumps({"format": FORMAT, "generated": today.isoformat(),
                                                 "packs": built}, indent=2, ensure_ascii=False) + "\n",
                                     encoding="utf-8")
-    return {"entries": len(rows), "assets": copied, "packs": len(built), "problems": problems}
+    more = community.build(repo, out, rows, fmt=FORMAT, generated=today.isoformat(),
+                           copy_files=copy_community, zips=copy_community)
+    problems += more["problems"]
+    return {"entries": len(rows), "assets": copied, "packs": len(built),
+            "community": more["count"], "problems": problems}
 
 
 def check(repo: Repo, out: Path) -> list[str]:
@@ -276,6 +283,11 @@ def check(repo: Repo, out: Path) -> list[str]:
         problems += [f"packs.json: {x}" for x in schemas.messages(
             schemas.validator(folder, "catalog.schema.json", "/$defs/packs"),
             json.loads(packs_file.read_text(encoding="utf-8")))]
+    if (out / community.INDEX).is_file():
+        problems += [f"{community.INDEX}: {x}" for x in schemas.messages(
+            schemas.validator(folder, "catalog.schema.json", "/$defs/community"),
+            json.loads((out / community.INDEX).read_text(encoding="utf-8")))]
+        problems += community.check(out, files=(out / community.FOLDER).is_dir())
     iv = schemas.validator(folder, "catalog.schema.json", "/$defs/item")
     for row in cat.get("entries", []):
         p = out / row["item"]

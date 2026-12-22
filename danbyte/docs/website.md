@@ -21,6 +21,9 @@ danbyte-lib build-catalog --out site-data
 | `items/<vendor-slug>/<slug>.yaml` | The same entry's **definition file** (the row's `definition`): the merged record as YAML, the file Danbyte's device type import reads. Offer it as the "definition" download. |
 | `packs.json` | `{format, generated, packs[]}`: every pack and bundle (`kind`) with its `description`, the packs it `requires` or `includes`, its zip, size and checksum. `counts` gives entries per kind, and `port-part` for a pack that ships port parts; that pack (`port-parts`) also lists their names in `port_parts`. |
 | `packs/<id>-<version>.zip` | **The file a user downloads to install a pack in Danbyte.** |
+| `community.json` | `{format, generated, count, root, fields[], makers{}}`: the community types, the device and module types from the upstream library that have no Danbyte version. See [below](#community-types). |
+| `community/device-types/<Maker>/…`, `community/module-types/<Maker>/…` | Their YAML files, byte for byte as upstream. |
+| `community/all.zip`, `community/makers/<maker>.zip` | The same files with their index in one download: all of them, or one maker's (`<maker>` is the maker's name as a slug). |
 | `assets/<Vendor>/…` | The models (`.glb`, `.far.glb`) and photos (`.front` / `.rear` / `.iso.webp`) the rows name. |
 
 Every path in the JSON is **relative to the catalog root** (`assets/Cisco/C9300-48P.glb`), or an
@@ -77,6 +80,26 @@ reads** and refuse a newer major.
   checksum only changes when the pack does. Show the pack's `license` and `author` beside the
   download.
 - The catalog JSON (`items/….json`) is website data. Danbyte does not import it.
+
+## Community types
+
+`community.json` lists what the upstream library has and no pack ships: about 20,000 device and
+module types as plain definitions, without 3D models or photos. A type a pack ships (same maker and
+part number, slug or upstream file) is left out, so the two lists never show the same part twice.
+
+Rows are arrays, grouped by maker, with their columns named once in `fields`; that keeps the file
+under 500 KB compressed. There is no category, because the YAML has none. `file` is relative to
+`root`, and needs URL-encoding: file names hold spaces, `&` and `+`.
+
+Danbyte reads this file and the YAML from the same host as `packs.json`, on the server or, for a
+server without internet, in the visitor's browser. The browser way needs the host to answer with
+`Access-Control-Allow-Origin: *`; GitHub Pages does.
+
+**Offer the zips on the website**: "All community device types" (`community/all.zip`) and one per
+maker. They are for an install where neither the server nor the browser has internet: a person
+uploads the zip under **Settings → Device library → Browse library** and picks types from it.
+Credit the source beside the download: the
+[devicetype-library](https://github.com/netbox-community/devicetype-library) community, CC0-1.0.
 
 ## The models
 
