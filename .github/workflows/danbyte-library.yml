@@ -1,5 +1,6 @@
 # The Danbyte library layer: validate it, check it against upstream, build the
-# website catalog. Scoped to `danbyte/**` so an upstream sync never triggers it.
+# website catalog. A pull request runs it for `danbyte/**` only; a push also for
+# the upstream types, whose index and files are part of the catalog.
 name: Danbyte library
 
 on:
@@ -7,7 +8,7 @@ on:
     paths: ["danbyte/**", ".github/workflows/danbyte-library.yml"]
   push:
     branches: [master]
-    paths: ["danbyte/**", ".github/workflows/danbyte-library.yml"]
+    paths: ["danbyte/**", "device-types/**", "module-types/**", ".github/workflows/danbyte-library.yml"]
   workflow_dispatch:
 
 permissions:

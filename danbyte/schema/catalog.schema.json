@@ -688,6 +688,111 @@
           }
         }
       }
+    },
+    "community": {
+      "description": "`community.json`: the community (upstream) device and module types with no Danbyte version, for Danbyte's library browser. A type a pack ships (same maker and part number, slug or upstream file) is left out.",
+      "type": "object",
+      "required": [
+        "format",
+        "generated",
+        "count",
+        "root",
+        "fields",
+        "makers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "danbyte-library/catalog/v1"
+        },
+        "generated": {
+          "$ref": "#/$defs/date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "root": {
+          "const": "community/",
+          "description": "Folder of the YAML files, relative to the folder holding `community.json`. `community/all.zip` holds them all with this index, `community/makers/<maker>.zip` one maker's."
+        },
+        "fields": {
+          "const": [
+            "kind",
+            "file",
+            "model",
+            "part_number",
+            "slug",
+            "u_height",
+            "ports",
+            "bays",
+            "hash"
+          ],
+          "description": "The columns of a row, in order. `kind`: device or module. `file`: the YAML under `root`. `part_number`, `slug`: empty when the YAML has none. `u_height`: null for a module or when not given. `ports`: interfaces and front ports; `bays`: module and device bays. `hash`: the first 8 hex digits of the file's SHA-256. There is no category: the YAML doesn't say."
+        },
+        "makers": {
+          "type": "object",
+          "description": "Rows by manufacturer.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "enum": [
+                    "device",
+                    "module"
+                  ],
+                  "description": "kind"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(device|module)-types/[^/]+/[^/]+\\.ya?ml$",
+                  "description": "file"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "model"
+                },
+                {
+                  "type": "string",
+                  "description": "part_number"
+                },
+                {
+                  "type": "string",
+                  "description": "slug"
+                },
+                {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "u_height"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "ports"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "bays"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}$",
+                  "description": "hash"
+                }
+              ],
+              "minItems": 9,
+              "maxItems": 9
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -172,3 +172,16 @@ Also takes the keys of [rowFields](#rowfields).
 | `format` | `"danbyte-library/catalog/v1"` | yes |  |
 | `generated` | string | yes |  |
 | `packs` | list of mapping | yes |  |
+
+### community
+
+`community.json`: the community (upstream) device and module types with no Danbyte version, for Danbyte's library browser. A type a pack ships (same maker and part number, slug or upstream file) is left out.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `format` | `"danbyte-library/catalog/v1"` | yes |  |
+| `generated` | [date](#date) | yes |  |
+| `count` | integer (0–…) | yes |  |
+| `root` | `"community/"` | yes | Folder of the YAML files, relative to the folder holding `community.json`. `community/all.zip` holds them all with this index, `community/makers/<maker>.zip` one maker's. |
+| `fields` | `["kind", "file", "model", "part_number", "slug", "u_height", "ports", "bays", "hash"]` | yes | The columns of a row, in order. `kind`: device or module. `file`: the YAML under `root`. `part_number`, `slug`: empty when the YAML has none. `u_height`: null for a module or when not given. `ports`: interfaces and front ports; `bays`: module and device bays. `hash`: the first 8 hex digits of the file's SHA-256. There is no category: the YAML doesn't say. |
+| `makers` | map of name → list of list of values | yes | Rows by manufacturer. |

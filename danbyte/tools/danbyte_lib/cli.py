@@ -172,15 +172,16 @@ def cmd_build_catalog(args) -> int:
     today = dt.date.fromisoformat(args.today) if args.today else None
     out = Path(args.out)
     res = catalog.build(repo, out, today=today, copy_assets=not args.no_assets,
-                        build_packs=not args.no_packs)
-    print(f"{res['entries']} entries, {res['assets']} assets copied, {res['packs']} pack zip(s) built into {out}")
+                        build_packs=not args.no_packs, copy_community=not args.no_community)
+    print(f"{res['entries']} entries, {res['assets']} assets copied, {res['packs']} pack zip(s) built, "
+          f"{res['community']} community types into {out}")
     for p in res["problems"]:
         print(f"  problem: {p}")
     bad = catalog.check(repo, out)
     for p in bad:
         print(f"  schema: {p}")
     if not bad:
-        print("catalog.json, vendors.json and every item match catalog.schema.json")
+        print("catalog.json, vendors.json, community.json and every item match catalog.schema.json")
     return 1 if bad or (res["problems"] and args.strict) else 0
 
 
@@ -286,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--today", help="build date for lifecycle states (YYYY-MM-DD)")
     s.add_argument("--no-assets", action="store_true", help="don't copy glb / webp files")
     s.add_argument("--no-packs", action="store_true", help="don't build the pack zips")
+    s.add_argument("--no-community", action="store_true",
+                   help="only community.json, not the community types' YAML files and zips")
     s.add_argument("--strict", action="store_true", help="skipped entries or missing assets fail")
     s.set_defaults(func=cmd_build_catalog)
 
