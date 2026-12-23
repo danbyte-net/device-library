@@ -21,11 +21,11 @@ includes:
   - sonicwall-nsa
   - netgear-switches
   - hpe-aruba-5400
+  - server-network-cards
   - dell-poweredge
   - dell-powervault
   - hpe-proliant
   - intel-servers
-  - server-network-cards
   - palo-alto-firewalls
   - allied-telesis-switches
   - generic-modular

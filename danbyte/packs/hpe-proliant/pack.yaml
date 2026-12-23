@@ -11,4 +11,4 @@ spec: 1.15
 requires: [generic-connectors]
 types:
   device: [HPE/ProLiant-DL385-Gen6, HPE/ProLiant_DL360_Gen10, HPE/ProLiant_DL360_Gen10_Plus]
-  module: [HPE/503296-B21, HPE/HP-DRIVE-SFF-G6]
+  module: [HPE/503296-B21, HPE/865408-B21, HPE/HP-DRIVE-SFF-G6]

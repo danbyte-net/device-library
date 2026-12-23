@@ -167,3 +167,20 @@ def test_cli_validate_exit_codes(tmp_path, capsys):
     assert "FAIL danbyte/overlays/Acme/X1.yaml" in capsys.readouterr().out
     write(repo.danbyte / "overlays/Acme/X1.yaml", "upstream: device-types/Acme/X1.yaml\n")
     assert cli.main(["--root", str(repo.root), "validate"]) == 0
+
+
+def test_a_pack_requires_the_pack_its_modules_are_in():
+    """Danbyte refuses a pack whose devices show a module it can't find."""
+    v = Validator(Repo(REPO))
+    path = REPO / "danbyte/packs/dell-poweredge/pack.yaml"
+    data = next(d for p, d, _ in v.repo.packs() if p == path)
+    assert v.pack(path, data, None).errors == []
+    lone = {**data, "requires": ["generic-connectors"]}
+    errors = v.pack(path, lone, None).errors
+    assert any("R887V" in e and "server-network-cards: require it" in e for e in errors)
+
+
+def test_the_modules_of_every_pack_are_in_reach():
+    v = Validator(Repo(REPO))
+    for path, data, _ in v.repo.packs():
+        assert v._modules_out_of_reach(path.parent.name, data) == [], path.parent.name
