@@ -86,7 +86,7 @@ packs:
   dell-poweredge:
     name: Dell PowerEdge
     description: Dell PowerEdge rack servers with their power supplies.
-    requires: [generic-connectors]
+    requires: [generic-connectors, server-network-cards]
   dell-powervault:
     name: Dell PowerVault
     description: Dell PowerVault storage arrays and enclosures with their controllers, EMMs and power supplies.
@@ -332,6 +332,9 @@ rules:
   - match: "module/Dell/4H60R"
     pack: dell-powervault
   - match: "device/HPE/ProLiant*"
+    pack: hpe-proliant
+  # The power supply of the ProLiant DL360 Gen10, not of a switch.
+  - match: "module/HPE/865408-B21"
     pack: hpe-proliant
   - match: "device/Intel/*"
     pack: intel-servers

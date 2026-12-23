@@ -251,7 +251,47 @@ class Validator:
             for name in data.get("port_parts") or []:
                 if str(name) not in have:
                     r.errors.append(f"port_parts: {name} is not in danbyte/{pp.INDEX}")
+        r.errors += self._modules_out_of_reach(path.parent.name, data)
         return r
+
+    def _modules_out_of_reach(self, pid: str, data: dict) -> list[str]:
+        """Modules the pack's devices show that neither the pack nor a pack it
+        requires carries: Danbyte refuses such a pack on an empty tenant."""
+        packs = {p.parent.name: (d or {}) for p, d, _e in self.repo.packs()}
+        packs[pid] = data
+        reach, todo = set(), [pid]
+        while todo:
+            one = todo.pop()
+            if one not in reach:
+                reach.add(one)
+                todo += [str(x) for x in (packs.get(one) or {}).get("requires") or []]
+        where: dict[str, set[str]] = {}
+        for one, doc in packs.items():
+            for ref in ((doc.get("types") or {}).get("module") or []):
+                for name in self._module_names(str(ref)):
+                    where.setdefault(name, set()).add(one)
+        out = []
+        for ref in ((data.get("types") or {}).get("device") or []):
+            try:
+                entry = self.repo.find(str(ref), ("device",))
+                block = entry.merged(strict=False).get("model3d") or {}
+            except Exception:  # reported with the entry
+                continue
+            shown = ((block.get("renders") or {}).get("modules") or {}).values()
+            for name in sorted({str(x) for x in shown if x}):
+                if name in where and not where[name] & reach:
+                    out.append(f"{ref} shows module {name}, which is in "
+                               f"{', '.join(sorted(where[name]))}: require it")
+                elif name not in where:
+                    out.append(f"{ref} shows module {name}, which no pack carries")
+        return out
+
+    def _module_names(self, ref: str) -> set[str]:
+        try:
+            doc = self.repo.find(ref, ("module",)).merged(strict=False)
+        except Exception:  # reported with the entry
+            return set()
+        return {str(doc[k]) for k in ("part_number", "model") if doc.get(k)}
 
     def port_parts(self) -> Result:
         """``danbyte/port-parts/index.yaml`` and its models."""

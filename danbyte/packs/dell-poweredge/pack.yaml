@@ -8,7 +8,7 @@ author: Christian Rose
 description: Dell PowerEdge rack servers with their power supplies.
 blender: 5.3
 spec: 1.15
-requires: [generic-connectors]
+requires: [generic-connectors, server-network-cards]
 types:
   device:
     - Dell/R350

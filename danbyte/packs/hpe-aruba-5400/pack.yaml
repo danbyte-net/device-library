@@ -11,4 +11,4 @@ spec: 1.15
 requires: [generic-connectors, port-parts]
 types:
   device: [HPE/J9821A, HPE/J9822A, HPE/J9850A]
-  module: [HPE/865408-B21, HPE/J9546A, HPE/J9831A, HPE/J9832A, HPE/J9987A, HPE/J9993A]
+  module: [HPE/J9546A, HPE/J9831A, HPE/J9832A, HPE/J9987A, HPE/J9993A]
