@@ -5,7 +5,7 @@ meta:
   category: server
   roles: [compute]
   family: PowerEdge
-  summary: 1U single-socket rack server; modelled with 4 x 3.5-inch front drives, two 600 W PSU bays, two RJ45, the iDRAC port and a serial port.
+  summary: 1U single-socket rack server; modelled with 4 x 3.5-inch front drives, two 600 W PSU bays, two low-profile PCIe slots, two RJ45, the iDRAC port and a serial port.
   links:
     - kind: install-guide
       title: Dell PowerEdge R350 Installation and Service Manual (PDF)
@@ -16,19 +16,21 @@ meta:
   sources:
     - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerEdge-R350.yaml
 
+drop:
+  - key: comments
+    why: the spec sheet's facts are in meta and the links above
+
 # weight 13.14 kg (R350 Technical Specifications Table 2, 4 x 3.5-inch chassis, the one modelled; upstream 13)
 weight: 13.14
-drop:
-  - {key: comments, why: the spec sheet's facts are in meta and the links above}
 module-bays:
   remove:
-    - {name: PCIe slot 1, why: the 3D model has no bay anchors for the PCIe slots yet}
-    - {name: PCIe slot 2, why: the 3D model has no bay anchors for the PCIe slots yet}
-    - {name: PCIe slot 3, why: the 3D model has no bay anchors for the PCIe slots yet}
+    - {name: PCIe slot 3, why: 'an internal slot without an opening at the rear, so the 3D model has no place for it'}
   PSU-1:
     modules: [DELL-PSU-R350-600W]
   PSU-2:
     modules: [DELL-PSU-R350-600W]
+  PCIe slot 1: {description: 'Half Length, LP 8x'}
+  PCIe slot 2: {description: 'Half Length, LP 16x'}
   add:
     - name: Drive 0
       label: '0'
@@ -70,7 +72,7 @@ model3d:
     front: assets/Dell/R350.front.webp
     rear: assets/Dell/R350.rear.webp
     iso: assets/Dell/R350.iso.webp
-    model_sha256: a12158d99a9d09a3d2efa95baf74381585d0595f2ab8ea2873ebf2287d06abca
+    model_sha256: 2aad14caae5bac32f2e9bb192f5cd84e7e35dd61735e53552fd0a6510d641f58
     modules:
       PSU-1: DELL-PSU-R350-600W
       PSU-2: DELL-PSU-R350-600W

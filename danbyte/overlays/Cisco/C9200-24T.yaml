@@ -64,7 +64,7 @@ model3d:
     front: assets/Cisco/C9200-24T.front.webp
     rear: assets/Cisco/C9200-24T.rear.webp
     iso: assets/Cisco/C9200-24T.iso.webp
-    model_sha256: d891f02d38b0e8d0a6e9e37bdb5c5547e34f04cc0391648c5d2b33dd588eb5b9
+    model_sha256: 7fa1b66bd7869f862564cc7dbf1605d5db8ada25f0d2a01bfc4328b61ef087c9
     modules:
       Network Module: C9200-NM-4X
       PS-0: PWR-C6-125WAC

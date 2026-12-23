@@ -80,8 +80,8 @@ model3d:
     front: assets/Cisco/C9300L-24P-4G.front.webp
     rear: assets/Cisco/C9300L-24P-4G.rear.webp
     iso: assets/Cisco/C9300L-24P-4G.iso.webp
-    model_sha256: 213d7d0aec2438d9fa6c065cddb6bea82f08bb045cf2a0754c369fd67f9dc524
-    modules: {PS-A: PWR-C1-350WAC-P, PS-B: PWR-C1-350WAC-P, FAN 1: FAN-T2, FAN 2: FAN-T2, FAN 3: FAN-T2}
+    model_sha256: 948071ce876a537ce3a70f559bd5c6e3b26bfbf685f65299000aa88b7a7c1394
+    modules: {PS-A: PWR-C1-715WAC-P, PS-B: PWR-C1-715WAC-P, FAN 1: FAN-T2, FAN 2: FAN-T2, FAN 3: FAN-T2}
 
 # rack mounting (spec 1.11 section 8) from Cisco's install guide; mid = Cisco's mid-mount figure (bracket turned round on the front holes), ~98 mm from our bracket model; Cisco's rear mount turns the switch round (see REPORT)
 rack_mount:

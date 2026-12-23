@@ -82,7 +82,7 @@ model3d:
     front: assets/Cisco/WS-C3650-24PS.front.webp
     rear: assets/Cisco/WS-C3650-24PS.rear.webp
     iso: assets/Cisco/WS-C3650-24PS.iso.webp
-    model_sha256: bfee95a5b4c0af275db61eec4ebc297da9b41e58afeef43740d201c07695c8fb
+    model_sha256: 6b99f6ab8e2840ecaf2b96591ea401d50b0c347637046c12f37ae5d153078018
     modules: {PSU1: PWR-C2-640WAC, FAN 1: FAN-T1, FAN 2: FAN-T1, FAN 3: FAN-T1}
 
 # rack_mount (spec 1.11 / 1.15): HIG fig. 2-8 front-mounting, and rear-mounting with the switch turned round

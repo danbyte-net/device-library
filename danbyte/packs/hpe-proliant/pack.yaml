@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: hpe-proliant
 name: HPE ProLiant
-version: 1.6.73
+version: 1.6.76
 license: CC-BY-4.0
 author: Christian Rose
 description: HPE ProLiant rack servers with their power supplies and drive carriers.

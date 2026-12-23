@@ -95,11 +95,11 @@ model3d:
     front: assets/Cisco/C9300-48U.front.webp
     rear: assets/Cisco/C9300-48U.rear.webp
     iso: assets/Cisco/C9300-48U.iso.webp
-    model_sha256: c5a06126794a19015afeb9b4f291d8e86d67d94715dfa2bc558364098c794bdd
+    model_sha256: 1d93e87544537d3c2e466be783c89eed8c81feb05716ef723b6e70066eb3806c
     modules:
       Network Module: C9300-NM-8X
-      PS-A: PWR-C1-350WAC-P
-      PS-B: PWR-C1-350WAC-P
+      PS-A: PWR-C1-1100WAC-P
+      PS-B: PWR-C1-1100WAC-P
       FAN 1: FAN-T2
       FAN 2: FAN-T2
       FAN 3: FAN-T2

@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: cisco-industrial-ethernet
 name: Cisco industrial switches
-version: 1.6.73
+version: 1.6.76
 license: CC-BY-4.0
 author: Christian Rose
 description: Cisco Catalyst IE9300 rugged rack switches and IE3100 DIN-rail switches.

@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: access-points
 name: Access points
-version: 1.6.73
+version: 1.6.76
 license: CC-BY-4.0
 author: Christian Rose
 description: Wireless access points - Cisco Catalyst 9100, CW9166 and CW9170, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
