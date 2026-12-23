@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: huawei
 name: Huawei
-version: 1.6.73
+version: 1.6.76
 license: CC-BY-4.0
 author: Christian Rose
 description: Huawei AR6121 router, OptiX RTN 905 2F microwave IDU and N2000H V3 storage appliance with its power supplies and drives.

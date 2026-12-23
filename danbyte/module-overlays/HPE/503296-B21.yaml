@@ -18,7 +18,6 @@ meta:
     - https://support.hpe.com/hpesc/public/docDisplay?docId=c04284448&docLocale=en_US
     - https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
 
-
 comments: 'HP Common Slot hot-plug AC power supply, 100-240 VAC (QuickSpecs p. 19 / 23, specifications p. 44-45); spare 536404-001 (assembly 499249-001) (MSG p. 20). Face from the MSG p. 70 rear figure and product photos: fan in a black housing with a blue hub label, C14 inlet turned vertical with the earth side left in a raised surround (figure; HP text: ''One IEC Power cord''), folding loop handle across the lower fan, release tab, power LED (green = normal, MSG p. 71). Face size, handle reach and the LED / tab positions are estimates.'
 power-ports:
   remove:

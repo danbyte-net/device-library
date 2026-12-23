@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: ubiquiti-unifi-storage
 name: Ubiquiti UniFi storage
-version: 1.6.73
+version: 1.6.76
 license: CC-BY-4.0
 author: Christian Rose
 description: UniFi UNAS Pro 4 network storage with its drive tray.
