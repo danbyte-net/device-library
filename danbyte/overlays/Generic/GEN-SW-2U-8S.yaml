@@ -112,7 +112,7 @@ model3d:
     front: assets/Generic/GEN-SW-2U-8S.front.webp
     rear: assets/Generic/GEN-SW-2U-8S.rear.webp
     iso: assets/Generic/GEN-SW-2U-8S.iso.webp
-    model_sha256: 0411c2ab2901be8589ed3157a9aaca1a3ae0fa2a884931a14bde1314c63cc75b
+    model_sha256: 7be2033cbf7d020dff1acaeb18c2573b643422e60446c626e77f8f56e3d179c9
     modules:
       Slot 1: GEN-SW-NM-8T
       Slot 2: GEN-SW-NM-8T

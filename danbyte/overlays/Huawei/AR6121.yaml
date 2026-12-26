@@ -33,7 +33,7 @@ model3d:
     front: assets/Huawei/AR6121.front.webp
     rear: assets/Huawei/AR6121.rear.webp
     iso: assets/Huawei/AR6121.iso.webp
-    model_sha256: 7e152d4fda447360707ec732250549bcde22644b48f11b2c1ba786dfd63778ad
+    model_sha256: 8757b63199bc68dcb9bec4eb0bed09a9bb0e7b41e636d14379023b4f57a3270d
   leds:
     PWR: {source: device.status}
     SYS: {source: device.status}

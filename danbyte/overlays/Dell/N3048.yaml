@@ -82,7 +82,7 @@ model3d:
     front: assets/Dell/N3048.front.webp
     rear: assets/Dell/N3048.rear.webp
     iso: assets/Dell/N3048.iso.webp
-    model_sha256: 0e3ffb01bd53350cf1e21342054692132ab3768a33433fc25eca5382542f0218
+    model_sha256: 65c1d732c1a5ee7dbfdeeb2922755daa8086276664b9b52fd2ae0e8d15f17f5f
     modules:
       PS-1: 200 W AC power supply (N3000 Series)
       PS-2: 200 W AC power supply (N3000 Series)

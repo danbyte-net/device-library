@@ -60,7 +60,7 @@ model3d:
     front: assets/HPE/AP-303H.front.webp
     rear: assets/HPE/AP-303H.rear.webp
     iso: assets/HPE/AP-303H.iso.webp
-    model_sha256: 342f2a23f857ce9d7e317e9393e5ec69015717a92547196b85f69fe169270b62
+    model_sha256: b426d806a067cd40634b38f78bd3d901002f666395f18debc0a1ff240d8dc14e
   leds:
     STATUS: {source: device.status}
     PSE: {source: none}

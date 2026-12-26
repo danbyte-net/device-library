@@ -51,7 +51,7 @@ model3d:
     front: assets/Dell/S3148.front.webp
     rear: assets/Dell/S3148.rear.webp
     iso: assets/Dell/S3148.iso.webp
-    model_sha256: 1bb996a593ff83f4be4ce784b5cbc27c8c5b550d96631adef9bcaa9213ee0d4e
+    model_sha256: 36ca32de0f28c890c925cf1a926fed55dc33a3d90726b116888873e6ed4457fb
     modules:
       PSU1: 200W AC Power Supply, V-Lock (S3100 Series)
       PSU2: 200W AC Power Supply, V-Lock (S3100 Series)

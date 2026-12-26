@@ -31,7 +31,7 @@ model3d:
     front: assets/Cisco/FPR1140-NGFW-K9.front.webp
     rear: assets/Cisco/FPR1140-NGFW-K9.rear.webp
     iso: assets/Cisco/FPR1140-NGFW-K9.iso.webp
-    model_sha256: f8ab1311450845faaf1207dfe0e3cb5b0cd9420d684021a5f64f08757b000708
+    model_sha256: 0b93500a6118a2c7bc9539f335012ab4e7f4c1eb8b4187dfc2fb662d4d38e792
   leds:
     STATUS: {source: device.status}
     POWER: {source: device.status}

@@ -34,7 +34,7 @@ model3d:
     front: assets/AlliedTelesis/AT-IE220-10GHX.front.webp
     rear: assets/AlliedTelesis/AT-IE220-10GHX.rear.webp
     iso: assets/AlliedTelesis/AT-IE220-10GHX.iso.webp
-    model_sha256: 029d04b8a472249fa375dff8d8fa35522e5185218e52f408019019971ad3c7df
+    model_sha256: d0bf27669144b03ab667f71049f9e1f0471dbe7d203598ff65d4d8d4458169cf
   leds:
     FAULT:
       source: device.status

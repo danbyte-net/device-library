@@ -104,6 +104,17 @@
           ],
           "description": "Where a plug or transceiver seats, [z, y] mm from the opening's centre, z out of the face. Leave out for Danbyte's default by name (an RJ45 plug 1.8 mm behind, a transceiver 0.7 mm behind, a fibre plug at the collar's end 4.5 mm proud, else the face plane)."
         },
+        "outline_mm": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 64,
+          "items": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "description": "The real shape of the opening when it isn't a rectangle: its corners in order as x, y, x, y, ... mm from the opening's centre, y up. Leave out for a rectangle."
+        },
         "leds": {
           "type": "array",
           "maxItems": 32,

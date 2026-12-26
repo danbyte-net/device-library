@@ -63,7 +63,7 @@ model3d:
     front: assets/Cisco/C9500-32C.front.webp
     rear: assets/Cisco/C9500-32C.rear.webp
     iso: assets/Cisco/C9500-32C.iso.webp
-    model_sha256: 9c603393073678e46014e47cd35593a5a8b05caf7aacd0e3d72b748879a1c10a
+    model_sha256: a770c7cb94f2d25733b0a9faccdef3702e6311d93616f0bb2c6e471d51c191f4
     modules:
       PS-0: C9K-PWR-1600WAC-R
       PS-1: C9K-PWR-1600WAC-R

@@ -182,7 +182,7 @@ model3d:
     front: assets/Dell/R760.front.webp
     rear: assets/Dell/R760.rear.webp
     iso: assets/Dell/R760.iso.webp
-    model_sha256: 36e6249846abdd71fcd628d3c05d4036a79f4bcb496a48cab880bae22f421594
+    model_sha256: e13d6d0ab319875b235b0ff2d4cc83b6481605c679cee1b201d51afd96f1f105
     modules:
       PSU-1: DELL-PSU-86MM-2400W
       PSU-2: DELL-PSU-86MM-2400W

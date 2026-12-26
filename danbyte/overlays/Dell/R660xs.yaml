@@ -110,7 +110,7 @@ model3d:
     front: assets/Dell/R660xs.front.webp
     rear: assets/Dell/R660xs.rear.webp
     iso: assets/Dell/R660xs.iso.webp
-    model_sha256: 4cb80b774d57390baa3566becd32ecd0dac90f867af11b0cf811724e6a855825
+    model_sha256: 610c41143db7f5291486a72ed6215895134b56e2e503f1a3c25101ce34a9557e
     modules:
       PSU-1: DELL-PSU-60MM-1400W
       PSU-2: DELL-PSU-60MM-1400W

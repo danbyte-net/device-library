@@ -100,7 +100,7 @@ model3d:
     front: assets/Cisco/C9300-24S.front.webp
     rear: assets/Cisco/C9300-24S.rear.webp
     iso: assets/Cisco/C9300-24S.iso.webp
-    model_sha256: ffafd808a396dcd44151b57098a518b0c3a399cb62477a805ce2d4ca2b08bdbf
+    model_sha256: 1063a686b8b5866f3ddf02a7e18847ee750b568fbcd07100f4c876df76546a2f
     modules:
       Network Module: C9300-NM-8X
       PS-A: PWR-C1-715WAC-P

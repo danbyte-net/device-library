@@ -26,7 +26,7 @@ model3d:
     front: assets/Cisco/C8231-G2.front.webp
     rear: assets/Cisco/C8231-G2.rear.webp
     iso: assets/Cisco/C8231-G2.iso.webp
-    model_sha256: 1e0abc4d706c3d6474b693f2525e7b5f12d3eac008b832f7762ed3219434eb6d
+    model_sha256: f5f8f60c0f5269bfe811c13ff7e140963345703064c554e05cd4ef8ea0dfe3e2
   leds:
     STATUS: {source: device.status}
     POE: {source: none}

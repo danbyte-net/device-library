@@ -21,7 +21,7 @@ model3d:
     front: assets/Dell/0FM487.front.webp
     rear: assets/Dell/0FM487.rear.webp
     iso: assets/Dell/0FM487.iso.webp
-    model_sha256: c1f03a470fcffcef90724bc2bac014e1626f632aed06b3f1ef1f033a1c4613bd
+    model_sha256: b14297f7eb08ed153420d3635b040d99ee4b7154b0d7ac4b4c91072612eba2ad
   leds:
     ACT_{module}-1GbE-0: {source: none}
     ACT_{module}-1GbE-1: {source: none}

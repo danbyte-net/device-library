@@ -85,7 +85,7 @@ model3d:
     front: assets/Dell/R730.front.webp
     rear: assets/Dell/R730.rear.webp
     iso: assets/Dell/R730.iso.webp
-    model_sha256: b2d27a8cec37fe4a63e6614a3d849428c60ab8cbfe71ca9d8a9099c4ef6c5d56
+    model_sha256: 69512f8bae40c89641792cc33e490e742361f402656c07fc583f14c46043e3f2
     modules:
       PSU 1: DELL-PSU-13G-750W
       PSU 2: DELL-PSU-13G-750W

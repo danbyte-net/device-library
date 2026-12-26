@@ -89,7 +89,7 @@ model3d:
     front: assets/Dell/R630.front.webp
     rear: assets/Dell/R630.rear.webp
     iso: assets/Dell/R630.iso.webp
-    model_sha256: dc1dd7bf7332c9191681bd314ef6642721c03ca464344e015ca8f55d7ae27be6
+    model_sha256: 854ee973347ec52f0a9353ad230456717bb9b22241bc5cfe27ae6884079f136f
     modules:
       PSU-1: 750 W AC PSU (86 mm, 13G, PowerEdge R630)
       PSU-2: 750 W AC PSU (86 mm, 13G, PowerEdge R630)

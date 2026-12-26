@@ -104,7 +104,7 @@ model3d:
     front: assets/HPE/ProLiant-DL385-Gen6.front.webp
     rear: assets/HPE/ProLiant-DL385-Gen6.rear.webp
     iso: assets/HPE/ProLiant-DL385-Gen6.iso.webp
-    model_sha256: 91ea28ebe342702f242c8f87f1220e62364e5a3983f6e97be297a32603bddfb5
+    model_sha256: 179a5bd46bd22db1fa149a6dbeea7a5ab881f7e7727ec1c0e5692412a99d0f68
     modules:
       PSU 1: 503296-B21
       PSU 2: 503296-B21

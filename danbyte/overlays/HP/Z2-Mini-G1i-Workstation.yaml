@@ -85,7 +85,7 @@ model3d:
     front: assets/HP/Z2-Mini-G1i-Workstation.front.webp
     rear: assets/HP/Z2-Mini-G1i-Workstation.rear.webp
     iso: assets/HP/Z2-Mini-G1i-Workstation.iso.webp
-    model_sha256: 86e5b53742e62a05e5a812d06e763f7202c689fdb50f8650a4f8f698c553de67
+    model_sha256: 381560cf33185039334d1dfe2deac2d3c2398889cfdea8bfbdd52f8cbbd05056
   leds:
     POWER: {source: device.status}
     LAN_AMBER: {source: none}

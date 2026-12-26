@@ -188,7 +188,7 @@ model3d:
     front: assets/Dell/R7515.front.webp
     rear: assets/Dell/R7515.rear.webp
     iso: assets/Dell/R7515.iso.webp
-    model_sha256: 64c1b4f25026962b2dc4cf249521bde639c808a2eb621f026c07e47ea75e3377
+    model_sha256: 66fa857599dbb30e25103ccf8c4176fdc7c5d550934ea0ad2cf3f85546314d0b
     modules:
       Drive 0: 2.5in SAS/SATA drive, 14G carrier
       Drive 1: 2.5in SAS/SATA drive, 14G carrier

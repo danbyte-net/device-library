@@ -45,6 +45,6 @@ model3d:
     front: assets/Cisco/C9105AXI-E.front.webp
     rear: assets/Cisco/C9105AXI-E.rear.webp
     iso: assets/Cisco/C9105AXI-E.iso.webp
-    model_sha256: 6cceee29e67d52f17190443adcdd9a3b81978238ad3164997b9564406cba28ad
+    model_sha256: eb0cc42eb5b536695487772243f6ee6b46ba70ad130054a92b29ecf411bbd6e7
   leds:
     STATUS: {source: device.status}

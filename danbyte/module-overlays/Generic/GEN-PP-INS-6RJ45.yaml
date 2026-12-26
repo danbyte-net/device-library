@@ -17,4 +17,4 @@ model3d:
     front: assets/Generic/GEN-PP-INS-6RJ45.front.webp
     rear: assets/Generic/GEN-PP-INS-6RJ45.rear.webp
     iso: assets/Generic/GEN-PP-INS-6RJ45.iso.webp
-    model_sha256: 26a8a4135a392827abab23c3faec1e86566e69bb9415ab5cd5ac53d37c36a019
+    model_sha256: b620f10408869d2a6e043a9a5afe0ce5fa216fe0251e3c361ce30fe89c1752b6

@@ -32,4 +32,4 @@ model3d:
     front: assets/Cisco/GLC-TE.front.webp
     rear: assets/Cisco/GLC-TE.rear.webp
     iso: assets/Cisco/GLC-TE.iso.webp
-    model_sha256: a98c121e4dbc893f74b5e7e470a9d798695f9f00400a25a9eaf90a9ca84ee153
+    model_sha256: 97532971657cd412905405a75e404cda0a0668330a0067e3a8cf48ad16c637dc

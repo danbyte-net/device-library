@@ -49,7 +49,7 @@ model3d:
     front: assets/Ubiquiti/USW-Pro-XG-8-PoE.front.webp
     rear: assets/Ubiquiti/USW-Pro-XG-8-PoE.rear.webp
     iso: assets/Ubiquiti/USW-Pro-XG-8-PoE.iso.webp
-    model_sha256: e527ab467f0af77f02fee2889e5d463b0d4643cbf436d69081b79f17e969456b
+    model_sha256: 5c1483470e54eb0e803fff3935f79b91e98452f3acc47569966586db09d2059d
   leds:
     SYSTEM: {source: device.status}
     port:*: {source: interface.oper_status}

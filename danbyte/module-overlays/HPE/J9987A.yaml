@@ -27,7 +27,7 @@ model3d:
     front: assets/HPE/J9987A.front.webp
     rear: assets/HPE/J9987A.rear.webp
     iso: assets/HPE/J9987A.iso.webp
-    model_sha256: 9ec18358b8cc067edb0d804dbfa5d46c90f7a57ac9b437431a8ede46c3d3f5af
+    model_sha256: fd060c1b9f54de0ba477df5e2169906c09414c95190e3016df2b0231f52d2774
   leds:
     port:*: {source: interface.oper_status}
     MODE_1: {source: none}

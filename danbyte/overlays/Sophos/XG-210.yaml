@@ -51,7 +51,7 @@ model3d:
     front: assets/Sophos/XG-210.front.webp
     rear: assets/Sophos/XG-210.rear.webp
     iso: assets/Sophos/XG-210.iso.webp
-    model_sha256: 3d5baf638a0a960a25030eb3d10273b104dd6650aeffbc662d96facff1aaf12f
+    model_sha256: fba27f95b960e1bafdabf4c0da49834ae85d316a45dafcd74812f00c43b6a0ab
   leds:
     INT: {source: device.status}
     EXT: {source: none}
