@@ -41,7 +41,7 @@ model3d:
     front: assets/Cisco/IE-3100-8P2C-E.front.webp
     rear: assets/Cisco/IE-3100-8P2C-E.rear.webp
     iso: assets/Cisco/IE-3100-8P2C-E.iso.webp
-    model_sha256: 41f5d9c1b07258b04358ba9d18686f0256e89060f15ff8e23aed5dc1a69a0ff2
+    model_sha256: cdbaf0564c22ad77ac979c270af18b3b361286aeb8e4bc173110c395da9b1717
   leds:
     SFP_GigabitEthernet1/1: {source: none}
     SFP_GigabitEthernet1/2: {source: none}

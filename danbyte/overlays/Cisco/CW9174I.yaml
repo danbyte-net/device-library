@@ -35,7 +35,7 @@ model3d:
     front: assets/Cisco/CW9174I.front.webp
     rear: assets/Cisco/CW9174I.rear.webp
     iso: assets/Cisco/CW9174I.iso.webp
-    model_sha256: 053ab31d2ffb4f025913f4198f8056d78b069a1d5c4ba36319b7932aa96d7121
+    model_sha256: 7c82014ab8df59f07e06cd17b228307b8da51bcd46d8252b6ef4fd215e404f11
   leds:
     STATUS: {source: device.status}
     port:*: {source: interface.oper_status}

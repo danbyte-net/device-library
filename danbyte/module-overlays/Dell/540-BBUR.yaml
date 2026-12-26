@@ -20,7 +20,7 @@ model3d:
     front: assets/Dell/540-BBUR.front.webp
     rear: assets/Dell/540-BBUR.rear.webp
     iso: assets/Dell/540-BBUR.iso.webp
-    model_sha256: 3bd6816904986ae0ed1b25e72cb53a7605102cefd60c41c0716894729c2799cb
+    model_sha256: eb236f0fb7656696e4449c071d02c0d7304a7c4ffe7cc9cf08cb19ac1509debe
   leds:
     ACT_{module}-10GbE-1: {source: none}
     ACT_{module}-10GbE-2: {source: none}

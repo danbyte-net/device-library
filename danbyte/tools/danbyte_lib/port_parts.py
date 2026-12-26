@@ -32,8 +32,8 @@ HEADER = ("Port parts: one model per kind of port, placed by Danbyte's generated
           "port of the types a part lists. Updated by `danbyte-lib split-pack` from a pack's "
           "port-parts/; the pack that ships them names them in port_parts:.")
 #: The order a part's fields are written in.
-FIELDS = ("name", "file", "opening_mm", "depth_mm", "pitch_mm", "seat_mm", "leds", "port_types",
-          "comments", "sha256")
+FIELDS = ("name", "file", "opening_mm", "depth_mm", "pitch_mm", "seat_mm", "outline_mm",
+          "leds", "port_types", "comments", "sha256")
 
 
 class PortPartError(ValueError):
@@ -117,6 +117,8 @@ def problems(doc: dict, base: Path) -> tuple[list[str], list[str]]:
                                 f"Danbyte gives such ports {min(name, claimed[t])}")
             else:
                 claimed[str(t)] = name
+        if len(p.get("outline_mm") or []) % 2:
+            errors.append(f"{name}: outline_mm needs an x and a y for every corner")
         op, pitch = p.get("opening_mm"), p.get("pitch_mm")
         if isinstance(op, list) and isinstance(pitch, list) and len(op) == len(pitch) == 2:
             for axis, a, b in (("x", pitch[0], op[0]), ("y", pitch[1], op[1])):

@@ -17,4 +17,4 @@ model3d:
     front: assets/Generic/GEN-KS-RJ45.front.webp
     rear: assets/Generic/GEN-KS-RJ45.rear.webp
     iso: assets/Generic/GEN-KS-RJ45.iso.webp
-    model_sha256: 4eea292511acecf01373b14a54c0747f2a52107eae35e9e43918b1855514cf3b
+    model_sha256: 94f816d815b694cfc4293ebc7e9ae1a09ca7badc2af3351cbf4f9ef5ce5aad26

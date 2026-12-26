@@ -35,6 +35,6 @@ model3d:
     front: assets/Cisco/CW9176I.front.webp
     rear: assets/Cisco/CW9176I.rear.webp
     iso: assets/Cisco/CW9176I.iso.webp
-    model_sha256: f41a2f84f503e13f6f26b3cbbe09b294eaca3ef129150c459a74cbea5b92051d
+    model_sha256: 0580b7ddb022f18207ebe14504d926b605bc8e4eb4f9d3bc64c0980ed6a4e601
   leds:
     STATUS: {source: device.status}

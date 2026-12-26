@@ -185,7 +185,7 @@ model3d:
     front: assets/Dell/R750.front.webp
     rear: assets/Dell/R750.rear.webp
     iso: assets/Dell/R750.iso.webp
-    model_sha256: 18944ccbb9b851fcd0d350bafb0dbb17cd66f69ea4433b0d43d0e8a23d01303f
+    model_sha256: 0d9e40afd2edce5df461d899794aaf1752d10c01280cc01e953045d53e43d7c9
     modules:
       PSU-1: DELL-PSU-86MM-2400W
       PSU-2: DELL-PSU-86MM-2400W

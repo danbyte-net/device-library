@@ -52,6 +52,7 @@ Type: list of number
 | `depth_mm` | number (0.1–200) | yes | How far it runs behind the face, mm. |
 | `pitch_mm` | [pair](#pair) | yes | Centre to centre when ganged, [x, y] mm; not smaller than the opening. |
 | `seat_mm` | [pair](#pair) |  | Where a plug or transceiver seats, [z, y] mm from the opening's centre, z out of the face. Leave out for Danbyte's default by name (an RJ45 plug 1.8 mm behind, a transceiver 0.7 mm behind, a fibre plug at the collar's end 4.5 mm proud, else the face plane). |
+| `outline_mm` | list of number (-100–100) |  | The real shape of the opening when it isn't a rectangle: its corners in order as x, y, x, y, ... mm from the opening's centre, y up. Leave out for a rectangle. |
 | `leds` | list of string |  | Its `led:` nodes. |
 | `port_types` | list of string (pattern) |  | The NetBox port types (interface, console, power, front and rear port) it is placed at. Empty: imported but placed nowhere (an empty keystone opening). |
 | `comments` | string |  | What the part is and how it is ganged. |

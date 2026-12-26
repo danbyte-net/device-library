@@ -21,7 +21,7 @@ model3d:
     front: assets/Dell/DELL-RNDC-R630-4X1G.front.webp
     rear: assets/Dell/DELL-RNDC-R630-4X1G.rear.webp
     iso: assets/Dell/DELL-RNDC-R630-4X1G.iso.webp
-    model_sha256: b02ad309ccea106c23839abb18f7f74b92d81fd68d319a30d9148d031e353c2e
+    model_sha256: 49cb390fe33ec69ae3313fec9715af10be07a9d7b1bdb93f6211b99d0b9f17a3
   leds:
     ACT_{module}-1: {source: none}
     ACT_{module}-2: {source: none}

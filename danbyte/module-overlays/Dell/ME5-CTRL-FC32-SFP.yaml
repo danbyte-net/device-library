@@ -39,4 +39,4 @@ model3d:
     front: assets/Dell/ME5-CTRL-FC32-SFP.front.webp
     rear: assets/Dell/ME5-CTRL-FC32-SFP.rear.webp
     iso: assets/Dell/ME5-CTRL-FC32-SFP.iso.webp
-    model_sha256: 3bda601d6504aa1dfc267041ca2afd061b11d05a5b1c717baa3418791792efbe
+    model_sha256: ead13d629c3106790dd5e4125da69284bdf0990cb37f976a3fcb115ff5030ac8

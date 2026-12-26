@@ -72,7 +72,7 @@ model3d:
     front: assets/Dell/R350.front.webp
     rear: assets/Dell/R350.rear.webp
     iso: assets/Dell/R350.iso.webp
-    model_sha256: 2aad14caae5bac32f2e9bb192f5cd84e7e35dd61735e53552fd0a6510d641f58
+    model_sha256: c7f2fe8fe58431e8cbcafa4960f96a7e15efb8917a2ab2aaea1ec5ec8f3772b3
     modules:
       PSU-1: DELL-PSU-R350-600W
       PSU-2: DELL-PSU-R350-600W

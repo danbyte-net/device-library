@@ -11,6 +11,31 @@ parts:
     port_types: [1000base-t, 100base-tx, 10gbase-t, 2.5gbase-t, 5gbase-t, 8p8c, 8p6c]
     comments: 'Switch RJ45 jack (8P8C) with its one-piece chrome shield (flat shield front) and the latch notch up, rim on the face plane. Gang at pitch_mm: a second (lower) row is the same part turned 180 deg about the face normal (glTF Z), latch down. The jack carries no LEDs (port LEDs sit in the bezel above or below the bank). A dark closed cup behind the shield keeps the opening from being see-through. The plug''s mating anchor of the published jacks lies 1.8 mm behind the face and 0.09 mm above this origin (RJ45-PLUG seated there touches only the contact springs).'
     sha256: e47b4b289b78808e384ee171e3826621a6362688890d45033dea47ff2884c8fb
+    outline_mm:
+      - -5.85
+      - -3.65
+      - 5.85
+      - -3.65
+      - 5.85
+      - 3.15
+      - 2.4
+      - 3.15
+      - 2.4
+      - 3.75
+      - 2
+      - 3.75
+      - 2
+      - 4.7
+      - -2
+      - 4.7
+      - -2
+      - 3.75
+      - -2.4
+      - 3.75
+      - -2.4
+      - 3.15
+      - -5.85
+      - 3.15
   - name: console-rj45
     file: port-parts/console-rj45.glb
     opening_mm: [14.1, 13.7]
@@ -20,6 +45,31 @@ parts:
     port_types: [rj-45]
     comments: 'RJ45 console port: the same switch RJ45 jack as rj45 (shield, latch notch up), its own file for console-port types.'
     sha256: eca9f31ec94f00000777adbdfc8619baa03679da6af0e7980fd9e8b1d219a7ae
+    outline_mm:
+      - -5.85
+      - -3.65
+      - 5.85
+      - -3.65
+      - 5.85
+      - 3.15
+      - 2.4
+      - 3.15
+      - 2.4
+      - 3.75
+      - 2
+      - 3.75
+      - 2
+      - 4.7
+      - -2
+      - 4.7
+      - -2
+      - 3.75
+      - -2.4
+      - 3.75
+      - -2.4
+      - 3.15
+      - -5.85
+      - 3.15
   - name: sfp
     file: port-parts/sfp.glb
     opening_mm: [14.15, 9.5]

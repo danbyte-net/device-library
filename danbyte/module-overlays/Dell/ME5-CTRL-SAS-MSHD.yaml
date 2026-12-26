@@ -43,4 +43,4 @@ model3d:
     front: assets/Dell/ME5-CTRL-SAS-MSHD.front.webp
     rear: assets/Dell/ME5-CTRL-SAS-MSHD.rear.webp
     iso: assets/Dell/ME5-CTRL-SAS-MSHD.iso.webp
-    model_sha256: 09a2c686dd3f0acdfba917571bcdf2bb6dc6d0abffb0ae3d6a77aba64ab35528
+    model_sha256: 2a6ef794041269ef4f41c2f295bf5e858000effcb1e69f00acde791017bea5dc

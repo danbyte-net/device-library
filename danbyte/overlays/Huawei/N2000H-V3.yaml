@@ -131,7 +131,7 @@ model3d:
     front: assets/Huawei/N2000H-V3.front.webp
     rear: assets/Huawei/N2000H-V3.rear.webp
     iso: assets/Huawei/N2000H-V3.iso.webp
-    model_sha256: 34964bbca684d5c5bba00ec7bd318480ffd2ab0fc88c47840c2ce2f301d9c987
+    model_sha256: 3740edae1f7ea3d8dc1d567564caa11907fa00d1fed7a714187fd04681d3c4c2
     modules:
       PSU 1: 750W AC Platinum hot-swap power supply, Huawei N2000H V3
       PSU 2: 750W AC Platinum hot-swap power supply, Huawei N2000H V3

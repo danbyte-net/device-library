@@ -299,6 +299,8 @@ rules:
     pack: cisco-catalyst-9300
   - match: "device/Cisco/C83*"
     pack: cisco-catalyst-8300
+  - match: "module/Cisco/C8300-FAN-*"
+    pack: cisco-catalyst-8300
   - match: "device/Cisco/WS-C3650-*"
     pack: cisco-catalyst-3650
   - match: "module/Cisco/PWR-C2-*"

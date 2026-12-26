@@ -20,6 +20,12 @@ meta:
     - https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Palo%20Alto%20Networks/PA-1420.yaml
 
+drop:
+  - key: front_image
+    why: the pack brings its own pictures of the model
+  - key: rear_image
+    why: the pack brings its own pictures of the model
+
 # weight (HW ref Physical Specifications: firewall weight 14 lbs (6.35 kg); data sheet 15.5 lb); upstream had 7
 weight: 6.35
 console-ports:
@@ -44,7 +50,7 @@ model3d:
     front: assets/PaloAlto/PA-1420.front.webp
     rear: assets/PaloAlto/PA-1420.rear.webp
     iso: assets/PaloAlto/PA-1420.iso.webp
-    model_sha256: a577f92ea6d480940674225bf3f5907889b276d0b06aa4ff3776682c10acfc72
+    model_sha256: 0ca9d0ce4d196570d5b02ccb1f36421139aeb1c4795a6f895adc6a8151a6c7b0
     modules: {PS2: 450W AC Power Supply (PA-3400 / PA-1400 Series)}
   leds:
     SERVICE: {source: device.locate}

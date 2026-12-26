@@ -40,7 +40,7 @@ model3d:
     front: assets/Huawei/OptiX-RTN-905-2F.front.webp
     rear: assets/Huawei/OptiX-RTN-905-2F.rear.webp
     iso: assets/Huawei/OptiX-RTN-905-2F.iso.webp
-    model_sha256: 115a3de2dd6e4d8c2c80061a6498ac7828e9b62e141958c0972b47b7ab9d1e66
+    model_sha256: c3c7553b87af6157693e4655315a629da4696e64b980f1d1a782501d42612c8c
   leds:
     STAT: {source: device.status}
     SRV: {source: none}

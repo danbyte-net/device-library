@@ -54,7 +54,7 @@ model3d:
     front: assets/Cisco/IE-9310-16P8S4X-E.front.webp
     rear: assets/Cisco/IE-9310-16P8S4X-E.rear.webp
     iso: assets/Cisco/IE-9310-16P8S4X-E.iso.webp
-    model_sha256: a32379819e5b905c435c0b6b3e1de49a55e04651fffe59f58b728b78caf7eeab
+    model_sha256: 2bfb500e2a4ba61b93e156c7427b44ccb8494c82e53c7a60da7e1120f81fc360
   leds:
     SYS: {source: device.status}
     PSU1: {source: none}

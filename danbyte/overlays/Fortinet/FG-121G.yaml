@@ -29,7 +29,7 @@ model3d:
     front: assets/Fortinet/FG-121G.front.webp
     rear: assets/Fortinet/FG-121G.rear.webp
     iso: assets/Fortinet/FG-121G.iso.webp
-    model_sha256: dd9bcbe6076f77accb294a09c2e71a6d790f05174efc1123739925c08c53fcf9
+    model_sha256: 133c6469929188e99547872f1f80a1ce12173a63d819b4cef0e4530a60c7a923
   leds:
     STATUS: {source: device.status}
     ALARM: {source: none}

@@ -216,7 +216,7 @@ model3d:
     front: assets/Dell/R940.front.webp
     rear: assets/Dell/R940.rear.webp
     iso: assets/Dell/R940.iso.webp
-    model_sha256: 0fd651e189f82fdbabf8057c1d7ae6745a1d16ceed0180ad13a56442685e1701
+    model_sha256: 1844ee09fac29dfd87c78f96987a9cef019dc9c737412b40701833ef6ce178fb
     modules:
       Drive 0: 2.5in SAS/SATA drive, 14G carrier
       Drive 1: 2.5in SAS/SATA drive, 14G carrier

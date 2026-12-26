@@ -43,4 +43,4 @@ model3d:
     front: assets/Dell/ME5-CTRL-ISCSI-10GBT.front.webp
     rear: assets/Dell/ME5-CTRL-ISCSI-10GBT.rear.webp
     iso: assets/Dell/ME5-CTRL-ISCSI-10GBT.iso.webp
-    model_sha256: 7b815eb8b6162f57927d13b4f7fdd02a941827d2e3a392ee72c9dff2407bd658
+    model_sha256: 2dde31aab40ab47d29e42e144f36c39f143f7503214fc7f2182925915b9a8b88
