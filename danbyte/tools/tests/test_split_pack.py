@@ -228,3 +228,33 @@ def test_din_aux_and_dell_stacking_stay_out_of_the_netbox_base(tmp_path):
     assert merged["din_profiles"] == ["ts35"] and merged["aux-ports"] == [{"name": "Alarm", "type": "other"}]
     results = Validator(repo, assets=False).run()
     assert all(r.ok for r in results), [(r.rel, r.errors) for r in results if not r.ok]
+
+
+def _module_pack(tmp_path, model):
+    pack = tmp_path / "pack"
+    write(pack / "pack.yaml", "id: demo\nversion: '1'\ntypes:\n  module: [Acme/PWR-1]\n")
+    write(pack / "module-types/Acme/PWR-1.yaml",
+          f"---\nmanufacturer: Acme\nmodel: {model}\npart_number: PWR-1\n")
+    return pack
+
+
+def test_module_type_found_by_maker_and_model(tmp_path):
+    """Upstream names the file after the model, the pack after the part number."""
+    repo = Repo(tmp_repo(tmp_path / "repo"))
+    write(repo.root / "module-types/Acme/X1-PWR-1.yaml",
+          "---\nmanufacturer: Acme\nmodel: X1-PWR-1\npart_number: PWR-1\n")
+    split_pack(repo, _module_pack(tmp_path, "X1-PWR-1"))
+    overlay = m.load_file(repo.danbyte / "module-overlays/Acme/PWR-1.yaml")
+    assert overlay["upstream"] == "module-types/Acme/X1-PWR-1.yaml"
+    assert not (repo.danbyte / "types-new/module-types/Acme/PWR-1.yaml").exists()
+
+
+def test_module_type_keeps_the_base_the_library_has(tmp_path):
+    repo = Repo(tmp_repo(tmp_path / "repo"))
+    write(repo.root / "module-types/Acme/X1-PWR-1.yaml",
+          "---\nmanufacturer: Acme\nmodel: X1-PWR-1\npart_number: PWR-1\n")
+    base = "types-new/module-types/Acme/PWR-1.yaml"
+    write(repo.danbyte / base, "---\nmanufacturer: Acme\nmodel: X1-PWR-1\npart_number: PWR-1\n")
+    split_pack(repo, _module_pack(tmp_path, "X1-PWR-1"))
+    overlay = m.load_file(repo.danbyte / "module-overlays/Acme/PWR-1.yaml")
+    assert overlay["upstream"] == f"danbyte/{base}"

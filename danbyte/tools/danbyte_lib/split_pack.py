@@ -351,6 +351,43 @@ def _upstream_by_slug(repo: Repo, sub: str, doc: dict) -> str | None:
     return _SLUGS[key].get(slug)
 
 
+def _base_name(kind: str, src: Path, doc: dict) -> str:
+    """The file name of a type's base in ``types-new``. A module type is named
+    as the upstream library names it: its part number, else its model as a
+    slug."""
+    if kind != "module":
+        return src.name
+    pn = str(doc.get("part_number") or "").strip()
+    return (pn if pn and "/" not in pn
+            else module_slug(str(doc.get("model") or src.stem))) + src.suffix
+
+
+_MODELS: dict[str, dict[tuple[str, str], str]] = {}
+
+
+def _upstream_by_model(repo: Repo, doc: dict) -> str | None:
+    """The upstream file of a module type with this one's maker and model,
+    else None. Module types have no slug, and upstream names a file after the
+    model where a pack uses the part number."""
+    maker, model = (str(doc.get(k) or "").strip() for k in ("manufacturer", "model"))
+    if not maker or not model:
+        return None
+    key = str(repo.root)
+    if key not in _MODELS:
+        index = {}
+        for f in sorted((repo.root / "module-types").glob("*/*.y*ml")):
+            got = {}
+            for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+                k, sep, v = line.partition(":")
+                if sep and k in ("manufacturer", "model"):
+                    got[k] = v.strip().strip("'\"")
+                if len(got) == 2:
+                    index.setdefault((got["manufacturer"], got["model"]), f.relative_to(repo.root).as_posix())
+                    break
+        _MODELS[key] = index
+    return _MODELS[key].get((maker, model))
+
+
 def port_mappings(doc: dict) -> dict:
     """Front ports in the upstream library's current form: a front port
     carries ``positions``, and its link to a rear port is a ``port-mappings``
@@ -506,16 +543,15 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
             if not (repo.root / up_rel).is_file():
                 # Upstream may file the same type under another name
                 # (`HPE/5406R-zl2.yaml` for J9850A): the slug decides.
-                up_rel = _upstream_by_slug(repo, sub, doc) or up_rel
+                # A module type has no slug: its maker and model decide, unless
+                # the library already keeps its own base for it.
+                if kind != "module":
+                    up_rel = _upstream_by_slug(repo, sub, doc) or up_rel
+                elif not (dan / "types-new" / sub / vendor / _base_name(kind, src, doc)).is_file():
+                    up_rel = _upstream_by_model(repo, doc) or up_rel
             comments = []
             if not (repo.root / up_rel).is_file():
-                # Named as the upstream library names a module type's file:
-                # its part number, else its model as a slug.
-                base_name = src.name
-                if kind == "module":
-                    pn = str(doc.get("part_number") or "").strip()
-                    base_name = (pn if pn and "/" not in pn
-                                 else module_slug(str(doc.get("model") or src.stem))) + src.suffix
+                base_name = _base_name(kind, src, doc)
                 base_rel = f"danbyte/types-new/{sub}/{vendor}/{base_name}"
                 base = unpowered(port_mappings(netbox_port_types(m.strip_danbyte(doc))), kind)
                 base_text = "---\n" + yamlio.dump(base, flow=False, spacing=False)

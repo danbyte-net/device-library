@@ -28,7 +28,7 @@ model3d:
     front: assets/Siemens/6GK5005-0BA00-1AB2.front.webp
     rear: assets/Siemens/6GK5005-0BA00-1AB2.rear.webp
     iso: assets/Siemens/6GK5005-0BA00-1AB2.iso.webp
-    model_sha256: 7861da5c3207a5bb9411688fb9598ca6e11185bb4f7630cfe76fed403c713d34
+    model_sha256: 1d59273e0110067f6cdb43a2be06f01b7ab2495172c20d094a94390efbcc8c4d
   leds:
     L: {source: device.status}
     port:*: {source: interface.oper_status}

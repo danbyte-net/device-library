@@ -43,7 +43,7 @@ model3d:
     front: assets/Siemens/6GK5632-2GS00-2AC2.front.webp
     rear: assets/Siemens/6GK5632-2GS00-2AC2.rear.webp
     iso: assets/Siemens/6GK5632-2GS00-2AC2.iso.webp
-    model_sha256: 5f518ffac2b497ebfa5df59e2e3dd222d4445c7fc4a16ac7b5f61bb6bb7c83fb
+    model_sha256: bc50fe912f37359ff028b5d5d4d3669e7f3da70033477c8e9bae9ea127493a9a
   leds:
     F: {source: none}
     RM: {source: none}
