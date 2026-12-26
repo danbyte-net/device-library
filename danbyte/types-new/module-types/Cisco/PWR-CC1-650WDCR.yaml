@@ -1,0 +1,9 @@
+---
+manufacturer: Cisco
+model: C8300-PWR-CC1-650WDCR
+part_number: PWR-CC1-650WDCR
+comments: 650 W DC, -40 to -72 VDC, 18-10 A, reverse airflow (NEBS) / [Cisco Catalyst 8300 Series Edge Platforms Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html)
+power-ports:
+  - name: PSU{module}
+    type: dc-terminal
+    maximum_draw: 650

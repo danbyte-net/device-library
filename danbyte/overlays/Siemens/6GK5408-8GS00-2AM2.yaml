@@ -39,7 +39,7 @@ model3d:
     front: assets/Siemens/6GK5408-8GS00-2AM2.front.webp
     rear: assets/Siemens/6GK5408-8GS00-2AM2.rear.webp
     iso: assets/Siemens/6GK5408-8GS00-2AM2.iso.webp
-    model_sha256: 36c26d07136c91ddbbdfabef199102f423701436046ce85610c246e01139327a
+    model_sha256: 2289a7be23bf4d18d577912afbc1f99ae7d52cc788d067dac0667f9d53e7a884
   leds:
     F: {source: none}
     RM: {source: none}

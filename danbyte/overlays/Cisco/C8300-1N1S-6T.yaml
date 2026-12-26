@@ -54,6 +54,7 @@ model3d:
     front: assets/Cisco/C8300-1N1S-6T.front.webp
     rear: assets/Cisco/C8300-1N1S-6T.rear.webp
     iso: assets/Cisco/C8300-1N1S-6T.iso.webp
+    modules: {PSU0: PWR-CC1-250WAC, PSU1: PWR-CC1-250WAC}
     model_sha256: 9dea8a85a8e4cce468e5c0bcd7957decfdda2e6ad6264a2bfc47d2293ec5649f
   leds:
     STATUS: {source: device.status}

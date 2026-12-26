@@ -34,7 +34,7 @@ model3d:
     front: assets/Siemens/6GK5324-8TS00-2AC2.front.webp
     rear: assets/Siemens/6GK5324-8TS00-2AC2.rear.webp
     iso: assets/Siemens/6GK5324-8TS00-2AC2.iso.webp
-    model_sha256: 123c86aebad7765b6ce4758c836e32fe8fa28e15cca1ce58b4ce63af1466404c
+    model_sha256: 12240fc99aac60b44726bb3976af64ff6ac129599c8ec115186f4ac756199f18
   leds:
     F: {source: none}
     RM: {source: none}
