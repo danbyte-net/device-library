@@ -2,6 +2,8 @@
 import io
 import zipfile
 
+import pytest
+
 from danbyte_lib.split_pack import port_mappings, unpowered
 from danbyte_lib import build_pack
 from danbyte_lib import merge as m
