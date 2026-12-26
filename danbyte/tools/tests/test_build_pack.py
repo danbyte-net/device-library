@@ -103,12 +103,24 @@ def test_a_bundle_is_its_packs_in_one_zip():
     assert facts["version"] == m.load_file(PACK_FIXTURE / "pack.yaml")["version"]
 
 
+#: Large, and only for industrial sites: not in the starter library.
+NOT_IN_STARTER = {"siemens-industrial"}
+
+
+def test_a_zip_danbyte_would_refuse_is_not_built(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_pack, "MAX_ZIP_BYTES", 1000)
+    for make, pid in ((build_pack.build, "port-parts"), (build_pack.build_bundle, "cisco-catalyst")):
+        with pytest.raises(build_pack.PackBuildError, match="Danbyte takes at most"):
+            make(repo, pid, tmp_path)
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_bundles_build_deterministically_and_cover_the_library(tmp_path):
     a = build_pack.build_bundle(repo, "danbyte-starter", tmp_path / "a")
     b = build_pack.build_bundle(repo, "danbyte-starter", tmp_path / "b")
     assert a["sha256"] == b["sha256"]
     packs = sorted(p.parent.name for p in (REPO / "danbyte/packs").glob("*/pack.yaml"))
-    assert sorted(a["includes"]) == packs
+    assert sorted(a["includes"]) == [p for p in packs if p not in NOT_IN_STARTER]
 
 
 def test_every_bundle_is_valid():

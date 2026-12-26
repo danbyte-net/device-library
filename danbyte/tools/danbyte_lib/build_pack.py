@@ -158,12 +158,25 @@ def zip_bytes(files: dict[str, bytes], top: str) -> bytes:
     return buf.getvalue()
 
 
+#: The largest zip Danbyte takes unless its server says otherwise
+#: (MODEL_PACK_MAX_BYTES). A larger one installs nowhere.
+MAX_ZIP_BYTES = 200 * 1024 * 1024
+
+
+def check_size(name: str, size: int) -> None:
+    if size > MAX_ZIP_BYTES:
+        raise PackBuildError([
+            f"{name}.zip is {size / 1024 / 1024:.0f} MB. Danbyte takes at most "
+            f"{MAX_ZIP_BYTES // 1024 // 1024} MB: leave a pack out, or make the files smaller."])
+
+
 def build(repo: Repo, pack_id: str, out: Path) -> dict:
     """Write ``<id>-<version>.zip`` into ``out``. Answers
     ``{id, name, version, license, author, counts, file, size, sha256, files}``."""
     files, facts = pack_files(repo, pack_id)
     name = f"{facts['id']}-{facts['version'] or '0'}"
     blob = zip_bytes(files, name)
+    check_size(name, len(blob))
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{name}.zip"
@@ -229,6 +242,7 @@ def build_bundle(repo: Repo, bundle_id: str, out: Path) -> dict:
     files, facts = bundle_files(repo, bundle_id)
     name = f"{bundle_id}-{facts['version']}"
     blob = zip_bytes(files, name)
+    check_size(name, len(blob))
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{name}.zip"
