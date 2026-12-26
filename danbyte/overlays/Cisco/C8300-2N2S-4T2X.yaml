@@ -53,7 +53,7 @@ model3d:
     rear: assets/Cisco/C8300-2N2S-4T2X.rear.webp
     iso: assets/Cisco/C8300-2N2S-4T2X.iso.webp
     modules: {Fan Tray: C8300-FAN-2R}
-    model_sha256: d955d7c3337ac0b4aafc0f11405d3de2c0ca569d65d971efbd716c79cdfc2a48
+    model_sha256: 9ed45230f1ad7b8e103339a086dad53cc5607a58df04ea5147e694e60823a8b5
   leds:
     STATUS: {source: device.status}
     PWR: {source: device.status}
