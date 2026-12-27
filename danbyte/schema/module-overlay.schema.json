@@ -36,6 +36,12 @@
     "model3d": {
       "$ref": "common.schema.json#/$defs/model3d"
     },
+    "bay_width": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16,
+      "description": "How many bays the module fills, counting its own. It covers the next bays of the same series, by name: in `SM 1`, a width of 2 also covers `SM 2`. Leave it out for a module that fills one bay, and set it only when the maker's datasheet says so."
+    },
     "part_number": {
       "type": "string",
       "maxLength": 50,
