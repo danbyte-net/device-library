@@ -623,7 +623,7 @@ One view of a device's 3D model with parts that move (export spec §15). Either 
 | `name` | string | yes | The text on the button: short, in plain words. |
 | `camera` | one of `front`, `rear`, `top`, `left`, `right`, `front-high`, `rear-high` |  | Where the camera stands; left and right as seen from the front. Without it the model needs an empty `view:<id>`. |
 | `look_at` | string (pattern) |  | The part the camera looks at. Left out: the whole device. |
-| `pull_out_mm` | number (…–2000) |  | How far the device comes out of a rack. Stored and not used yet. |
+| `pull_out_mm` | number (1–2000) |  | How far the device comes out of a rack. Stored and not used yet. |
 | `needs` | one of `inside` |  | `inside`: the view needs `model3d.inside`. Not offered yet. |
 | `move` | list of [viewMove](#viewmove) |  | The parts that move. |
 | `play` | string |  | The name of an animation in the model. Its first frame is the closed device; it lasts 0.3 to 3 seconds. |

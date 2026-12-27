@@ -221,6 +221,8 @@ def test_a_view_with_a_part_that_moves(tmp_path):
     (("      camera: top\n", ""), "needs a camera, or an empty view:lid"),
     (("slide: 250", "slide: 0"), "views/0/move/0/slide"),
     (("slide: 250", "slide: 250, turn: 3"), "views/0/move/0"),
+    (("then: hide}", "then: hide}, {part: Lid, hide: true}"), "part:Lid is in move twice"),
+    (("id: lid", "id: -lid"), "views/0/id"),
     (("camera: top", "camera: below"), "views/0/camera"),
     (("camera: top", "zoom: 2"), "zoom"),
     (("camera: top", "needs: inside"), "needs model3d.inside"),

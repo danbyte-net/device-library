@@ -266,6 +266,8 @@ class Validator:
             for name in dict.fromkeys([*names, look]):
                 if name and name not in known:
                     r.errors.append(f"{at}: the model has no part:{name}")
+            for name in sorted({n for n in names if names.count(n) > 1}):
+                r.errors.append(f"{at}: part:{name} is in move twice")
             for m in moves:
                 if ("turn" in m or "slide" in m) and m.get("part") in known - axes:
                     r.errors.append(f"{at}: part:{m['part']} has no axis empty")

@@ -1398,7 +1398,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z0-9-]{1,40}$",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
           "description": "The view in the page's address. Unique in the type."
         },
         "name": {
@@ -1426,7 +1426,7 @@
         },
         "pull_out_mm": {
           "type": "number",
-          "exclusiveMinimum": 0,
+          "minimum": 1,
           "maximum": 2000,
           "description": "How far the device comes out of a rack. Stored and not used yet."
         },
