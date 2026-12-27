@@ -1,0 +1,8 @@
+---
+manufacturer: Cisco
+model: C-SM-NIM-ADPT
+part_number: C-SM-NIM-ADPT
+description: Single-wide 2x NIM carrier module in SM-X form factor
+weight: 500
+weight_unit: g
+comments: '[Cisco Catalyst 8000 Gigabit Ethernet WAN Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-gigabit-ethernet-wan-modules-ds.html)'

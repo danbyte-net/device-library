@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Cisco/C-SM-16P4M2X.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [network, access, poe]
+  family: Catalyst 8300
+  summary: Switch module with 16 x 1G and 4 x 2.5G PoE RJ45 and two 10G SFP+ ports for the SM slot of the Catalyst 8300 routers.
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 8000 SM-Based Switching Modules Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-sm-switch-module-ds.html
+    - kind: install-guide
+      title: Installing the Cisco C-SM-16P4M2X or C-SM-40P8M2X EtherSwitch Service Module
+      url: https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_HIG/CSMX16P4M2X-CSMX40P8M2X-book1.html
+    - kind: datasheet
+      title: Cisco Catalyst 8300 Series Edge Platforms Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html
+
+model3d:
+  file: assets/Cisco/C-SM-16P4M2X.glb
+  far: assets/Cisco/C-SM-16P4M2X.far.glb
+  renders:
+    front: assets/Cisco/C-SM-16P4M2X.front.webp
+    rear: assets/Cisco/C-SM-16P4M2X.rear.webp
+    iso: assets/Cisco/C-SM-16P4M2X.iso.webp
+    model_sha256: b1b260e77ac31835c2b80b70d6c04ec4a80161c96ac43cdcab370a25a94dcba4
+  leds:
+    EN: {source: module.status}
+    port:*: {source: interface.oper_status}

@@ -25,7 +25,7 @@ packs:
     requires: [generic-connectors]
   cisco-8200:
     name: Cisco Catalyst 8200
-    description: Catalyst 8200 and 8200 uCPE edge routers.
+    description: Catalyst 8200 and 8200 uCPE edge routers with their network and cellular modules.
     requires: [generic-connectors]
   cisco-catalyst-9800:
     name: Cisco Catalyst 9800
@@ -37,7 +37,7 @@ packs:
     requires: [generic-connectors]
   cisco-catalyst-8300:
     name: Cisco Catalyst 8300
-    description: Catalyst 8300 edge routers.
+    description: Catalyst 8300 edge routers with their network, service and cellular modules, power supplies and fans.
     requires: [generic-connectors]
   cisco-isr-g2:
     name: Cisco ISR G2
@@ -303,6 +303,29 @@ rules:
     pack: cisco-catalyst-8300
   - match: "module/Cisco/PWR-CC1-*"
     pack: cisco-catalyst-8300
+  - match: "module/Cisco/C-[NS]*M-*"
+    pack: cisco-catalyst-8300
+  # Cards that fit the C8300 and the C8200 routers: both packs carry them.
+  - match: "module/Cisco/C-NIM-1M"
+    pack: [cisco-catalyst-8300, cisco-8200]
+  - match: "module/Cisco/C-NIM-2T"
+    pack: [cisco-catalyst-8300, cisco-8200]
+  - match: "module/Cisco/C-NIM-8T"
+    pack: [cisco-catalyst-8300, cisco-8200]
+  - match: "module/Cisco/C-NIM-8M"
+    pack: [cisco-catalyst-8300, cisco-8200]
+  - match: "module/Cisco/P-LTEAP18-GL"
+    pack: [cisco-catalyst-8300, cisco-8200]
+    why:
+      "interfaces/Cellular0": "named with the slot, as the router reports it: Cellular0/<slot>/0"
+  - match: "module/Cisco/P-5GS6-GL"
+    pack: [cisco-catalyst-8300, cisco-8200]
+    why:
+      "interfaces/Cellular0": "named with the slot, as the router reports it: Cellular0/<slot>/0"
+  - match: "module/Cisco/C-SM-40P8M2X"
+    why:
+      "interfaces/*Ethernet1/0/*": "named with the SM slot, as in Cisco's configuration guide: <slot>/0/<port>"
+      "interfaces/*Ethernet{module}/0/*": "named with the SM slot, as in Cisco's configuration guide: <slot>/0/<port>"
   - match: "device/Cisco/WS-C3650-*"
     pack: cisco-catalyst-3650
   - match: "module/Cisco/PWR-C2-*"

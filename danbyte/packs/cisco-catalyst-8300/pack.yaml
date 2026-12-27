@@ -2,18 +2,29 @@
 format: danbyte-library/v1
 id: cisco-catalyst-8300
 name: Cisco Catalyst 8300
-version: 1.6.80
+version: 1.6.83
 license: CC-BY-4.0
 author: Christian Rose
-description: Catalyst 8300 edge routers.
+description: Catalyst 8300 edge routers with their network, service and cellular modules, power supplies and fans.
 blender: 5.3
 spec: 1.15
 requires: [generic-connectors]
 types:
   device: [Cisco/C8300-1N1S-4T2X, Cisco/C8300-1N1S-6T, Cisco/C8300-2N2S-4T2X, Cisco/C8300-2N2S-6T]
   module:
+    - Cisco/C-NIM-1M
+    - Cisco/C-NIM-1X
+    - Cisco/C-NIM-2T
+    - Cisco/C-NIM-4X
+    - Cisco/C-NIM-8M
+    - Cisco/C-NIM-8T
+    - Cisco/C-SM-16P4M2X
+    - Cisco/C-SM-40P8M2X
+    - Cisco/C-SM-NIM-ADPT
     - Cisco/C8300-FAN-2R
     - Cisco/C8300-FAN-2R-R
+    - Cisco/P-5GS6-GL
+    - Cisco/P-LTEAP18-GL
     - Cisco/PWR-CC1-1000WAC
     - Cisco/PWR-CC1-250WAC
     - Cisco/PWR-CC1-400WDC

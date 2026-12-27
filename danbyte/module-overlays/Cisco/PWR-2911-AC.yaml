@@ -33,6 +33,6 @@ model3d:
     front: assets/Cisco/PWR-2911-AC.front.webp
     rear: assets/Cisco/PWR-2911-AC.rear.webp
     iso: assets/Cisco/PWR-2911-AC.iso.webp
-    model_sha256: 2ab9b3c05adb81a5af60bdef1e4698c5dc84baeeba1366edcc0e26034419b478
+    model_sha256: e858de0d219045a111d8c61fc3d067223e99b6c29824b9dc6d14d801ad756af8
   leds:
     AC_OK: {source: module.status}

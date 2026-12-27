@@ -1,0 +1,91 @@
+---
+manufacturer: Cisco
+model: C-SM-16P4M2X
+part_number: C-SM-16P4M2X
+description: Cisco 22-port Catalyst L2 switch module with UADP ASIC
+comments: '[Cisco Catalyst 8000 SM-Based Switching Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-sm-switch-module-ds.html)'
+interfaces:
+  - name: GigabitEthernet{module}/0/0
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/1
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/2
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/3
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/4
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/5
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/6
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/7
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/8
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/9
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/10
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/11
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/12
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/13
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/14
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet{module}/0/15
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/0/16
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/0/17
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/0/18
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: TwoGigabitEthernet{module}/0/19
+    type: 2.5gbase-t
+    poe_mode: pse
+    poe_type: type3-ieee802.3bt
+  - name: TenGigabitEthernet{module}/0/20
+    type: 10gbase-x-sfpp
+  - name: TenGigabitEthernet{module}/0/21
+    type: 10gbase-x-sfpp
