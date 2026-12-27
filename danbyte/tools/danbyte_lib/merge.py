@@ -297,7 +297,7 @@ def rewrite_paths(doc: dict, old: str, new: str) -> dict:
     def move(v):
         return new + v[len(old):] if isinstance(v, str) and v.startswith(old) else v
 
-    for k in ("file", "far"):
+    for k in ("file", "far", "inside"):
         if k in block:
             block[k] = move(block[k])
     renders = block.get("renders")

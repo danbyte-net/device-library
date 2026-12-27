@@ -207,6 +207,18 @@
         },
         "renders": {
           "$ref": "#/$defs/renders"
+        },
+        "views": {
+          "description": "Device types: views that open a part of the device - a lid, a cage with drives (export spec §15). Buttons beside Front, Rear, Top and 3D in Danbyte's viewer.",
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/view"
+          }
+        },
+        "inside": {
+          "$ref": "#/$defs/glbPath",
+          "description": "A model of what is inside, for a view with `needs: inside`. Same origin as `file`; ≤ 120,000 triangles, ≤ 4 MB. Stored and not shown yet."
         }
       },
       "examples": [
@@ -1360,6 +1372,184 @@
             "type": "integer",
             "minimum": 1
           }
+        }
+      }
+    },
+    "view": {
+      "description": "One view of a device's 3D model with parts that move (export spec §15). Either `move`, or `play` for an animation made in Blender.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "move"
+          ]
+        },
+        {
+          "required": [
+            "play"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,40}$",
+          "description": "The view in the page's address. Unique in the type."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "The text on the button: short, in plain words."
+        },
+        "camera": {
+          "description": "Where the camera stands; left and right as seen from the front. Without it the model needs an empty `view:<id>`.",
+          "enum": [
+            "front",
+            "rear",
+            "top",
+            "left",
+            "right",
+            "front-high",
+            "rear-high"
+          ]
+        },
+        "look_at": {
+          "type": "string",
+          "pattern": "^part:.+",
+          "description": "The part the camera looks at. Left out: the whole device."
+        },
+        "pull_out_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "description": "How far the device comes out of a rack. Stored and not used yet."
+        },
+        "needs": {
+          "description": "`inside`: the view needs `model3d.inside`. Not offered yet.",
+          "enum": [
+            "inside"
+          ]
+        },
+        "move": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/viewMove"
+          },
+          "description": "The parts that move."
+        },
+        "play": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of an animation in the model. Its first frame is the closed device; it lasts 0.3 to 3 seconds."
+        }
+      },
+      "examples": [
+        {
+          "id": "mid-bay",
+          "name": "Mid bay",
+          "camera": "front-high",
+          "look_at": "part:Mid Bay",
+          "move": [
+            {
+              "part": "Lid",
+              "slide": 250,
+              "then": "hide"
+            },
+            {
+              "part": "Mid Bay",
+              "turn": 28,
+              "step": 2
+            }
+          ]
+        }
+      ]
+    },
+    "viewMove": {
+      "description": "How one part moves in a view.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "turn"
+          ]
+        },
+        {
+          "required": [
+            "slide"
+          ]
+        },
+        {
+          "required": [
+            "hide"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "turn"
+                ]
+              },
+              {
+                "required": [
+                  "slide"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "The name of a `part:` node, without `part:`."
+        },
+        "turn": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "not": {
+            "const": 0
+          },
+          "description": "Degrees around the part's `axis`, clockwise looking along its arrow."
+        },
+        "slide": {
+          "type": "number",
+          "minimum": -3000,
+          "maximum": 3000,
+          "not": {
+            "const": 0
+          },
+          "description": "Millimetres along the part's `axis`."
+        },
+        "then": {
+          "description": "`hide`: the part goes away when it has moved.",
+          "enum": [
+            "hide"
+          ]
+        },
+        "hide": {
+          "const": true,
+          "description": "The part goes away without moving."
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Step 2 starts when step 1 has ended. Closing goes the other way round."
         }
       }
     }
