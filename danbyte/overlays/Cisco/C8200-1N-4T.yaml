@@ -6,6 +6,10 @@ meta:
   roles: [edge, wan]
   family: Catalyst 8200
   summary: 1RU edge router with 2 x 1G RJ45 and 2 x 1G SFP ports, one NIM slot and one PIM slot.
+  lifecycle:
+    end_of_sale: '2027-07-31'
+    end_of_support: '2032-07-31'
+    source: https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/catalyst-8000-edge-platforms/catalyst-c8300-2n2s-4t2x-6t-1n-4t-c8200l-eol.html
   links:
     - kind: datasheet
       title: Cisco Catalyst 8200 Series Edge Platforms Data Sheet
@@ -16,6 +20,9 @@ meta:
     - kind: other
       title: Cisco Catalyst 8200 Series Edge Platforms - Install and Upgrade Guides
       url: https://www.cisco.com/c/en/us/support/routers/catalyst-8200-series-edge-platforms/products-installation-guides-list.html
+    - kind: eol-notice
+      title: End-of-Sale and End-of-Life Announcement for the Cisco Catalyst C8300-2N2S-4T2X, C8300-2N2S-6T, C8200-1N-4T, C8200L-1N-4T
+      url: https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/catalyst-8000-edge-platforms/catalyst-c8300-2n2s-4t2x-6t-1n-4t-c8200l-eol.html
 
 drop:
   - {key: front_image, why: the pack ships its own rendered photos (model3d.renders)}
@@ -23,6 +30,13 @@ drop:
 
 # comments (REVIEW-25 answer 1): the bracket kit is a separate order
 comments: '[Cisco Catalyst 8200 Series Edge Platforms Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8200-series-edge-platforms/nb-06-cat8200-series-edge-plat-ds-cte-en.html). Rack-mount brackets C8200-RM-19 are ordered separately (shown fitted).'
+module-bays:
+  NIM 1:
+    modules: [C-NIM-1M, C-NIM-2T, C-NIM-8T, C-NIM-8M]
+  PIM 1:
+    position: '2'
+    modules: [P-LTEAP18-GL, P-5GS6-GL]
+
 model3d:
   file: assets/Cisco/C8200-1N-4T.glb
   far: assets/Cisco/C8200-1N-4T.far.glb
@@ -31,7 +45,7 @@ model3d:
     front: assets/Cisco/C8200-1N-4T.front.webp
     rear: assets/Cisco/C8200-1N-4T.rear.webp
     iso: assets/Cisco/C8200-1N-4T.iso.webp
-    model_sha256: a066c45ed7fb23786f509f779636749e62ced33d9a9d1300556999a3ef36b1ab
+    model_sha256: b938675805486306849d245fa99a1b23f817a567ea98c6efebaa223bd831643c
   leds:
     STATUS: {source: device.status}
     PSU: {source: device.status}
@@ -42,9 +56,9 @@ model3d:
     SFP_EN_0/0/2: {source: none}
     SFP_EN_0/0/3: {source: none}
 
-# rack_mount (REVIEW-25 answer 1): the C8200-RM-19 brackets (ordered separately) are modelled on the
+# rack_mount (REVIEW-25 answer 1; position corrected 2026-12-27): the C8200-RM-19 brackets (ordered separately) are
 rack_mount:
   ears: true
-  positions: {front: -4, reversed: 0}
+  positions: {front: 19, reversed: 0}
   default: front
   rails: none

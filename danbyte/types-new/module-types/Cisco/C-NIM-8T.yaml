@@ -1,0 +1,25 @@
+---
+manufacturer: Cisco
+model: C-NIM-8T
+part_number: C-NIM-8T
+description: 8-port 100Mbps/1Gbps switch NIM, LAN/WAN MACSec & Optional L3
+weight: 230
+weight_unit: g
+comments: '[Cisco Catalyst 8000 Series Gigabit Ethernet LAN/WAN Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html)'
+interfaces:
+  - name: GigabitEthernet0/{module}/0
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/1
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/2
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/3
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/4
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/5
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/6
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/7
+    type: 1000base-t

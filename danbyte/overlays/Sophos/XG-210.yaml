@@ -35,7 +35,7 @@ meta:
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Sophos/XG-210.yaml
 
 # depth_mm = the model, ear front to its rearmost part (Sophos: 438 x 344.4 x 44 mm (BR p. 8, body without brackets))
-depth_mm: 348.6
+depth_mm: 349.2
 module-bays:
   add:
     - name: A
@@ -51,7 +51,7 @@ model3d:
     front: assets/Sophos/XG-210.front.webp
     rear: assets/Sophos/XG-210.rear.webp
     iso: assets/Sophos/XG-210.iso.webp
-    model_sha256: fba27f95b960e1bafdabf4c0da49834ae85d316a45dafcd74812f00c43b6a0ab
+    model_sha256: 1ffc30e409c92356f18086330b1779bfc6f4060f11a57cf547a1f53c31cd9ab8
   leds:
     INT: {source: device.status}
     EXT: {source: none}

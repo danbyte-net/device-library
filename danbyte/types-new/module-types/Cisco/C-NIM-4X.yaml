@@ -1,0 +1,17 @@
+---
+manufacturer: Cisco
+model: C-NIM-4X
+part_number: C-NIM-4X
+description: 4-port SFP/SFP+ 1G/10G LAN/WAN Network Interface Module
+weight: 195
+weight_unit: g
+comments: '[Cisco Catalyst 8000 Series Gigabit Ethernet LAN/WAN Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html)'
+interfaces:
+  - name: TenGigabitEthernet0/{module}/0
+    type: 10gbase-x-sfpp
+  - name: TenGigabitEthernet0/{module}/1
+    type: 10gbase-x-sfpp
+  - name: TenGigabitEthernet0/{module}/2
+    type: 10gbase-x-sfpp
+  - name: TenGigabitEthernet0/{module}/3
+    type: 10gbase-x-sfpp

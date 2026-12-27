@@ -32,6 +32,17 @@ module-bays:
     modules: [PWR-CC1-650WAC, PWR-CC1-1000WAC, PWR-CC1-650WDC, PWR-CC1-650WDCR]
   PSU1:
     modules: [PWR-CC1-650WAC, PWR-CC1-1000WAC, PWR-CC1-650WDC, PWR-CC1-650WDCR]
+  SM 1:
+    modules: [C-SM-16P4M2X, C-SM-40P8M2X, C-SM-NIM-ADPT]
+  SM 2:
+    modules: [C-SM-16P4M2X, C-SM-NIM-ADPT]
+  NIM 1:
+    modules: [C-NIM-1X, C-NIM-1M, C-NIM-2T, C-NIM-4X, C-NIM-8T, C-NIM-8M]
+  NIM 2:
+    modules: [C-NIM-1X, C-NIM-1M, C-NIM-2T, C-NIM-4X, C-NIM-8T, C-NIM-8M]
+  PIM 1:
+    position: '3'
+    modules: [P-LTEAP18-GL, P-5GS6-GL]
   add:
     - name: Fan Tray
       position: '0'
@@ -53,7 +64,7 @@ model3d:
     rear: assets/Cisco/C8300-2N2S-4T2X.rear.webp
     iso: assets/Cisco/C8300-2N2S-4T2X.iso.webp
     modules: {PSU0: PWR-CC1-650WAC, PSU1: PWR-CC1-650WAC, Fan Tray: C8300-FAN-2R}
-    model_sha256: d7b15d374be070d47ca49f1b794155e1c361aa025516eb5c7f3e02e2a47a33ba
+    model_sha256: b395e245eb9caad731e66555cd5362df3b4bc63e61ef8ab3ebf488729bb9a1ed
   leds:
     STATUS: {source: device.status}
     PWR: {source: device.status}

@@ -13,4 +13,4 @@ model3d:
   far: assets/Generic/PDU-0U-24xC13-6xC19.far.glb
   renders:
     iso: assets/Generic/PDU-0U-24xC13-6xC19.iso.webp
-    model_sha256: 1b3aaabde66403c7f62eaa9193e316609724e22d3e5f2d87a5b1a03bbe38a9c5
+    model_sha256: eeec4363ce933fe5adcf52fcba7e67ad87c0fab1037767c31a90bd12d435cc4b

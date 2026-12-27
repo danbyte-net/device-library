@@ -1,0 +1,382 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+format: danbyte-library/v1
+upstream: module-types/Cisco/C-SM-40P8M2X.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [network, access, poe]
+  family: Catalyst 8300
+  summary: Double-wide switch module with 40 x 1G and 8 x 2.5G PoE RJ45 and two 10G SFP+ ports; fills both SM slots of the C8300-2N2S routers.
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 8000 SM-Based Switching Modules Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-sm-switch-module-ds.html
+    - kind: install-guide
+      title: Installing the Cisco C-SM-16P4M2X or C-SM-40P8M2X EtherSwitch Service Module
+      url: https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_HIG/CSMX16P4M2X-CSMX40P8M2X-book1.html
+    - kind: datasheet
+      title: Cisco Catalyst 8300 Series Edge Platforms Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html
+
+comments: '[Cisco Catalyst 8000 SM-Based Switching Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-sm-switch-module-ds.html)'
+interfaces:
+  remove:
+    - name: GigabitEthernet1/0/0
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/1
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/2
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/3
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/4
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/5
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/6
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/7
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/8
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/9
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/10
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/11
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/12
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/13
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/14
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/15
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/16
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/17
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/18
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/19
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/20
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/21
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/22
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/23
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/24
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/25
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/26
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/27
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/28
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/29
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/30
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/31
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/32
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/33
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/34
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/35
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/36
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/37
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/38
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet1/0/39
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/40
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/41
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/42
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/43
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/44
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/45
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/46
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet1/0/47
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TenGigabitEthernet1/0/48
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TenGigabitEthernet1/0/49
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+  add:
+    - name: GigabitEthernet{module}/0/0
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/1
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/2
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/3
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/4
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/5
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/6
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/7
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/8
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/9
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/10
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/11
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/12
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/13
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/14
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/15
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/16
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/17
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/18
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/19
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/20
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/21
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/22
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/23
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/24
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/25
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/26
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/27
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/28
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/29
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/30
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/31
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/32
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/33
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/34
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/35
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/36
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/37
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/38
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: GigabitEthernet{module}/0/39
+      type: 1000base-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/40
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/41
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/42
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/43
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/44
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/45
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/46
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TwoGigabitEthernet{module}/0/47
+      type: 2.5gbase-t
+      poe_mode: pse
+      poe_type: type3-ieee802.3bt
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TenGigabitEthernet{module}/0/48
+      type: 10gbase-x-sfpp
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+    - name: TenGigabitEthernet{module}/0/49
+      type: 10gbase-x-sfpp
+      why: 'named with the SM slot, as in Cisco''s configuration guide: <slot>/0/<port>'
+
+model3d:
+  file: assets/Cisco/C-SM-40P8M2X.glb
+  far: assets/Cisco/C-SM-40P8M2X.far.glb
+  renders:
+    front: assets/Cisco/C-SM-40P8M2X.front.webp
+    rear: assets/Cisco/C-SM-40P8M2X.rear.webp
+    iso: assets/Cisco/C-SM-40P8M2X.iso.webp
+    model_sha256: 1f85855d82158fcd1a2fb77df6fc8a7da92768cc7e34c36afcc9a868c1ccc26d
+  leds:
+    EN: {source: module.status}
+    port:*: {source: interface.oper_status}

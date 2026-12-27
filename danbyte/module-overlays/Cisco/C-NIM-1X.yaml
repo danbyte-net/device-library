@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+format: danbyte-library/v1
+upstream: module-types/Cisco/C-NIM-1X.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [network, uplink]
+  family: Catalyst 8300
+  summary: WAN module with one 1/10G SFP+ port for the NIM slots of the Catalyst 8300 routers.
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 8000 Gigabit Ethernet WAN Modules Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-gigabit-ethernet-wan-modules-ds.html
+    - kind: install-guide
+      title: 'Hardware Installation Guide for Cisco Catalyst 8300 Series Edge Platforms: Install Cisco Catalyst Network Interface Module'
+      url: https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/hardware_installation/b-catalyst-8300-series-edge-platforms-hig/c-nim-1x.html
+    - kind: datasheet
+      title: Cisco Catalyst 8300 Series Edge Platforms Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html
+
+comments: '[Cisco Catalyst 8000 Gigabit Ethernet WAN Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-gigabit-ethernet-wan-modules-ds.html)'
+
+# lamps of the SFP openings: Danbyte has no state for them
+model3d:
+  file: assets/Cisco/C-NIM-1X.glb
+  far: assets/Cisco/C-NIM-1X.far.glb
+  renders:
+    front: assets/Cisco/C-NIM-1X.front.webp
+    rear: assets/Cisco/C-NIM-1X.rear.webp
+    iso: assets/Cisco/C-NIM-1X.iso.webp
+    model_sha256: eaafb73abf4aa6aeac2d7cecf9ff8e7cc49e8631869ab56ad4e1ccac70db19ea
+  leds:
+    EN: {source: module.status}
+    port:*: {source: interface.oper_status}
+    SFP_EN: {source: none}

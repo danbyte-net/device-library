@@ -2,12 +2,19 @@
 format: danbyte-library/v1
 id: cisco-8200
 name: Cisco Catalyst 8200
-version: 1.6.80
+version: 1.6.83
 license: CC-BY-4.0
 author: Christian Rose
-description: Catalyst 8200 and 8200 uCPE edge routers.
+description: Catalyst 8200 and 8200 uCPE edge routers with their network and cellular modules.
 blender: 5.3
 spec: 1.15
 requires: [generic-connectors]
 types:
   device: [Cisco/C8200-1N-4T, Cisco/C8231-G2]
+  module:
+    - Cisco/C-NIM-1M
+    - Cisco/C-NIM-2T
+    - Cisco/C-NIM-8M
+    - Cisco/C-NIM-8T
+    - Cisco/P-5GS6-GL
+    - Cisco/P-LTEAP18-GL

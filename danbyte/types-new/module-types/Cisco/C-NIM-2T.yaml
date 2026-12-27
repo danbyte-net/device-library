@@ -1,0 +1,13 @@
+---
+manufacturer: Cisco
+model: C-NIM-2T
+part_number: C-NIM-2T
+description: 2-port 100Mbps/1Gbps dual-mode RJ45/SFP, NIM with WAN MACSec
+weight: 360
+weight_unit: g
+comments: '[Cisco Catalyst 8000 Gigabit Ethernet WAN Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-gigabit-ethernet-wan-modules-ds.html)'
+interfaces:
+  - name: GigabitEthernet0/{module}/0
+    type: 1000base-t
+  - name: GigabitEthernet0/{module}/1
+    type: 1000base-t

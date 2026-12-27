@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Cisco/C-NIM-8T.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [network, access]
+  family: Catalyst 8300
+  summary: LAN / WAN switch module with eight 1G RJ45 ports for the NIM slots of the Catalyst 8300 and 8200 routers.
+  links:
+    - kind: datasheet
+      title: Cisco Catalyst 8000 Series Gigabit Ethernet LAN/WAN Modules Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-series-gigabit-ethernet-lan-wan-modules-ds.html
+    - kind: install-guide
+      title: Hardware Installation Guide for Cisco Catalyst C-NIM-4X, C-NIM-8M, and C-NIM-8T Modules
+      url: https://www.cisco.com/c/en/us/td/docs/routers/cloud_edge/c8300/Interface_Module_HIG/b-installing-the-cisco-nim-4x-8m-8t-module.html
+    - kind: datasheet
+      title: Cisco Catalyst 8300 Series Edge Platforms Data Sheet
+      url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html
+
+model3d:
+  file: assets/Cisco/C-NIM-8T.glb
+  far: assets/Cisco/C-NIM-8T.far.glb
+  renders:
+    front: assets/Cisco/C-NIM-8T.front.webp
+    rear: assets/Cisco/C-NIM-8T.rear.webp
+    iso: assets/Cisco/C-NIM-8T.iso.webp
+    model_sha256: be79c8a50f9270ab5570ae2fb486d204d557db184b63d2b6ddd0a80c7b41cc53
+  leds:
+    EN: {source: module.status}
+    port:*: {source: interface.oper_status}

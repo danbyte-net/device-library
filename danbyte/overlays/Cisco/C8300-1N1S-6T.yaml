@@ -36,9 +36,15 @@ module-bays:
     modules: [PWR-CC1-250WAC, PWR-CC1-500WAC, PWR-CC1-400WDC, PWR-CC1-400WHV]
   SM 1:
     position: '1'
-    why: 'SM 1 / NIM 1 / PIM 1 positions ''1'' as the C8300-1N1S-4T2X and the 2RU files (upstream: SM1 / NIM1 / PIM1)'
-  NIM 1: {position: '1'}
-  PIM 1: {position: '1', why: the PIM slot is on the PSU / fan side (HIG Overview fig. 2 callout 7)}
+    modules: [C-SM-16P4M2X, C-SM-NIM-ADPT]
+    why: 'SM 1 / NIM 1 positions ''1'', PIM 1 ''2'' as the C8300-1N1S-4T2X (upstream: SM1 / NIM1 / PIM1)'
+  NIM 1:
+    position: '1'
+    modules: [C-NIM-1X, C-NIM-1M, C-NIM-2T, C-NIM-4X, C-NIM-8T, C-NIM-8M]
+  PIM 1:
+    position: '2'
+    modules: [P-LTEAP18-GL, P-5GS6-GL]
+    why: the PIM slot is on the PSU / fan side (HIG Overview fig. 2 callout 7)
 
 console-ports:
   add:
@@ -55,7 +61,7 @@ model3d:
     rear: assets/Cisco/C8300-1N1S-6T.rear.webp
     iso: assets/Cisco/C8300-1N1S-6T.iso.webp
     modules: {PSU0: PWR-CC1-250WAC, PSU1: PWR-CC1-250WAC}
-    model_sha256: 9dea8a85a8e4cce468e5c0bcd7957decfdda2e6ad6264a2bfc47d2293ec5649f
+    model_sha256: 61edb0fb187fa30139f05cbd0b199505063a8ce9275fb1d3e7b5ebbac9516387
   leds:
     STATUS: {source: device.status}
     PWR: {source: device.status}
