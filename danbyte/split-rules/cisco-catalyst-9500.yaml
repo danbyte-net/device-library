@@ -134,6 +134,18 @@ packs:
     name: Access points
     description: Wireless access points - Cisco Catalyst 9100, CW9166 and CW9170, Ubiquiti UniFi U6 and U7, and the HPE Aruba AP-303H wall-plate AP.
     requires: [generic-connectors]
+  cisco-voice-gateways:
+    name: Cisco voice gateways
+    description: Cisco VG310 and VG320 analog voice gateways.
+    requires: [generic-connectors]
+  cisco-8200-secure-routers:
+    name: Cisco 8200 Secure Routers
+    description: Cisco C8235-G2 secure router. The C8231-G2 is in the Cisco Catalyst 8200 pack.
+    requires: [generic-connectors]
+  cisco-wireless-9170:
+    name: Cisco Wireless 9170
+    description: Cisco CW9176D1 and CW9178I access points. The CW9172I, CW9174I and CW9176I are in the Access points pack.
+    requires: [generic-connectors]
   port-parts:
     name: Port parts
     description: The ports Danbyte's generated models draw - RJ45 and console jacks, SFP and QSFP cages, LC, SC and MPO adapters, keystone openings, 110 punch-down, USB, and IEC inlets and outlets.
@@ -473,3 +485,15 @@ rules:
     pack: huawei
   - match: "device/Ubiquiti/USW-*"
     pack: ubiquiti-unifi-switches
+  # Not in the starter library: packs of their own.
+  - match: "device/Cisco/VG3[12]0"
+    pack: cisco-voice-gateways
+    why:
+      "front-ports/*": "one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide"
+      "rear-ports/FXS *": "one RJ-21 connector (50-pin telco) with 24 analog voice ports, named as printed on the unit; hardware installation guide"
+  - match: "device/Cisco/C8235-G2"
+    pack: cisco-8200-secure-routers
+  - match: "device/Cisco/CW9176D1"
+    pack: cisco-wireless-9170
+  - match: "device/Cisco/CW9178I"
+    pack: cisco-wireless-9170

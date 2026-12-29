@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: cisco-8200-secure-routers
+name: Cisco 8200 Secure Routers
+version: 1.6.85
+license: CC-BY-4.0
+author: Christian Rose
+description: Cisco C8235-G2 secure router. The C8231-G2 is in the Cisco Catalyst 8200 pack.
+blender: 5.3
+spec: 1.18
+requires: [generic-connectors]
+types:
+  device: [Cisco/C8235-G2]

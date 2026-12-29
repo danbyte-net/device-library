@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: cisco-voice-gateways
+name: Cisco voice gateways
+version: 1.6.85
+license: CC-BY-4.0
+author: Christian Rose
+description: Cisco VG310 and VG320 analog voice gateways.
+blender: 5.3
+spec: 1.18
+requires: [generic-connectors]
+types:
+  device: [Cisco/VG310, Cisco/VG320]

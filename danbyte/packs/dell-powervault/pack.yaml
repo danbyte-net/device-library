@@ -2,12 +2,12 @@
 format: danbyte-library/v1
 id: dell-powervault
 name: Dell PowerVault
-version: 1.6.84
+version: 1.6.85
 license: CC-BY-4.0
 author: Christian Rose
 description: Dell PowerVault storage arrays and enclosures with their controllers, EMMs and power supplies.
 blender: 5.3
-spec: 1.15
+spec: 1.18
 requires: [generic-connectors]
 types:
   device: [Dell/MD2412, Dell/ME5024, Dell/ME5212]

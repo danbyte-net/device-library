@@ -2,12 +2,12 @@
 format: danbyte-library/v1
 id: palo-alto-firewalls
 name: Palo Alto Networks firewalls
-version: 1.6.84
+version: 1.6.85
 license: CC-BY-4.0
 author: Christian Rose
 description: Palo Alto Networks PA-1400, PA-3200 and PA-3400 next-generation firewalls with their power supplies and fan tray.
 blender: 5.3
-spec: 1.15
+spec: 1.18
 requires: [generic-connectors]
 types:
   device:

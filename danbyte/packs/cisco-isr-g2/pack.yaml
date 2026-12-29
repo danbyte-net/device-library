@@ -2,12 +2,12 @@
 format: danbyte-library/v1
 id: cisco-isr-g2
 name: Cisco ISR G2
-version: 1.6.84
+version: 1.6.85
 license: CC-BY-4.0
 author: Christian Rose
 description: Cisco 2900 series Integrated Services Routers with their power supplies.
 blender: 5.3
-spec: 1.15
+spec: 1.18
 requires: [generic-connectors]
 types:
   device: [Cisco/2911-ISR]

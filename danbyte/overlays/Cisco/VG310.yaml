@@ -1,0 +1,204 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Cisco/VG310.yaml
+meta:
+  category: appliance
+  roles: [voice, access]
+  family: Cisco VG Series Gateways
+  summary: Analog voice gateway, 24 FXS ports on one RJ-21 connector, 2 x GbE RJ45, one EHWIC slot, AC supply and 12 V DC input.
+  lifecycle:
+    end_of_sale: '2024-10-10'
+    end_of_security_updates: '2027-10-10'
+    end_of_support: '2029-10-31'
+    source: https://www.cisco.com/c/en/us/products/collateral/unified-communications/vg-series-gateways/vg-310320-eol.html
+  links:
+    - kind: install-guide
+      title: Cisco VG310 and Cisco VG320 Voice Gateways Hardware Installation Guide
+      url: https://www.cisco.com/c/en/us/td/docs/routers/access/vg310_vg320/hardware/installation/guide/bm_vg310_vg_320_voice.html
+    - kind: eol-notice
+      title: 'EOL15303: End-of-Sale and End-of-Life Announcement for the Cisco VG310/320'
+      url: https://www.cisco.com/c/en/us/products/collateral/unified-communications/vg-series-gateways/vg-310320-eol.html
+  sources:
+    - https://www.cisco.com/c/en/us/td/docs/routers/access/vg310_vg320/hardware/installation/guide/bm_vg310_vg_320_voice/bm_vg310_vg_320_voice_appendix_01000.html
+    - https://www.cisco.com/c/en/us/products/collateral/unified-communications/vg-series-gateways/vg-310320-eol.html
+
+# comments: the data sheet link of the upstream file is dead (it redirects), the installation guide is still online
+comments: '[Cisco VG310 and VG320 Voice Gateways Hardware Installation Guide](https://www.cisco.com/c/en/us/td/docs/routers/access/vg310_vg320/hardware/installation/guide/bm_vg310_vg_320_voice.html). 24 analog FXS ports on one RJ-21 (50-pin telco) connector. The 19-inch brackets are in the box. The internal supply and the 12 V DC input must not be used at the same time.'
+
+# height_mm / depth_mm: the whole model, port brackets and bezel handle included, because Danbyte fits the model into these sizes. No width_mm: a rack unit with ears is
+height_mm: 44.5
+depth_mm: 375.1
+port-mappings:
+  - {front_port: 0/0/0, front_port_position: 1, rear_port: FXS 0, rear_port_position: 1}
+  - {front_port: 0/0/1, front_port_position: 1, rear_port: FXS 0, rear_port_position: 2}
+  - {front_port: 0/0/2, front_port_position: 1, rear_port: FXS 0, rear_port_position: 3}
+  - {front_port: 0/0/3, front_port_position: 1, rear_port: FXS 0, rear_port_position: 4}
+  - {front_port: 0/0/4, front_port_position: 1, rear_port: FXS 0, rear_port_position: 5}
+  - {front_port: 0/0/5, front_port_position: 1, rear_port: FXS 0, rear_port_position: 6}
+  - {front_port: 0/0/6, front_port_position: 1, rear_port: FXS 0, rear_port_position: 7}
+  - {front_port: 0/0/7, front_port_position: 1, rear_port: FXS 0, rear_port_position: 8}
+  - {front_port: 0/0/8, front_port_position: 1, rear_port: FXS 0, rear_port_position: 9}
+  - {front_port: 0/0/9, front_port_position: 1, rear_port: FXS 0, rear_port_position: 10}
+  - {front_port: 0/0/10, front_port_position: 1, rear_port: FXS 0, rear_port_position: 11}
+  - {front_port: 0/0/11, front_port_position: 1, rear_port: FXS 0, rear_port_position: 12}
+  - {front_port: 0/0/12, front_port_position: 1, rear_port: FXS 0, rear_port_position: 13}
+  - {front_port: 0/0/13, front_port_position: 1, rear_port: FXS 0, rear_port_position: 14}
+  - {front_port: 0/0/14, front_port_position: 1, rear_port: FXS 0, rear_port_position: 15}
+  - {front_port: 0/0/15, front_port_position: 1, rear_port: FXS 0, rear_port_position: 16}
+  - {front_port: 0/0/16, front_port_position: 1, rear_port: FXS 0, rear_port_position: 17}
+  - {front_port: 0/0/17, front_port_position: 1, rear_port: FXS 0, rear_port_position: 18}
+  - {front_port: 0/0/18, front_port_position: 1, rear_port: FXS 0, rear_port_position: 19}
+  - {front_port: 0/0/19, front_port_position: 1, rear_port: FXS 0, rear_port_position: 20}
+  - {front_port: 0/0/20, front_port_position: 1, rear_port: FXS 0, rear_port_position: 21}
+  - {front_port: 0/0/21, front_port_position: 1, rear_port: FXS 0, rear_port_position: 22}
+  - {front_port: 0/0/22, front_port_position: 1, rear_port: FXS 0, rear_port_position: 23}
+  - {front_port: 0/0/23, front_port_position: 1, rear_port: FXS 0, rear_port_position: 24}
+
+power-ports:
+  add:
+    - name: 12VDC
+      type: dc-terminal
+      maximum_draw: 135
+      why: 'second power input: 12 VDC 11.25 A on an 8-way Molex Mini-Fit Jr. connector, for a battery or UPS; named after its print'
+
+rear-ports:
+  add:
+    - name: FXS 0
+      type: other
+      positions: 24
+      label: RJ-21, 50-pin telco
+      why: one RJ-21 connector (50-pin telco) with 24 analog voice ports, named as printed on the unit; hardware installation guide
+
+front-ports:
+  add:
+    - name: 0/0/0
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/1
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/2
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/3
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/4
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/5
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/6
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/7
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/8
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/9
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/10
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/11
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/12
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/13
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/14
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/15
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/16
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/17
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/18
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/19
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/20
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/21
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/22
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+    - name: 0/0/23
+      type: other
+      positions: 1
+      why: one position of the RJ-21 connector for each analog voice port, named as the router names it (voice-port 0/0/0); hardware installation guide
+
+module-bays:
+  add:
+    - name: EHWIC
+      position: '0'
+      why: one EHWIC slot; the unit prints only "EHWIC". Cisco lists voice cards for it (VIC3-2FXS/DID, VIC3-4FXS/DID, VIC2-2FXO, VWIC3-2MFT-T1/E1, ...); none is in this pack
+
+# PWR / SYS / ACT share one tall window; SYS = system state. SPEED_0/n blinks 1 / 2 / 3 times for 10 / 100 / 1000
+model3d:
+  file: assets/Cisco/VG310.glb
+  far: assets/Cisco/VG310.far.glb
+  empty: filler
+  renders:
+    front: assets/Cisco/VG310.front.webp
+    rear: assets/Cisco/VG310.rear.webp
+    iso: assets/Cisco/VG310.iso.webp
+    model_sha256: d8cc5c1d59cf07d7e847ed6494533f4b47e79f108ab041a9c26a8a4bf70314f0
+  leds:
+    SYS: {source: device.status}
+    PWR: {source: none}
+    ACT: {source: none}
+    FXS_0: {source: none}
+    CF_0: {source: none}
+    EN_USB: {source: none}
+    EN_CON: {source: none}
+    SPEED_0/0: {source: none}
+    SPEED_0/1: {source: none}
+    port:*: {source: interface.oper_status}
+
+# rack_mount: brackets in the box, at the port end (guide figure 7, the case stands 5 mm in front of the brackets) or at the bezel end (figure 8: the box
+rack_mount:
+  ears: true
+  positions: {front: 5, reversed: 3}
+  default: front
+  rails: none

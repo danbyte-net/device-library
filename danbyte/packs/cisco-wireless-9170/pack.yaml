@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: cisco-wireless-9170
+name: Cisco Wireless 9170
+version: 1.6.85
+license: CC-BY-4.0
+author: Christian Rose
+description: Cisco CW9176D1 and CW9178I access points. The CW9172I, CW9174I and CW9176I are in the Access points pack.
+blender: 5.3
+spec: 1.18
+requires: [generic-connectors]
+types:
+  device: [Cisco/CW9176D1, Cisco/CW9178I]
