@@ -32,7 +32,7 @@ meta:
     - https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/release_notes/ol-17-15-9300.html
     - https://github.com/netbox-community/devicetype-library/blob/master/module-types/Cisco/C3850-NM-4-1G.yaml
 
-# model = the C9300-NM-4G model with this part number printed (Cisco's C3850 HIG front view shows the same faceplate)
+# modelled from photos of the real module (Cisco gives no sizes): face 78.0 x 43.4 mm, 208 mm long with its connectors; places of the small parts on the board and heights of the heat sinks are estimates
 model3d:
   file: assets/Cisco/C3850-NM-4-1G.glb
   far: assets/Cisco/C3850-NM-4-1G.far.glb
@@ -40,6 +40,6 @@ model3d:
     front: assets/Cisco/C3850-NM-4-1G.front.webp
     rear: assets/Cisco/C3850-NM-4-1G.rear.webp
     iso: assets/Cisco/C3850-NM-4-1G.iso.webp
-    model_sha256: 4a10bc09ff33921027c548f3231ab0c0dbb75a6f3ac5ce767403e443d2b767fc
+    model_sha256: 3430a864ea6776b41d1e3778eefc120fa8a16ab575d2d84373e033d1cc80aebb
   leds:
     port:*: {source: interface.oper_status}

@@ -20,8 +20,8 @@ meta:
     - https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9164-series-access-points/catalyst-9166i-9164i-dg.html
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Cisco/CW9166I-E.yaml
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
-width_mm: 241.3
+# width_mm with the USB housing on one side (body 241.3): the size of the whole model (Danbyte 2026-12-29)
+width_mm: 245.3
 height_mm: 241.3
 depth_mm: 60.9
 interfaces:

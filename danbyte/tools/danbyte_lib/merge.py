@@ -78,7 +78,7 @@ RESERVED = ("add", "remove")
 STEERING = ("why", "after", "before")
 #: Top-level keys Danbyte adds; NetBox ignores them. ``aux-ports`` is a
 #: component list NetBox has no counterpart for.
-DANBYTE_KEYS = ("model3d", "rack_mount", "meta", "width_mm", "height_mm", "depth_mm", "rack_width",
+DANBYTE_KEYS = ("model3d", "bay_width", "rack_mount", "meta", "width_mm", "height_mm", "depth_mm", "rack_width",
                 "din_profiles", "din_rail_mm", "aux-ports")
 #: Component fields Danbyte adds (component list -> fields).
 DANBYTE_COMPONENT_FIELDS = {"module-bays": ("modules",), "interfaces": ("stack",)}
@@ -297,7 +297,7 @@ def rewrite_paths(doc: dict, old: str, new: str) -> dict:
     def move(v):
         return new + v[len(old):] if isinstance(v, str) and v.startswith(old) else v
 
-    for k in ("file", "far"):
+    for k in ("file", "far", "inside"):
         if k in block:
             block[k] = move(block[k])
     renders = block.get("renders")

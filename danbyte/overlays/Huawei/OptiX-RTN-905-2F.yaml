@@ -15,8 +15,8 @@ meta:
     - https://support.huawei.com/enterprise/en/enterprise-network-microwave/optix-rtn-905-pid-7704303
     - https://e.huawei.com/eu/products/wireless/microwave/traditional-band
 
-# depth_mm = the model, face to rear (Huawei 220 mm body; the TNC jacks stand about 9 mm in front)
-depth_mm: 220.0
+# depth_mm = the whole model, with the TNC jacks about 9 mm in front of the face (Huawei 220 mm body)
+depth_mm: 229.0
 aux-ports:
   add:
     - name: CLK/TOD/MON

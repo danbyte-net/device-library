@@ -29,8 +29,8 @@ meta:
     - https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/data_sheet_c78_553896.html
     - https://www.cisco.com/c/en/us/products/collateral/routers/2900-series-integrated-services-routers-isr/eos-eol-notice-c51-737831.html
 
-# depth_mm = the model, I/O face to the bezel (Cisco 12 in = 304.8 mm, brackets flush)
-depth_mm: 305.4
+# depth_mm = the whole model, covers in front of the I/O face to the bezel (Cisco 12 in = 304.8 mm, brackets flush)
+depth_mm: 307.2
 module-bays:
   PSU:
     modules: [PWR-2911-AC, PWR-2911-POE, PWR-2911-DC, PWR-2911-DC-POE]

@@ -22,10 +22,10 @@ meta:
       url: https://www.cisco.com/c/en/us/support/wireless/wireless-9176-series-access-points/series.html
   sources: ['https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9176-dg.html']
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 240 x 240 mm without the brackets (data sheet and deployment guide, 9.5 x 9.5 x 2.0 in, 24 x 24 x 5.1 cm); depth 56 = Cisco's 51 mm body plus 5 mm mounting feet
 width_mm: 240
 height_mm: 240
-depth_mm: 55
+depth_mm: 56
 
 # model3d (spec section 8; REVIEW-41 3: one status LED, no locate LED in Cisco's documents)
 model3d:
@@ -35,6 +35,6 @@ model3d:
     front: assets/Cisco/CW9176I.front.webp
     rear: assets/Cisco/CW9176I.rear.webp
     iso: assets/Cisco/CW9176I.iso.webp
-    model_sha256: 0580b7ddb022f18207ebe14504d926b605bc8e4eb4f9d3bc64c0980ed6a4e601
+    model_sha256: 873973e9e5b7028525a279960d225d4a38b95af8209d9e5ac29e2e054d3e98b5
   leds:
     STATUS: {source: device.status}

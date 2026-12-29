@@ -184,3 +184,64 @@ def test_the_modules_of_every_pack_are_in_reach():
     v = Validator(Repo(REPO))
     for path, data, _ in v.repo.packs():
         assert v._modules_out_of_reach(path.parent.name, data) == [], path.parent.name
+
+
+VIEWS = """upstream: device-types/Acme/X1.yaml
+model3d:
+  file: assets/Acme/X1.glb
+  leds: {SYS: {source: device.status}}
+  views:
+    - id: lid
+      name: Lid
+      camera: top
+      look_at: "part:Lid"
+      move: [{part: Lid, slide: 250, then: hide}]
+"""
+VIEW_NAMES = ("bay:PS-A", "empty:PS-A", "port:Gi1/0/1", "led:SYS", "part:Lid", "axis.001")
+
+
+def _moving(axis=True, animation=None):
+    doc = good_glb(names=VIEW_NAMES)
+    if axis:
+        at = {n.get("name"): i for i, n in enumerate(doc["nodes"])}
+        doc["nodes"][at["part:Lid"]].setdefault("children", []).append(at["axis.001"])
+    if animation:
+        doc["animations"] = [{"name": animation, "channels": [], "samplers": []}]
+    return doc
+
+
+def test_a_view_with_a_part_that_moves(tmp_path):
+    r = _one(_repo(tmp_path, VIEWS, _moving()))
+    assert r.errors == [] and r.warnings == []
+
+
+@pytest.mark.parametrize("change, fragment", [
+    (("part: Lid", "part: Top"), "the model has no part:Top"),
+    (("part:Lid", "part:Top"), "the model has no part:Top"),
+    (("      camera: top\n", ""), "needs a camera, or an empty view:lid"),
+    (("slide: 250", "slide: 0"), "views/0/move/0/slide"),
+    (("slide: 250", "slide: 250, turn: 3"), "views/0/move/0"),
+    (("then: hide}", "then: hide}, {part: Lid, hide: true}"), "part:Lid is in move twice"),
+    (("id: lid", "id: -lid"), "views/0/id"),
+    (("camera: top", "camera: below"), "views/0/camera"),
+    (("camera: top", "zoom: 2"), "zoom"),
+    (("camera: top", "needs: inside"), "needs model3d.inside"),
+    (("move: [{part: Lid, slide: 250, then: hide}]", "play: Open"), "no animation 'Open'"),
+])
+def test_views_are_checked(tmp_path, change, fragment):
+    assert change[0] in VIEWS
+    r = _one(_repo(tmp_path, VIEWS.replace(*change), _moving()))
+    assert any(fragment in e for e in r.errors), r.errors
+
+
+def test_a_part_needs_an_axis(tmp_path):
+    r = _one(_repo(tmp_path, VIEWS, _moving(axis=False)))
+    assert "model3d.views.lid: part:Lid has no axis empty" in r.errors
+
+
+def test_an_animation_only_where_a_view_plays_it(tmp_path):
+    play = VIEWS.replace("move: [{part: Lid, slide: 250, then: hide}]", "play: Open")
+    r = _one(_repo(tmp_path / "a", play, _moving(animation="Open")))
+    assert r.errors == [] and r.warnings == []
+    r = _one(_repo(tmp_path / "b", VIEWS, _moving(animation="Open")))
+    assert any("has animations" in e for e in r.errors)

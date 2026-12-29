@@ -21,8 +21,8 @@ meta:
     - https://support.huawei.com/enterprise/en/doc/EDOC1100041787/a917d4ef/ar6121
     - https://support.huawei.com/enterprise/en/doc/EDOC1100316318/ebe95442/scenario-5-installing-the-router-into-a-cabinet-rack-ar651-ar651ew-ar651k-ar651-x8-ar651u-a4-ar651w-ar651w-8p-ar651w-x4-ar657w-ar1610-x6-ar6121k-ar6121-ar6121e-ar6121-s-ar6121c-s-ar6121e-s-ar6121ec-s
 
-# depth_mm = the model, port face to the rear handle (HD maximum depth 225.2 mm; body 220.4 mm)
-depth_mm: 225.2
+# depth_mm = the whole model, with the sockets in front of the port face (HD maximum depth 225.2 mm; body 220.4 mm)
+depth_mm: 227.7
 
 # model3d (spec section 8); the SIC bays show their fillers
 model3d:

@@ -104,7 +104,7 @@ model3d:
     front: assets/PaloAlto/PA-3250.front.webp
     rear: assets/PaloAlto/PA-3250.rear.webp
     iso: assets/PaloAlto/PA-3250.iso.webp
-    model_sha256: fa3660d689a030b703f4f7a3a3c704fe68ae48025fcc7397a3481481960a6af2
+    model_sha256: 3e437063e73ae66c12e1a0999459ba31a7e5cbf31896633f0d40b9053dfc6e78
     modules: {PS1: PA-3200 650W AC power supply, PS2: PA-3200 650W AC power supply, Fan Tray: PA-3200 fan tray}
 
 # rack_mount (spec 1.11): two brackets ship in the box, fitted in the front-mount or mid-mount position

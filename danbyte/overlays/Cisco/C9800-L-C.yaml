@@ -29,7 +29,9 @@ comments: '[Cisco Catalyst 9800-L Wireless Controller Hardware Installation Guid
 # real size (REVIEW-22 answer 2): guide, Controller Specifications Table 1, 8.5 x 9 x 1.73 in
 width_mm: 215.9
 height_mm: 43.94
-depth_mm: 228.6
+
+# depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); body 228.6, sockets and power connector stand out
+depth_mm: 234.6
 rack_width: half
 model3d:
   file: assets/Cisco/C9800-L-C.glb

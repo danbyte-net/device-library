@@ -23,7 +23,7 @@ model3d:
     front: assets/PaloAlto/PaloAlto-450W-AC-PSU.front.webp
     rear: assets/PaloAlto/PaloAlto-450W-AC-PSU.rear.webp
     iso: assets/PaloAlto/PaloAlto-450W-AC-PSU.iso.webp
-    model_sha256: 5cf9b83b1e6d707c0833eb2bce276e408d1d2e75b102cd0d5d34374c386eb81e
+    model_sha256: aed5040ccfcc6fb4b3e18029389734b065d7a71cf79ae0d2cd384c1cc915bcb2
   leds:
     AC_OK: {source: module.status}
     PS_OK: {source: module.status}
