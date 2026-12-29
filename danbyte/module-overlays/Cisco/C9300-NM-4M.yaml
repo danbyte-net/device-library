@@ -24,6 +24,7 @@ meta:
       title: Cisco Catalyst 9300 Series Switches - End-of-Life and End-of-Sale Notices
       url: https://www.cisco.com/c/en/us/products/switches/catalyst-9300-series-switches/eos-eol-notice-listing.html
 
+# modelled from photos of the real module (Cisco gives no sizes): face 78.0 x 43.4 mm, 208 mm long with its connectors; places of the small parts on the board and heights of the heat sinks are estimates
 model3d:
   file: assets/Cisco/C9300-NM-4M.glb
   far: assets/Cisco/C9300-NM-4M.far.glb
@@ -31,6 +32,6 @@ model3d:
     front: assets/Cisco/C9300-NM-4M.front.webp
     rear: assets/Cisco/C9300-NM-4M.rear.webp
     iso: assets/Cisco/C9300-NM-4M.iso.webp
-    model_sha256: dce5cd1ccfc5740fd4716d19bc2bc6fa8ee07ceb556d0a0a334ca49dffd841cd
+    model_sha256: 5d663b1e7d05c019d9bb3b1d694872bd559876b32d156c39c3865e6be2f506c0
   leds:
     port:*: {source: interface.oper_status}

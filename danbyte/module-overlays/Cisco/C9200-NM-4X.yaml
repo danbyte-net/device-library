@@ -21,6 +21,7 @@ meta:
       title: Installing a Network Module (C9200 HIG)
       url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/installing_network_module.html
 
+# modelled from photos of the real module (Cisco gives no sizes): face 78.0 x 43.4 mm, 159 mm long with its connector (+-1.5); depth of the slot bars, small parts of the board and heights of the heat sink are estimates
 model3d:
   file: assets/Cisco/C9200-NM-4X.glb
   far: assets/Cisco/C9200-NM-4X.far.glb
@@ -28,6 +29,6 @@ model3d:
     front: assets/Cisco/C9200-NM-4X.front.webp
     rear: assets/Cisco/C9200-NM-4X.rear.webp
     iso: assets/Cisco/C9200-NM-4X.iso.webp
-    model_sha256: 6fd8d35202c25caf56e85c022d78735de84aee258d0537d88dddc9593a3d3f65
+    model_sha256: e4cef2ea19f916e5b77c1d18ae6833cfd2bfb1d1ba442852c8bba9582a2913f3
   leds:
     port:*: {source: interface.oper_status}

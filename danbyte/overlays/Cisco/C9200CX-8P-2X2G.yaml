@@ -21,7 +21,9 @@ drop:
 # real size (REVIEW-22 answer 2): data sheet Table 10, 1.73 x 10.6 x 9.6 in
 width_mm: 269.2
 height_mm: 43.9
-depth_mm: 243.8
+
+# depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); body 243.8, small parts stand out at both ends
+depth_mm: 245.7
 console-ports:
   remove:
     - name: Console

@@ -27,8 +27,8 @@ width_mm: 266.7
 # height without feet (the data sheet's 1.5 in)
 height_mm: 38.1
 
-# depth
-depth_mm: 181.0
+# depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); body 181.0, the rear connectors stand out
+depth_mm: 182.7
 power-ports:
   DC: {maximum_draw: 11}
 

@@ -25,8 +25,10 @@ comments: '[Cisco Firepower 1000 Series Data Sheet](https://www.cisco.com/c/en/u
 
 # real size (REVIEW-22 answer 2): guide, Table 2, 1.82 x 7.85 x 8.07 in (incl. the rubber feet)
 width_mm: 199.4
-height_mm: 46.2
-depth_mm: 205.0
+
+# height_mm / depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); body 46.2 x 205.0, sockets and power connector stand out
+height_mm: 46.5
+depth_mm: 210.5
 rack_width: half
 console-ports:
   usb: {type: usb-mini-b, why: 'usb is the USB Mini B console port (guide, Overview); upstream had usb-a'}

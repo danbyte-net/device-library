@@ -54,7 +54,7 @@ model3d:
     front: assets/Cisco/C9200L-48P-4X.front.webp
     rear: assets/Cisco/C9200L-48P-4X.rear.webp
     iso: assets/Cisco/C9200L-48P-4X.iso.webp
-    model_sha256: 806bdce35b7840800810dcd1d1907bbb582561260beab33800f8346f22a3db09
+    model_sha256: 96dbbf0feadd5c05d7b87a837cb88633c9832feb24c49582c829e008adcd1dc6
     modules: {PS0: PWR-C5-1KWAC, PS1: PWR-C5-1KWAC}
 
 # rack mounting (spec 1.11 section 8) from Cisco's install guide; mid = Cisco's 'rear-mount' figure (bracket turned round on the front holes), ~98 mm from our bracket model

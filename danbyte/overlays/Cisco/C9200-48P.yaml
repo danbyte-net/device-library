@@ -51,7 +51,7 @@ model3d:
     front: assets/Cisco/C9200-48P.front.webp
     rear: assets/Cisco/C9200-48P.rear.webp
     iso: assets/Cisco/C9200-48P.iso.webp
-    model_sha256: 7316e60c2c8e2229314158d585a2610d05cc55d85fea81ee0668f57bd1cf8435
+    model_sha256: de135f2bea88ca8e30088c5be95340cf61e7c2e5f2b976f5ce8fdbc00dfc25f2
     modules: {Network Module: C9200-NM-4X, FAN 1: FAN-T2, FAN 2: FAN-T2, PS-0: PWR-C6-1KWAC, PS-1: PWR-C6-1KWAC}
 
 # rack mounting (spec 1.11 section 8) from Cisco's install guide; mid = Cisco's 'rear-mount' figure (bracket turned round on the front holes), ~98 mm from our bracket model

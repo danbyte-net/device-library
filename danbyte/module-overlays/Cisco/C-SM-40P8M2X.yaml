@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=../../schema/module-overlay.schema.json
 format: danbyte-library/v1
 upstream: module-types/Cisco/C-SM-40P8M2X.yaml
-bay_width: 2
 meta:
   category: module
   module_kind: network-module
@@ -19,6 +18,7 @@ meta:
       title: Cisco Catalyst 8300 Series Edge Platforms Data Sheet
       url: https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/datasheet-c78-744088.html
 
+bay_width: 2
 comments: '[Cisco Catalyst 8000 SM-Based Switching Modules Data Sheet](https://www.cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/catalyst-8000-sm-switch-module-ds.html)'
 interfaces:
   remove:
@@ -377,7 +377,7 @@ model3d:
     front: assets/Cisco/C-SM-40P8M2X.front.webp
     rear: assets/Cisco/C-SM-40P8M2X.rear.webp
     iso: assets/Cisco/C-SM-40P8M2X.iso.webp
-    model_sha256: 1f85855d82158fcd1a2fb77df6fc8a7da92768cc7e34c36afcc9a868c1ccc26d
+    model_sha256: e31400497dd931b2a0d09197c945e7bf86e9a206a4902113432ab0aaa0cb2c20
   leds:
     EN: {source: module.status}
     port:*: {source: interface.oper_status}

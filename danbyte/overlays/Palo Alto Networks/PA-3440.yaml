@@ -44,7 +44,7 @@ model3d:
     front: assets/PaloAlto/PA-3440.front.webp
     rear: assets/PaloAlto/PA-3440.rear.webp
     iso: assets/PaloAlto/PA-3440.iso.webp
-    model_sha256: 3d2da5ef832231184acbed7dec276a1c2819fb0b89d77ef25d2683c33febb78b
+    model_sha256: c9eb06659ecffb2eee4c8ba09f10c9652914744c3a8f8b7b7cc1c2a5500d71f6
     modules:
       PS1: 450W AC Power Supply (PA-3400 / PA-1400 Series)
       PS2: 450W AC Power Supply (PA-3400 / PA-1400 Series)
@@ -82,8 +82,6 @@ model3d:
     SPEED_ha1-a: {source: none}
     SPEED_ha1-b: {source: none}
     SPEED_management: {source: none}
-    CON_L: {source: none}
-    CON_R: {source: none}
     BRK_27: {source: none}
     BRK_28: {source: none}
     BRK_31: {source: none}

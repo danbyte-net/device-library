@@ -30,10 +30,10 @@ comments: 'UniFi Switch Pro XG 8PoE, 10G 8-Port Switch with 802.3bt PoE++, (60W 
 
   '
 
-# real size (Danbyte 2026-12-13): tech specs 210.4 x 173.8 x 43.7 mm; the modelled feet add 0.75 mm
+# height_mm / depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); with the feet and the prints
 width_mm: 210.4
-height_mm: 43.7
-depth_mm: 173.8
+height_mm: 44.5
+depth_mm: 174.3
 rack_width: half
 interfaces:
   SFP+ 1:

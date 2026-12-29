@@ -44,7 +44,7 @@ model3d:
     front: assets/PaloAlto/PA-3420.front.webp
     rear: assets/PaloAlto/PA-3420.rear.webp
     iso: assets/PaloAlto/PA-3420.iso.webp
-    model_sha256: 1119d82511f669102ed227da7ad31a0e518dbc694d716ec04429e39aebb9d5fc
+    model_sha256: f5851d513a0d82fecb4ef728aeb33b7f2a7648eb88b61b6c4bfbd9f7c45ee4bf
     modules:
       PS1: 450W AC Power Supply (PA-3400 / PA-1400 Series)
       PS2: 450W AC Power Supply (PA-3400 / PA-1400 Series)
@@ -82,8 +82,6 @@ model3d:
     SPEED_ha1-a: {source: none}
     SPEED_ha1-b: {source: none}
     SPEED_management: {source: none}
-    CON_L: {source: none}
-    CON_R: {source: none}
     port:*: {source: interface.oper_status}
 
 # rack_mount (spec 1.11): the four-post kit (PAN-PA-3400-RACK4, HW ref) ships in the box (QSG); ears in the
