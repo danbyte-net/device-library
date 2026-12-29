@@ -2,12 +2,12 @@
 format: danbyte-library/v1
 id: cisco-catalyst-9500
 name: Cisco Catalyst 9500
-version: 1.6.84
+version: 1.6.85
 license: CC-BY-4.0
 author: Christian Rose
 description: Catalyst 9500 switches with their network modules, power supplies and fans.
 blender: 5.3
-spec: 1.15
+spec: 1.18
 requires: [generic-connectors, port-parts]
 types:
   device: [Cisco/C9500-16X, Cisco/C9500-24Y4C, Cisco/C9500-32C, Cisco/C9500-40X, Cisco/C9500-48Y4C]

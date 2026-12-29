@@ -2,12 +2,12 @@
 format: danbyte-library/v1
 id: generic-connectors
 name: Generic connectors
-version: 1.6.84
+version: 1.6.85
 license: CC-BY-4.0
 author: Christian Rose
 description: The plugs drawn at cabled ports - RJ45, LC, MPO, IEC power - and generic SFP and QSFP bodies.
 blender: 5.3
-spec: 1.15
+spec: 1.18
 types:
   pluggable:
     - Generic/IEC-C13

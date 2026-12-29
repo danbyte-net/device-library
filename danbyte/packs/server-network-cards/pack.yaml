@@ -2,12 +2,12 @@
 format: danbyte-library/v1
 id: server-network-cards
 name: Server network cards
-version: 1.6.84
+version: 1.6.85
 license: CC-BY-4.0
 author: Christian Rose
 description: OCP 3.0, Dell rNDC and PCIe network cards from Dell, Intel and Broadcom, for any server with a matching slot.
 blender: 5.3
-spec: 1.15
+spec: 1.18
 requires: [generic-connectors]
 types:
   module:

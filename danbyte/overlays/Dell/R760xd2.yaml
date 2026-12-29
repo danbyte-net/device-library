@@ -34,63 +34,124 @@ module-bays:
       label: '0'
       position: '0'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 1
       label: '1'
       position: '1'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 2
       label: '2'
       position: '2'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 3
       label: '3'
       position: '3'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 4
       label: '4'
       position: '4'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 5
       label: '5'
       position: '5'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 6
       label: '6'
       position: '6'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 7
       label: '7'
       position: '7'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 8
       label: '8'
       position: '8'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 9
       label: '9'
       position: '9'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 10
       label: '10'
       position: '10'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
     - name: Drive 11
       label: '11'
       position: '11'
       modules: ['3.5in SAS/SATA drive, 16G carrier']
-      why: 'inside the chassis and not modelled: no bays (REVIEW-33: mid-bay cages left out)'
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 12
+      label: '12'
+      position: '12'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 13
+      label: '13'
+      position: '13'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 14
+      label: '14'
+      position: '14'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 15
+      label: '15'
+      position: '15'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 16
+      label: '16'
+      position: '16'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 17
+      label: '17'
+      position: '17'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 18
+      label: '18'
+      position: '18'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 19
+      label: '19'
+      position: '19'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 20
+      label: '20'
+      position: '20'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 21
+      label: '21'
+      position: '21'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 22
+      label: '22'
+      position: '22'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
+    - name: Drive 23
+      label: '23'
+      position: '23'
+      modules: ['3.5in SAS/SATA drive, 16G carrier']
+      why: "slot numbers from 0, as in Dell's service manual: 0 to 11 in front, 12 to 23 in the mid bay in the same order"
 
+# pull_out_mm 440: the hinge line lies 388 mm behind the front, the cage and its hinge strip end at 441 mm.
 model3d:
   file: assets/Dell/R760xd2.glb
   far: assets/Dell/R760xd2.far.glb
@@ -120,11 +181,18 @@ model3d:
     ACT_Gig-E 2: {source: none}
     ACT_iDRAC: {source: none}
     port:*: {source: interface.oper_status}
+  views:
+    - id: mid-bay
+      name: Mid bay
+      camera: front-high
+      look_at: part:Mid Bay
+      pull_out_mm: 440
+      play: Mid Bay Open
   renders:
     front: assets/Dell/R760xd2.front.webp
     rear: assets/Dell/R760xd2.rear.webp
     iso: assets/Dell/R760xd2.iso.webp
-    model_sha256: bfbe3dcf1fdf105a7de7cc67e38934a1197ebacd299cc3f424785a16d15339bd
+    model_sha256: 58e379a189b1dbbf8efc97b5610b8fb32457c6e0a343d8b0fe1495f7ea783282
     modules:
       PSU-1: DELL-PSU-60MM-1400W
       PSU-2: DELL-PSU-60MM-1400W
@@ -141,6 +209,18 @@ model3d:
       Drive 9: 3.5in SAS/SATA drive, 16G carrier
       Drive 10: 3.5in SAS/SATA drive, 16G carrier
       Drive 11: 3.5in SAS/SATA drive, 16G carrier
+      Drive 12: 3.5in SAS/SATA drive, 16G carrier
+      Drive 13: 3.5in SAS/SATA drive, 16G carrier
+      Drive 14: 3.5in SAS/SATA drive, 16G carrier
+      Drive 15: 3.5in SAS/SATA drive, 16G carrier
+      Drive 16: 3.5in SAS/SATA drive, 16G carrier
+      Drive 17: 3.5in SAS/SATA drive, 16G carrier
+      Drive 18: 3.5in SAS/SATA drive, 16G carrier
+      Drive 19: 3.5in SAS/SATA drive, 16G carrier
+      Drive 20: 3.5in SAS/SATA drive, 16G carrier
+      Drive 21: 3.5in SAS/SATA drive, 16G carrier
+      Drive 22: 3.5in SAS/SATA drive, 16G carrier
+      Drive 23: 3.5in SAS/SATA drive, 16G carrier
 
 # rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at
 rack_mount:

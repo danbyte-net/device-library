@@ -1,0 +1,31 @@
+---
+manufacturer: Cisco
+model: CW9178I
+slug: cisco-cw9178i
+part_number: CW9178I
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 1.87
+weight_unit: kg
+comments: '[Cisco Wireless 9178 Series Access Points Data Sheet](https://www.cisco.com/site/us/en/products/collateral/networking/wireless/access-points/wireless-9178-series-access-points-ds.html)'
+interfaces:
+  - name: Dot11Radio0
+    type: ieee802.11be
+  - name: Dot11Radio1
+    type: ieee802.11be
+  - name: Dot11Radio2
+    type: ieee802.11be
+  - name: Dot11Radio3
+    type: ieee802.11be
+  - name: GigabitEthernet0
+    type: 10gbase-t
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+  - name: GigabitEthernet1
+    type: 10gbase-t
+    poe_mode: pd
+    poe_type: type3-ieee802.3bt
+console-ports:
+  - name: console
+    type: rj-45

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Cisco/C8235-G2.yaml
+meta:
+  category: router
+  roles: [edge, wan, sdwan]
+  family: Cisco 8200 Secure Routers
+  summary: 'Fanless desktop secure router: 8 x 2.5G RJ45 (4 with optional PoE), 2 x 1/10G SFP+, one PIM slot for cellular, RJ45 management.'
+  links:
+    - kind: datasheet
+      title: Cisco 8200 Series Secure Routers Data Sheet
+      url: https://www.cisco.com/site/us/en/products/collateral/networking/sdwan-routers/8000-secure-routers/8200-series-secure-routers-ds.html
+    - kind: install-guide
+      title: Hardware Installation Guide for the Cisco 8200 Series Secure Routers
+      url: https://www.cisco.com/c/en/us/td/docs/routers/secure-routers/sec-8200-series/hardware-installation-guide/secure-8200-series-hig/overview.html
+
+# real size: data sheet, 1.65 x 8.9 x 12.7 in (H x D x W), height with the rubber feet; depth_mm = the model with everything that stands out in front and behind
+width_mm: 322.6
+height_mm: 41.9
+depth_mm: 236.8
+model3d:
+  file: assets/Cisco/C8235-G2.glb
+  far: assets/Cisco/C8235-G2.far.glb
+  empty: filler
+  renders:
+    front: assets/Cisco/C8235-G2.front.webp
+    rear: assets/Cisco/C8235-G2.rear.webp
+    iso: assets/Cisco/C8235-G2.iso.webp
+    model_sha256: bc4f12e974beca58d5b7e61daddaa11ac71e4c71a40e7ffc279d51475c03201e
+  leds:
+    STATUS: {source: device.status}
+    STATUS_FRONT: {source: device.status}
+    POE: {source: none}
+    BEACON: {source: none}
+    port:*: {source: interface.oper_status}
+    ACT_MGMT: {source: none}
+    ACT_0/0/0: {source: none}
+    ACT_0/0/1: {source: none}
+    ACT_0/0/2: {source: none}
+    ACT_0/0/3: {source: none}
+    ACT_0/0/4: {source: none}
+    ACT_0/0/5: {source: none}
+    ACT_0/0/6: {source: none}
+    ACT_0/0/7: {source: none}
+
+# rack_mount (REVIEW-22 answer 2): a desktop unit, no ears (Cisco's rack tray is a separate part)
+rack_mount: {ears: false}
