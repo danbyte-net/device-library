@@ -258,3 +258,31 @@ def test_module_type_keeps_the_base_the_library_has(tmp_path):
     split_pack(repo, _module_pack(tmp_path, "X1-PWR-1"))
     overlay = m.load_file(repo.danbyte / "module-overlays/Acme/PWR-1.yaml")
     assert overlay["upstream"] == f"danbyte/{base}"
+
+
+def test_whys_over_several_lines():
+    whys, keys, _header = comment_whys("""---
+model: X
+interfaces:
+  # danbyte: one terminal block for both inputs, 37-57
+  # VDC; 266 W maximum
+  - name: A
+    type: other
+  # danbyte: from the data sheet.
+  # danbyte: renamed
+  - name: B
+  # danbyte: about C
+
+  # from upstream
+  - name: C
+rack_mount:
+  # danbyte: from the
+  # install guide
+  ears: true
+""")
+    assert whys == {
+        ("interfaces", "A"): "one terminal block for both inputs, 37-57 VDC; 266 W maximum",
+        ("interfaces", "B"): "from the data sheet; renamed",
+        ("interfaces", "C"): "about C",
+    }
+    assert keys == {"rack_mount": "from the install guide"}

@@ -74,20 +74,27 @@ def comment_whys(text: str) -> tuple[dict[tuple[str, str], str], dict[str, str],
     ``({(section, name): why}, {top-level key: why}, header)``. A comment right
     above a list item belongs to that item; one above or just inside a
     top-level key (before any item) belongs to the key; comments before the
-    first key are the file's header."""
+    first key are the file's header. Plain comment lines right after a marked
+    one go on with it, and several marked ones above one entry are joined."""
     whys: dict[tuple[str, str], str] = {}
     key_whys: dict[str, str] = {}
     header: list[str] = []
-    section, pending, seen_key = None, None, False
+    section, pending, seen_key, goes_on = None, None, False, False
     for line in text.splitlines():
         c = COMMENT.match(line)
         if c:
             if not seen_key:
                 header.append(c.group(1))
             else:
-                pending = c.group(1)
+                pending = f"{pending.rstrip('.;')}; {c.group(1)}" if pending else c.group(1)
+                goes_on = True
             continue
-        if not line.strip() or line.lstrip().startswith("#") or line.strip() == "---":
+        bare = line.strip()
+        if goes_on and bare.startswith("#") and bare.strip("# "):
+            pending += " " + bare.lstrip("#").strip()
+            continue
+        goes_on = False
+        if not bare or bare.startswith("#") or bare == "---":
             continue
         k = TOP_KEY.match(line)
         if k:
