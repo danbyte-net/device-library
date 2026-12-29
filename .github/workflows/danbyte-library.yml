@@ -69,3 +69,32 @@ jobs:
           path: site-data
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # The same catalog on library.danbyte.net (Cloudflare R2). The key can only
+  # write to that bucket, and only master can use it. Skipped until the
+  # repository variable is set.
+  r2:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && vars.PUBLISH_R2 == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: r2
+      url: https://library.danbyte.net/packs.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: site-data
+      - name: Copy what changed
+        run: PYTHONPATH=danbyte/tools python -m danbyte_lib.r2 site-data
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: danbyte-library
