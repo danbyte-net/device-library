@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schema/module-overlay.schema.json
 format: danbyte-library/v1
 upstream: module-types/Cisco/C-SM-40P8M2X.yaml
+bay_width: 2
 meta:
   category: module
   module_kind: network-module

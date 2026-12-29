@@ -86,6 +86,8 @@ The 3D model of a device or module type (export spec §1-§8). Danbyte assembles
 | `front` | one of `+z`, `-z`, `+x`, `-x` |  | The axis the model's front faces, when not +Z. |
 | `leds` | map of name → [ledBinding](#ledbinding) |  | LED id → binding. Keys are the `led:` mesh names without `led:`; `port:*` covers every `led:port:` LED. An LED without an entry stays off. |
 | `renders` | [renders](#renders) |  | Device types: face photos rendered in Blender from the model (export spec §12). Danbyte stores them as the type's photos and places its ports on them. |
+| `views` | list of [view](#view) |  | Device types: views that open a part of the device - a lid, a cage with drives (export spec §15). Buttons beside Front, Rear, Top and 3D in Danbyte's viewer. |
+| `inside` | [glbPath](#glbpath) |  | A model of what is inside, for a view with `needs: inside`. Same origin as `file`; ≤ 120,000 triangles, ≤ 4 MB. Stored and not shown yet. |
 
 Example:
 
@@ -610,3 +612,43 @@ Port types Danbyte reads that NetBox doesn't list yet, by component class. A mer
 NetBox's `port-mappings`: which front port position is wired to which rear port position. Replaces upstream's list whole.
 
 Type: list of mapping
+
+### view
+
+One view of a device's 3D model with parts that move (export spec §15). Either `move`, or `play` for an animation made in Blender.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (pattern) | yes | The view in the page's address. Unique in the type. |
+| `name` | string | yes | The text on the button: short, in plain words. |
+| `camera` | one of `front`, `rear`, `top`, `left`, `right`, `front-high`, `rear-high` |  | Where the camera stands; left and right as seen from the front. Without it the model needs an empty `view:<id>`. |
+| `look_at` | string (pattern) |  | The part the camera looks at. Left out: the whole device. |
+| `pull_out_mm` | number (1–2000) |  | How far the device comes out of a rack. Stored and not used yet. |
+| `needs` | one of `inside` |  | `inside`: the view needs `model3d.inside`. Not offered yet. |
+| `move` | list of [viewMove](#viewmove) |  | The parts that move. |
+| `play` | string |  | The name of an animation in the model. Its first frame is the closed device; it lasts 0.3 to 3 seconds. |
+
+Example:
+
+```yaml
+id: mid-bay
+name: Mid bay
+camera: front-high
+look_at: part:Mid Bay
+move:
+  - {part: Lid, slide: 250, then: hide}
+  - {part: Mid Bay, turn: 28, step: 2}
+```
+
+### viewMove
+
+How one part moves in a view.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `part` | string | yes | The name of a `part:` node, without `part:`. |
+| `turn` | number (-360–360) |  | Degrees around the part's `axis`, clockwise looking along its arrow. |
+| `slide` | number (-3000–3000) |  | Millimetres along the part's `axis`. |
+| `then` | one of `hide` |  | `hide`: the part goes away when it has moved. |
+| `hide` | `true` |  | The part goes away without moving. |
+| `step` | integer (1–4) |  | Step 2 starts when step 1 has ended. Closing goes the other way round. |

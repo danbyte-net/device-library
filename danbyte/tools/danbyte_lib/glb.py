@@ -12,8 +12,8 @@ Rules kept from ``check_glb.py``:
   checked only when Pillow is installed (§6a);
 - a far LOD has at most its LED, cover and empty meshes + 10 draw calls (§5).
 
-Added from ``verify_glb.py`` and the spec's §10: no cameras, animations,
-skins or external references; Draco, KTX2 and lights are refused; every
+Added from ``verify_glb.py`` and the spec's §10: no cameras, skins
+or external references, and animations only where a view plays them (§15); Draco, KTX2 and lights are refused; every
 ``led:`` mesh uses the ``LED`` material; triangle and file-size budgets.
 Name checks against the YAML live in ``validate``.
 """
@@ -23,6 +23,7 @@ import collections
 import hashlib
 import io
 import json
+import re
 import struct
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -42,6 +43,7 @@ MB = 1024 * 1024
 #: (triangles, bytes) budgets by part class, full and far (spec §5, §13, §14).
 BUDGETS = {
     "chassis": {"full": (150_000, 8 * MB), "far": (15_000, 1 * MB)},
+    "inside": {"full": (120_000, 4 * MB)},
     "module": {"full": (30_000, 8 * MB), "far": (3_000, 1 * MB)},
     "transceiver": {"full": (1_500, 200 * 1024)},
     "plug": {"full": (2_000, 200 * 1024)},
@@ -51,6 +53,8 @@ BUDGETS = {
     # Drawn once per port: Danbyte warns past 3,000 triangles (api.port_parts).
     "port-part": {"full": (3_000, 1 * MB)},
 }
+#: The empty a part turns about or slides along; Blender numbers a copy.
+AXIS = re.compile(r"^axis(\.\d+)?$")
 #: Danbyte refuses any glb over this (api.model_3d).
 HARD_MAX = 25 * MB
 
@@ -71,6 +75,9 @@ class GlbReport:
     problems: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     lfs_pointer: bool = False
+    #: The names of its animations, and of the parts with an ``axis`` empty.
+    animations: list[str] = field(default_factory=list)
+    axes: set[str] = field(default_factory=set)
 
     def prefixed(self, kind: str) -> set[str]:
         """Node names starting ``kind:`` with the prefix dropped."""
@@ -111,11 +118,13 @@ def _image(j, b, start, ref):
     return Image.open(io.BytesIO(b[off:off + bv["byteLength"]])).convert("RGB")
 
 
-def check(path: Path, budget: str | None = None, *, far: bool | None = None) -> GlbReport:
+def check(path: Path, budget: str | None = None, *, far: bool | None = None,
+          animated: bool = False) -> GlbReport:
     """Check one glb. ``budget`` is a ``BUDGETS`` key (None: no budget check).
 
     Over the file-size budget is a problem (the plan enforces sizes); over the
-    triangle budget is a warning (Danbyte notes it but draws the model)."""
+    triangle budget is a warning (Danbyte notes it but draws the model).
+    ``animated``: a view plays an animation, so the file may have them."""
     path = Path(path)
     r = GlbReport(path=path)
     if is_lfs_pointer(path):
@@ -135,8 +144,14 @@ def check(path: Path, budget: str | None = None, *, far: bool | None = None) -> 
     ext = set(j.get("extensionsUsed", [])) | set(j.get("extensionsRequired", []))
     if ext - ALLOWED_EXT:
         probs.append(f"extensions not allowed: {sorted(ext - ALLOWED_EXT)}")
+    r.animations = [str(a.get("name", "")) for a in j.get("animations", [])]
+    for n in nodes:
+        name = str(n.get("name", ""))
+        if name.startswith("part:") and any(
+                AXIS.match(str(nodes[c].get("name", ""))) for c in n.get("children", [])):
+            r.axes.add(name[len("part:"):])
     for k in ("cameras", "animations", "skins"):
-        if j.get(k):
+        if j.get(k) and not (k == "animations" and animated):
             probs.append(f"has {k} (spec §10)")
     if any("uri" in x for x in j.get("buffers", [])) or any("uri" in x for x in j.get("images", [])):
         probs.append("external file references (spec §10)")

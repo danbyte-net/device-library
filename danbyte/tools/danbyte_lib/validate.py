@@ -99,6 +99,8 @@ class Validator:
                     self.upstream_schema_dir, self.schema_dir, e.kind, m.strip_danbyte(merged))]
         if e.kind in ("device", "module"):
             self._danbyte_refs(merged, r)
+            if e.kind == "module" and (merged.get("model3d") or {}).get("views"):
+                r.errors.append("model3d.views: only a device type has views")
         if e.kind == "pluggable":
             self._pluggable(e.data, r)
         if self.assets:
@@ -122,6 +124,9 @@ class Validator:
             for gl in globs:
                 if not any(fnmatch.fnmatchcase(b, gl) for b in bays):
                     r.warnings.append(f"model3d.leds.{led}: bays {gl!r} match no module bay")
+        ids = [str(v.get("id")) for v in block.get("views") or [] if isinstance(v, dict)]
+        for i in sorted({i for i in ids if ids.count(i) > 1}):
+            r.errors.append(f"model3d.views: {i} is there twice")
         meta = merged.get("meta") if isinstance(merged.get("meta"), dict) else {}
         if meta.get("category") == "module" and not meta.get("module_kind"):
             r.warnings.append("meta: a module should say its module_kind")
@@ -157,16 +162,24 @@ class Validator:
         if not block:
             return
         budget = _budget_of(e)
+        views = [v for v in block.get("views") or [] if isinstance(v, dict)]
+        plays = any(v.get("play") for v in views)
         full = self._file(block.get("file"), "model3d.file", r)
         far = self._file(block.get("far"), "model3d.far", r)
         reports = {}
         for key, path in (("model3d.file", full), ("model3d.far", far)):
             if path is None:
                 continue
-            rep = g.check(path, budget, far=(key == "model3d.far"))
+            rep = g.check(path, budget, far=(key == "model3d.far"),
+                          animated=plays and key == "model3d.file")
             reports[key] = rep
             r.errors += [f"{key} ({path.name}): {p}" for p in rep.problems]
             r.warnings += [f"{key} ({path.name}): {p}" for p in rep.warnings]
+        inside = self._file(block.get("inside"), "model3d.inside", r)
+        if inside is not None:
+            reports["model3d.inside"] = rep = g.check(inside, "inside")
+            r.errors += [f"model3d.inside ({inside.name}): {p}" for p in rep.problems]
+            r.warnings += [f"model3d.inside ({inside.name}): {p}" for p in rep.warnings]
         renders = block.get("renders") if isinstance(block.get("renders"), dict) else {}
         for face in ("front", "rear", "iso"):
             if face in renders:
@@ -180,6 +193,7 @@ class Validator:
             return
         if e.kind in ("device", "module"):
             self._names(merged, block, rep, reports.get("model3d.far"), r)
+            self._views(views, block, rep, reports.get("model3d.inside"), r)
         elif e.kind == "pluggable":
             kind = e.data.get("kind")
             conn = str(e.data.get("connector") or "")
@@ -226,6 +240,46 @@ class Validator:
                 b = {n for n in far.prefixed(prefix) if not n.startswith("port:")}
                 if a != b:
                     r.warnings.append(f"model3d.far: {prefix}: names differ from the full model")
+
+    def _views(self, views: list[dict], block: dict, rep: g.GlbReport,
+               inside: g.GlbReport | None, r: Result) -> None:
+        """The views against the model's ``part:`` nodes (spec §15). What an
+        animation moves and how it starts is checked by Danbyte's
+        ``check_model_pack``."""
+        parts = rep.prefixed("part")
+        used: set[str] = set()
+        for v in views:
+            at = f"model3d.views.{v.get('id')}"
+            known, axes = set(parts), set(rep.axes)
+            if v.get("needs") == "inside":
+                if not block.get("inside"):
+                    r.errors.append(f"{at}: needs model3d.inside")
+                    continue
+                if inside is None:
+                    continue
+                known |= inside.prefixed("part")
+                axes |= inside.axes
+            moves = [m for m in v.get("move") or [] if isinstance(m, dict)]
+            names = [str(m.get("part")) for m in moves]
+            used |= set(names)
+            look = str(v.get("look_at") or "")[len("part:"):]
+            for name in dict.fromkeys([*names, look]):
+                if name and name not in known:
+                    r.errors.append(f"{at}: the model has no part:{name}")
+            for name in sorted({n for n in names if names.count(n) > 1}):
+                r.errors.append(f"{at}: part:{name} is in move twice")
+            for m in moves:
+                if ("turn" in m or "slide" in m) and m.get("part") in known - axes:
+                    r.errors.append(f"{at}: part:{m['part']} has no axis empty")
+            if v.get("play") and v["play"] not in rep.animations:
+                r.errors.append(f"{at}: the model has no animation {v['play']!r}")
+            if not v.get("camera") and f"view:{v.get('id')}" not in rep.names:
+                r.errors.append(f"{at}: needs a camera, or an empty view:{v.get('id')}")
+        for name in sorted(set(rep.animations) - {v.get("play") for v in views}):
+            r.warnings.append(f"model: no view plays the animation {name!r}")
+        if not any(v.get("play") for v in views):
+            for name in sorted(parts - used):
+                r.warnings.append(f"model: no view moves part:{name}")
 
     # -- packs, bases, stray assets ----------------------------------------
     def pack(self, path: Path, data: dict | None, err: str | None) -> Result:
@@ -438,7 +492,7 @@ class Validator:
 
 def _asset_refs(data: dict) -> set[str]:
     block = data.get("model3d") if isinstance(data.get("model3d"), dict) else {}
-    out = {block.get("file"), block.get("far")}
+    out = {block.get("file"), block.get("far"), block.get("inside")}
     renders = block.get("renders") if isinstance(block.get("renders"), dict) else {}
     out |= {renders.get(k) for k in ("front", "rear", "iso")}
     return {x for x in out if isinstance(x, str)}
