@@ -90,7 +90,8 @@ def comment_whys(text: str) -> tuple[dict[tuple[str, str], str], dict[str, str],
                 goes_on = True
             continue
         bare = line.strip()
-        if goes_on and bare.startswith("#") and bare.strip("# "):
+        if goes_on and bare.startswith("#") and bare.strip("# ") \
+                and not bare.startswith("# comments:"):   # upstream's own note
             pending += " " + bare.lstrip("#").strip()
             continue
         goes_on = False

@@ -272,8 +272,7 @@ interfaces:
   # danbyte: renamed
   - name: B
   # danbyte: about C
-
-  # from upstream
+  # comments: from upstream
   - name: C
 rack_mount:
   # danbyte: from the
