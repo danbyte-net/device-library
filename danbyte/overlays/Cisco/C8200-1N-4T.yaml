@@ -56,7 +56,7 @@ model3d:
     SFP_EN_0/0/2: {source: none}
     SFP_EN_0/0/3: {source: none}
 
-# rack_mount (REVIEW-25 answer 1; position corrected 2026-12-27): the C8200-RM-19 brackets (ordered separately) are
+# rack_mount (REVIEW-25 answer 1; position corrected 2026-12-27): the C8200-RM-19 brackets (ordered separately) are modelled on the chassis. HIG 'Install and Connect' offers I/O-side mounting, "recessed to allow space for the RFID badge" (default), and power-input-side mounting, "flush". The guide gives no recess figure. The bracket gives it: on the power side it is flush with the rear face and sits on the screw holes 9.2 mm from that face; on the I/O side the same bracket sits on the holes 28.6 mm from the front face, so the front face stands 19 mm (+-1) in front of the ears (was -4: wrong direction)
 rack_mount:
   ears: true
   positions: {front: 19, reversed: 0}

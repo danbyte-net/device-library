@@ -15,7 +15,7 @@ meta:
       title: Hardware Installation Guide for the Cisco 8200 Series Secure Routers
       url: https://www.cisco.com/c/en/us/td/docs/routers/secure-routers/sec-8200-series/hardware-installation-guide/secure-8200-series-hig/overview.html
 
-# real size: data sheet, 1.65 x 8.9 x 12.7 in (H x D x W), height with the rubber feet; depth_mm = the model with everything that stands out in front and behind
+# real size: data sheet, 1.65 x 8.9 x 12.7 in (H x D x W), height with the rubber feet; depth_mm = the model with everything that stands out in front and behind (Danbyte fits the whole model into these sizes); the case alone is 226 mm deep
 width_mm: 322.6
 height_mm: 41.9
 depth_mm: 236.8

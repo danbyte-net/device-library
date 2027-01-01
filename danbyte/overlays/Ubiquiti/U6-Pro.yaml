@@ -21,7 +21,7 @@ meta:
     - https://help.ui.com/hc/en-us/articles/1500001268521-Ubiquiti-s-Vintage-and-Legacy-Products
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/U6-Pro.yaml
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front):
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front): dia 197 x 35 mm (Ubiquiti tech specs and data sheet), the unit without its mount; depth = back plane (the contact plane) to the dome
 width_mm: 197
 height_mm: 197
 depth_mm: 35

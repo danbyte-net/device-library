@@ -11,7 +11,7 @@ meta:
 module-bays:
   Port 1:
     modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
-    why: REVIEW-40 keystone ports (section 2), numbered left to right, top row first (printed above
+    why: REVIEW-40 keystone ports (section 2), numbered left to right, top row first (printed above each opening); every keystone module fits every port
   Port 2:
     modules: [GEN-KS-RJ45, GEN-KS-LCD, GEN-KS-SCS, GEN-KS-BLANK]
   Port 3:

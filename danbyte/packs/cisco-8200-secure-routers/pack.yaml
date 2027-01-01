@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: cisco-8200-secure-routers
 name: Cisco 8200 Secure Routers
-version: 1.6.85
+version: 1.6.86
 license: CC-BY-4.0
 author: Christian Rose
 description: Cisco C8235-G2 secure router. The C8231-G2 is in the Cisco Catalyst 8200 pack.

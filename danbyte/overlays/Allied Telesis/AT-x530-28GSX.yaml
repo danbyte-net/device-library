@@ -44,7 +44,7 @@ model3d:
     ID_dp: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): brackets supplied with the unit, no separate part number published; ears in
+# rack_mount (spec 1.11): brackets supplied with the unit, no separate part number published; ears in the flush front position. The guide also shows the front panel in front of and recessed behind the rack front (Fig. 28 / Fig. 52) without dimensions: those offsets are not given here
 rack_mount:
   ears: true
   positions: {front: 0}

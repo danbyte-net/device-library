@@ -52,7 +52,7 @@ model3d:
     LED2_X11: {source: none}
     LED2_MGMT: {source: none}
 
-# rack_mount (spec 1.11): ears with handles on the chassis front (guide rail figures, data sheet photo),
+# rack_mount (spec 1.11): ears with handles on the chassis front (guide rail figures, data sheet photo), inner rail channels screwed to the chassis sides, sliding rails from the rail kit in the box
 rack_mount:
   ears: true
   positions: {front: 0}

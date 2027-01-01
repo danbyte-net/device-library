@@ -70,7 +70,7 @@ model3d:
     SPEED_RJ45_port20: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11 / 1.15): two rack-mount brackets and 8 screws ship in the box (QuickStart Guide,
+# rack_mount (spec 1.11 / 1.15): two rack-mount brackets and 8 screws ship in the box (QuickStart Guide, package contents); no separate kit part number. Modelled as the pack's L bracket, ear flush with the front face (Fortinet publishes no bracket drawing)
 rack_mount:
   ears: true
   positions: {front: 0}

@@ -27,12 +27,12 @@ meta:
     - https://www.dell.com/en-us/work/shop/networkingwarranty/cp/networkingwarranty
     - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerSwitch-N3048.yaml
 
-# airflow (spec sheet: I/O side to PSU side), weight (spec sheet: 6.3 kg; with how many PSUs is not stated)
+# the upstream file (https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerSwitch-N3048.yaml, read 2026-12-06) reproduced line for line; our lines are marked # danbyte:; airflow (spec sheet: I/O side to PSU side), weight (spec sheet: 6.3 kg; with how many PSUs is not stated)
 airflow: front-to-rear
 weight: 6.3
 weight_unit: kg
 
-# size as modelled (Danbyte 2026-12-06: depth_mm = the model's measure): 434.0 x 43.5 face (IG p. 22);
+# size as modelled (Danbyte 2026-12-06: depth_mm = the model's measure): 434.0 x 43.5 face (IG p. 22); depth 439.1 = 407.0 chassis (IG p. 22 / spec sheet, without the handle) + 31.75 PSU handle (IG "PSU handle length 1.25 inches"; the N3000E guide gives 35) + 0.3 USB-A shell in front of the face; the PSU handle belongs to the seated PSU modules (the chassis glb alone ends at the rear panel's screws, about 409)
 width_mm: 434.0
 height_mm: 43.5
 depth_mm: 439.1
@@ -47,30 +47,30 @@ module-bays:
       label: '1'
       position: '1'
       modules: [200 W AC power supply (N3000 Series)]
-      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power port PS1 moved to the PSU module type (power port PS-{module}); bay names after the OS (PS-1 / PS-2); PS-1 is the left bay seen from the rear (UG Figure 3-21 print, ESTIMATE). Fan module: one FRU with two fans (IG Table 3); Slot 1: the rear expansion slot (IG p. 27, OS6 slot 1), SFP+ or 10GBASE-T module, ships with a blank. Dell names no part number for any of these modules (REVIEW-31): by model'
     - name: PS-2
       label: '2'
       position: '2'
       modules: [200 W AC power supply (N3000 Series)]
-      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power port PS1 moved to the PSU module type (power port PS-{module}); bay names after the OS (PS-1 / PS-2); PS-1 is the left bay seen from the rear (UG Figure 3-21 print, ESTIMATE). Fan module: one FRU with two fans (IG Table 3); Slot 1: the rear expansion slot (IG p. 27, OS6 slot 1), SFP+ or 10GBASE-T module, ships with a blank. Dell names no part number for any of these modules (REVIEW-31): by model'
     - name: Fan Module
       position: '1'
       modules: [Fan module (N3000 Series)]
-      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power port PS1 moved to the PSU module type (power port PS-{module}); bay names after the OS (PS-1 / PS-2); PS-1 is the left bay seen from the rear (UG Figure 3-21 print, ESTIMATE). Fan module: one FRU with two fans (IG Table 3); Slot 1: the rear expansion slot (IG p. 27, OS6 slot 1), SFP+ or 10GBASE-T module, ships with a blank. Dell names no part number for any of these modules (REVIEW-31): by model'
     - name: Slot 1
       position: '1'
       modules: [2-port SFP+ module (N3000 Series), 2-port 10GBASE-T module (N3000 Series)]
-      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power'
+      why: 'the PSUs are hot-swap modules (IG p. 27: two 200 W FRU bays, one PSU ships): upstream''s chassis power port PS1 moved to the PSU module type (power port PS-{module}); bay names after the OS (PS-1 / PS-2); PS-1 is the left bay seen from the rear (UG Figure 3-21 print, ESTIMATE). Fan module: one FRU with two fans (IG Table 3); Slot 1: the rear expansion slot (IG p. 27, OS6 slot 1), SFP+ or 10GBASE-T module, ships with a blank. Dell names no part number for any of these modules (REVIEW-31): by model'
 
 interfaces:
   add:
     - name: Tw1/0/1
       type: dell-stacking
-      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088 at 21 Gb (the community schema has no dell-stacking); which port is Tw1/0/1 is not stated (top modelled)
       after: Te1/0/2
     - name: Tw1/0/2
       type: dell-stacking
-      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088 at 21 Gb (the community schema has no dell-stacking); which port is Tw1/0/1 is not stated (top modelled)
       after: Tw1/0/1
 
 # model3d (spec section 8); the photos show both PSUs and the fan module fitted, Slot 1 with its blank (as shipped)
@@ -175,5 +175,5 @@ model3d:
     ACT_Tw1/0/2: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (Danbyte 2026-12-06): the N3048 mounts on Dell ReadyRails only (IG p. 29-34: inner chassis
+# rack_mount (Danbyte 2026-12-06): the N3048 mounts on Dell ReadyRails only (IG p. 29-34: inner chassis members screwed to the sides, the switch slides in "until it is flush with front of rack"; no fixed ears): the unit alone, faceplate on the post plane (front 0); ReadyRails are static rails; kit part number NOT FOUND
 rack_mount: {ears: false, rails: fixed}

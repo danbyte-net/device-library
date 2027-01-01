@@ -18,7 +18,7 @@ meta:
     - https://support.huawei.com/enterprise/en/doc/EDOC1000157300
     - https://support.huawei.com/enterprise/en/intelligent-servers/n2000-v3-pid-21599274/doc
 
-# depth_mm = the model with its modules seated, ear thumbscrews to the rear D-sub posts = the 748 mm of
+# depth_mm = the model with its modules seated, ear thumbscrews to the rear D-sub posts = the 748 mm of user guide table 1-10 (estimate: the guide does not say what the 748 mm includes)
 depth_mm: 748.0
 module-bays:
   PSU 1:
@@ -27,7 +27,7 @@ module-bays:
     modules: ['750W AC Platinum hot-swap power supply, Huawei N2000H V3']
   Disk 0:
     modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
-    why: 'REVIEW-33 drive bays, Huawei numbering (user guide p. 11-22): front 0-23 ''numbered 0 to 23 from top'
+    why: 'REVIEW-33 drive bays, Huawei numbering (user guide p. 11-22): front 0-23 ''numbered 0 to 23 from top down and from left to right'' (4 columns x 6 rows) = Disk 0-23; rear lower cage Rear 0-11, label 0-11 (Huawei: 24-35 with one RAID card, 0-11 with two; no chassis silkscreen known), top down, left to right seen from the rear; rear I/O module 1 A0 / B0 and I/O module 2 A1 / B1, top down. One Huawei 3.5 in carrier type (no carrier part number found: by model). The four built-in internal disks are not on a panel: no bays'
   Disk 1:
     modules: ['3.5in SAS/SATA drive, Huawei N2000H V3 carrier']
   Disk 2:
@@ -176,7 +176,7 @@ model3d:
       A1: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
       B1: 3.5in SAS/SATA drive, Huawei N2000H V3 carrier
 
-# rack_mount (spec 1.11): front mounting ear plates (user guide 'Installing a Front Mounting Ear Plate';
+# rack_mount (spec 1.11): front mounting ear plates (user guide 'Installing a Front Mounting Ear Plate'; separate parts, kit part number NOT FOUND), modelled, 482.6 mm over all (estimate: the figure reads ~484; the guide does not say whether its 447 mm width includes the ears: taken as the body width); rails: L-shaped guide rails (Huawei racks), adjustable guide rails (posts 543.5-848.5 mm) or holding rails (posts 610-914 mm) (user guide p. 36): fixed rails
 rack_mount:
   ears: true
   positions: {front: 0}

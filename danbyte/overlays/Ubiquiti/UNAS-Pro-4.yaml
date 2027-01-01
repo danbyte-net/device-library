@@ -18,12 +18,12 @@ meta:
   sources:
     - https://cdn.ecomm.ui.com/products/1e8ea561-a3af-4f50-92b4-b7ef3a37a66a/57a26501-13c9-4824-9e6e-f8913808a086.png
 
-# depth of the model from the ear front to the rearmost part (the safety latch on the C14 inlet; the body
+# depth of the model from the ear front to the rearmost part (the safety latch on the C14 inlet; the body is 400 mm, tech specs)
 depth_mm: 402.4
 module-bays:
   Drive 1:
     modules: [UNAS Pro 4 Drive Tray]
-    why: REVIEW-33 front drive bays, numbered 1-4 left to right as printed on the chassis strip below the bays;
+    why: 'REVIEW-33 front drive bays, numbered 1-4 left to right as printed on the chassis strip below the bays; one tray type (Ubiquiti sells no tray part number: by model, REVIEW-30)'
   Drive 2:
     modules: [UNAS Pro 4 Drive Tray]
   Drive 3:
@@ -51,7 +51,7 @@ model3d:
     RPS: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): ears in the box, front face flush with the ear plane (rack figures); a sliding
+# rack_mount (spec 1.11): ears in the box, front face flush with the ear plane (rack figures); a sliding rail kit is in the box too (four-post racks 600-1066 mm, square holes 9.5 mm: https://cdn.ecomm.ui.com/products/1e8ea561-a3af-4f50-92b4-b7ef3a37a66a/7ac9ad27-9377-44e0-b269-d833e7ac3fad.png); kit part numbers not published. The ears are modelled in the flush front position; no other ear position is shown by Ubiquiti
 rack_mount:
   ears: true
   positions: {front: 0}

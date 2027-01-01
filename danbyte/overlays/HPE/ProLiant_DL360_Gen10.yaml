@@ -17,22 +17,22 @@ meta:
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/HPE/ProLiant-DL360-Gen10.yaml
     - https://support.hpe.com/hpesc/public/docDisplay?docId=c04399819&page=GUID-B33760C1-3A5A-46BE-84D4-73E82041EE78.html&docLocale=en_US
 
-# part number 867959-B21 "HPE DL360 Gen10 8SFF CTO Server", listed under "CTO Models with embedded LOM"
+# part number 867959-B21 "HPE DL360 Gen10 8SFF CTO Server", listed under "CTO Models with embedded LOM" (QuickSpecs a00008159enw p. 34); upstream had P19766-B21, the "8SFF NC CTO Server" (p. 32) whose Network Choice models "do not include embedded LOM" (p. 31): the QuickSpecs rear view (and this model) shows the embedded 4 x 1GbE
 part_number: 867959-B21
 interfaces:
   add:
     - name: Gig-E 1
       type: 1000base-t
-      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the
+      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the upstream DL380 Gen10 / DL360 Gen9 files (same embedded 4 x 1GbE)
     - name: Gig-E 2
       type: 1000base-t
-      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the
+      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the upstream DL380 Gen10 / DL360 Gen9 files (same embedded 4 x 1GbE)
     - name: Gig-E 3
       type: 1000base-t
-      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the
+      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the upstream DL380 Gen10 / DL360 Gen9 files (same embedded 4 x 1GbE)
     - name: Gig-E 4
       type: 1000base-t
-      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the
+      why: the embedded 4 x 1GbE adapter (QuickSpecs p. 6 callout 7), fixed RJ45 numbered left to right; names as the upstream DL380 Gen10 / DL360 Gen9 files (same embedded 4 x 1GbE)
 
 module-bays:
   remove:
@@ -76,7 +76,7 @@ model3d:
     GIGE_4_ACT: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11, owner's server rule): the front flanks are part of the chassis (y 0 = their front
+# rack_mount (spec 1.11, owner's server rule): the front flanks are part of the chassis (y 0 = their front face); the server rides on sliding rails (QuickSpecs: "Server does not support shelf mounted rail kits") Easy Install rails (a00008159enw p. 31; the kit's part number is not legible in the text layer)
 rack_mount:
   ears: true
   positions: {front: 0}

@@ -19,7 +19,7 @@ meta:
   sources:
     - https://cdn.ecomm.ui.com/products/1e8ea561-a3af-4f50-92b4-b7ef3a37a66a/57a26501-13c9-4824-9e6e-f8913808a086.png
 
-# one white dot per tray (front render); meaning NOT verified (a help-page snippet: white with a
+# one white dot per tray (front render); meaning NOT verified (a help-page snippet: white with a drive, amber on a drive error)
 model3d:
   file: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.glb
   far: assets/Ubiquiti/UBNT-DRIVE-TRAY-35.far.glb

@@ -29,52 +29,52 @@ module-bays:
       label: '0'
       position: '0'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 1
       label: '1'
       position: '1'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 2
       label: '2'
       position: '2'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 3
       label: '3'
       position: '3'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 4
       label: '4'
       position: '4'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 5
       label: '5'
       position: '5'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 6
       label: '6'
       position: '6'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 7
       label: '7'
       position: '7'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 8
       label: '8'
       position: '8'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
     - name: Drive 9
       label: '9'
       position: '9'
       modules: ['2.5in SAS/SATA drive, 16G carrier', '2.5in NVMe drive, 16G carrier']
-      why: 'Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R660xs ISM (no label figure): ESTIMATE column by column, top first (0 over 1,; 2 over 3 ... 8 over 9), as Dell''s label figures of the R740 / R760 / R760xd2 number stacked rows; Horizontal slots: the bay empties turn the (vertical) 2.5in module head left'
 
 model3d:
   file: assets/Dell/R660xs.glb
@@ -125,7 +125,7 @@ model3d:
       Drive 8: 2.5in SAS/SATA drive, 16G carrier
       Drive 9: 2.5in SAS/SATA drive, 16G carrier
 
-# rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at
+# front drive configuration modelled: 10 x 2.5-inch SAS/SATA/NVMe (ISM front view figure 3; first row of the ISM chassis dimensions table); drive slots are module bays (REVIEW-33); the optional front bezel is not modelled (ISM chassis dimensions: Za 22.00 mm without bezel); the OCP 3.0 opening (ISM rear view item 8) has no upstream module bay: modelled as a fixed blank; rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at y 0, sliding rail kit (ISM 'Rail sizing and rack compatibility matrix'); the ear's rack face is Za = 22.0 mm behind
 rack_mount:
   ears: true
   positions: {front: 0}

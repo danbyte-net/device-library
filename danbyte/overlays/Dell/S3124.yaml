@@ -20,14 +20,14 @@ meta:
       url: https://dl.dell.com/content/manual40229419-dell-networking-s3100-series-installation-guide-march-2022.pdf?language=en-us
   sources: ['https://www.dell.com/en-us/lp/networking-warranty']
 
-# real size (unit alone, Danbyte 2026-12-06): face 434 x 43.5 mm (DS / IG), chassis depth 407 mm (DS / IG); depth_mm = what the model measures with its
+# real size (unit alone, Danbyte 2026-12-06): face 434 x 43.5 mm (DS / IG), chassis depth 407 mm (DS / IG); depth_mm = what the model measures with its modules seated (body 407 mm + the handles, ESTIMATE reach)
 width_mm: 434.0
 height_mm: 43.5
 depth_mm: 420.2
 interfaces:
   StackPort 1/29:
     type: dell-stacking
-    why: 'rear stacking ports (DS: "2 rear stacking ports (21Gbps)"; mini-SAS SFF-8088 receptacles, printed 29 / 30);'
+    why: 'rear stacking ports (DS: "2 rear stacking ports (21Gbps)"; mini-SAS SFF-8088 receptacles, printed 29 / 30); type dell-stacking (Danbyte''s Stacking group; the community schema has none); OS9 shows them as 1/29, 1/30 in `show system stack-ports`: the name StackPort is ours'
   StackPort 1/30: {type: dell-stacking}
 
 module-bays:
@@ -121,5 +121,5 @@ model3d:
     ACT_StackPort 1/30: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (Danbyte 2026-12-06): Dell ReadyRails only (inner rails on the chassis sides, no ears of its
+# rack_mount (Danbyte 2026-12-06): Dell ReadyRails only (inner rails on the chassis sides, no ears of its own); the guide gives no faceplate offset from the post
 rack_mount: {ears: false, rails: fixed}

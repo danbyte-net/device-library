@@ -22,15 +22,15 @@ aux-ports:
     - name: CLK/TOD/MON
       type: other
       description: Clock port (CLK) / high-precision time port (TOD) / outdoor cabinet monitoring port (MON), legend 9
-      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component'
+      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component type: aux ports of type other (as the IE-9310 alarm port)'
     - name: EXT/S1
       type: other
       description: NE cascading port / asynchronous data port, legend 8
-      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component'
+      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component type: aux ports of type other (as the IE-9310 alarm port)'
     - name: ALMI/ALMO
       type: other
       description: alarm input / output port, legend 10
-      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component'
+      why: 'the three service RJ45 jacks (QIG-IN legend 8-10, printed names as the 2E): no NetBox component type: aux ports of type other (as the IE-9310 alarm port)'
 
 # model3d (spec section 8); no bays
 model3d:

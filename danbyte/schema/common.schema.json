@@ -13,7 +13,7 @@
       "description": "Why Danbyte adds or changes this: required on every addition and removal, so a reviewer sees it was deliberate and can offer it upstream to NetBox. Name the source (install guide, data sheet, the hardware itself).",
       "type": "string",
       "minLength": 3,
-      "maxLength": 500,
+      "maxLength": 1000,
       "examples": [
         "StackPower receptacle on the rear panel (Cisco C9300 HIG); upstream has no StackPower ports"
       ]

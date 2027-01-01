@@ -19,7 +19,7 @@ meta:
   sources:
     - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerEdge-R420.yaml
 
-# depth_mm (Danbyte B5) = the model with its PSUs seated, ear front to the PSU handle: Dell Za + Zc =
+# depth_mm (Danbyte B5) = the model with its PSUs seated, ear front to the PSU handle: Dell Za + Zc = 21.0 + 642.3; Za + Zb = 628.0 to the rear wall
 depth_mm: 663.3
 module-bays:
   PSU 1:
@@ -31,22 +31,22 @@ module-bays:
       label: '0'
       position: '0'
       modules: ['3.5in SAS/SATA drive, 12G carrier']
-      why: (Danbyte B4)
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R420 Owner''s Manual (no numbered 3.5-inch figure): ESTIMATE 0-3 left to right; (Danbyte B4)'
     - name: Drive 1
       label: '1'
       position: '1'
       modules: ['3.5in SAS/SATA drive, 12G carrier']
-      why: (Danbyte B4)
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R420 Owner''s Manual (no numbered 3.5-inch figure): ESTIMATE 0-3 left to right; (Danbyte B4)'
     - name: Drive 2
       label: '2'
       position: '2'
       modules: ['3.5in SAS/SATA drive, 12G carrier']
-      why: (Danbyte B4)
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R420 Owner''s Manual (no numbered 3.5-inch figure): ESTIMATE 0-3 left to right; (Danbyte B4)'
     - name: Drive 3
       label: '3'
       position: '3'
       modules: ['3.5in SAS/SATA drive, 12G carrier']
-      why: (Danbyte B4)
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R420 Owner''s Manual (no numbered 3.5-inch figure): ESTIMATE 0-3 left to right; (Danbyte B4)'
 
 model3d:
   file: assets/Dell/R420.glb
@@ -75,7 +75,7 @@ model3d:
       Drive 2: 3.5in SAS/SATA drive, 12G carrier
       Drive 3: 3.5in SAS/SATA drive, 12G carrier
 
-# rack_mount (spec 1.11; owner rule for servers, Danbyte B8): the ear blocks are the ears, front at
+# front drive configuration modelled: 4 x 3.5-inch SAS/SATA hot-plug (Owner's Manual Figure 1; Danbyte B3; the cabled and 8 x 2.5-inch fronts are not modelled); drive slots are module bays (REVIEW-33); the optional front bezel is not modelled (Dell chassis dimensions: Za 21.0 mm without bezel); Dell depth figures: Zb 607.0 mm (ear to the rear wall), Zc 642.3 (to the PSU handle, redundant PSUs); drive carriers: Dell's 12G 3.5-inch carrier, a separate module type from the 13G one (Danbyte B2); the optional iDRAC7 port card (iDRAC RJ45 + vFlash slot) is modelled fitted; the rear USB (2), VGA, system ID connector and the front USB (2), VGA and optical drive are modelled, not listed; rack_mount (spec 1.11; owner rule for servers, Danbyte B8): the ear blocks are the ears, front at y 0, sliding rail kit (not modelled); the ear's rack face is Za = 21.0 mm behind (Dell chassis dimensions)
 rack_mount:
   ears: true
   positions: {front: 0}

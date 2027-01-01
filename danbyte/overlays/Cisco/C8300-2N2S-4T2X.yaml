@@ -73,7 +73,7 @@ model3d:
     SFP_EN_0/0/4: {source: none}
     SFP_EN_0/0/5: {source: none}
 
-# rack_mount (spec 1.11 / 1.15): HIG 'Install and Connect' figs 5-7: brackets flush with the I/O side (front),
+# rack_mount (spec 1.11 / 1.15): HIG 'Install and Connect' figs 5-7: brackets flush with the I/O side (front), or flush with the power-supply side (the box turned round: reversed 0). The guide's two mid-mounts are left out: it gives no offsets and its figures are perspective views (not measurable)
 rack_mount:
   ears: true
   positions: {front: 0, reversed: 0}

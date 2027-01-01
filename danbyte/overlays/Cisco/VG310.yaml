@@ -25,7 +25,7 @@ meta:
 # comments: the data sheet link of the upstream file is dead (it redirects), the installation guide is still online
 comments: '[Cisco VG310 and VG320 Voice Gateways Hardware Installation Guide](https://www.cisco.com/c/en/us/td/docs/routers/access/vg310_vg320/hardware/installation/guide/bm_vg310_vg_320_voice.html). 24 analog FXS ports on one RJ-21 (50-pin telco) connector. The 19-inch brackets are in the box. The internal supply and the 12 V DC input must not be used at the same time.'
 
-# height_mm / depth_mm: the whole model, port brackets and bezel handle included, because Danbyte fits the model into these sizes. No width_mm: a rack unit with ears is
+# height_mm / depth_mm: the whole model, port brackets and bezel handle included, because Danbyte fits the model into these sizes. No width_mm: a rack unit with ears is 482.6 mm wide. The case alone: 444.5 x 44.4 x 363.2 mm (installation guide, technical specifications: 1.75 x 17.5 x 14.3 in; the data sheet gives 13.5 in depth, a straight photo of the underside agrees with 14.3)
 height_mm: 44.5
 depth_mm: 375.1
 port-mappings:
@@ -196,7 +196,7 @@ model3d:
     SPEED_0/1: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount: brackets in the box, at the port end (guide figure 7, the case stands 5 mm in front of the brackets) or at the bezel end (figure 8: the box
+# rack_mount: brackets in the box, at the port end (guide figure 7, the case stands 5 mm in front of the brackets) or at the bezel end (figure 8: the box turned round). Both offsets are read off photos (+-1 mm), Cisco gives none; a third group of holes in the middle has no rack figure and is left out
 rack_mount:
   ears: true
   positions: {front: 5, reversed: 3}

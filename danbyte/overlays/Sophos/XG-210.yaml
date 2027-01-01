@@ -66,7 +66,7 @@ model3d:
     SPEED_Gig-E 6: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): the brackets from the box in the flush front position (no Sophos drawing of
+# rack_mount (spec 1.11): the brackets from the box in the flush front position (no Sophos drawing of the brackets: shape estimated); sliding rails are an option, not in the box
 rack_mount:
   ears: true
   positions: {front: 0}

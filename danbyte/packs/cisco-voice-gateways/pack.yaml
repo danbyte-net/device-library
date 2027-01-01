@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: cisco-voice-gateways
 name: Cisco voice gateways
-version: 1.6.85
+version: 1.6.86
 license: CC-BY-4.0
 author: Christian Rose
 description: Cisco VG310 and VG320 analog voice gateways.

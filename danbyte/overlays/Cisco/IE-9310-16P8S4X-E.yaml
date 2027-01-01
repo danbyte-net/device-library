@@ -29,7 +29,7 @@ module-bays:
       - PWR-RGD-AC-DC-400
       - PWR-RGD-AC-DC
       - PWR-RGD-LOW-DC
-    why: 'bays added (no upstream file): two hot-swap PSU slots at the rear (HIG p. 8, FIG-4: PSU 1 left, PSU 2'
+    why: 'bays added (no upstream file): two hot-swap PSU slots at the rear (HIG p. 8, FIG-4: PSU 1 left, PSU 2 right seen from the rear); modules from HIG Table 15 / DS Table 7 (the last two not for hazardous locations)'
   PSU 2:
     modules:
       - PWR-RGD-AC-DC-H
@@ -43,9 +43,9 @@ aux-ports:
   add:
     - name: Alarm
       type: other
-      why: the alarm RJ45 (4 dry-contact inputs + 1 relay output on one connector, HIG p. 85); no NetBox
+      why: 'the alarm RJ45 (4 dry-contact inputs + 1 relay output on one connector, HIG p. 85); no NetBox component type: an aux port of type other (Danbyte 2026-12-06), anchor port:Alarm'
 
-# model3d (spec section 8); the photos show both PSU bays with their blank covers (the PSU modules are
+# model3d (spec section 8); the photos show both PSU bays with their blank covers (the PSU modules are not modelled yet) and the front door closed (cover:port:usb0)
 model3d:
   file: assets/Cisco/IE-9310-16P8S4X-E.glb
   far: assets/Cisco/IE-9310-16P8S4X-E.far.glb
@@ -75,7 +75,7 @@ model3d:
     SD: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): RM-RGD-19IN= brackets, front / middle / rear positions (HIG p. 24-26, Figures
+# rack_mount (spec 1.11): RM-RGD-19IN= brackets, front / middle / rear positions (HIG p. 24-26, Figures 9-11; front = cable side, rear = power-supply side). front = ears flush with the front panel; mid = ESTIMATE (+-40 mm, read along the iso edge of Figure 10; no dimension published); rear = ESTIMATE, brackets on the power-supply end, ears flush with the rear panel. Railway (EN50155): mid only (HIG Statement 1095)
 rack_mount:
   ears: true
   positions: {front: 0, mid: 140, rear: 355.6}

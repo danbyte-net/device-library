@@ -52,5 +52,5 @@ model3d:
     X5_100: {source: none}
     X6_100: {source: none}
 
-# rack_mount (REVIEW-22 answer 2): a desktop unit, no ears (the 1U rack mount kit is a separate part);
+# rack_mount (REVIEW-22 answer 2): a desktop unit, no ears (the 1U rack mount kit is a separate part); 266.7 mm is wider than a half-width slot
 rack_mount: {ears: false}

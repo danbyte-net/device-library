@@ -26,9 +26,9 @@ meta:
 interfaces:
   remove:
     - name: StackPort1/1
-      why: 'StackPort1/1 and StackPort1/2 moved to stack-kit module bays (REVIEW-17: the stack ports belong to'
+      why: 'StackPort1/1 and StackPort1/2 moved to stack-kit module bays (REVIEW-17: the stack ports belong to the kit; a switch without the kit has no stack ports)'
     - name: StackPort1/2
-      why: 'StackPort1/1 and StackPort1/2 moved to stack-kit module bays (REVIEW-17: the stack ports belong to'
+      why: 'StackPort1/1 and StackPort1/2 moved to stack-kit module bays (REVIEW-17: the stack ports belong to the kit; a switch without the kit has no stack ports)'
 
 module-bays:
   PS-A:

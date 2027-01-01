@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: ubiquiti-unifi-switches
 name: Ubiquiti UniFi switches
-version: 1.6.85
+version: 1.6.86
 license: CC-BY-4.0
 author: Christian Rose
 description: UniFi Switch Pro XG 8 PoE compact switch.

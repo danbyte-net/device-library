@@ -43,7 +43,7 @@ model3d:
     SPEED_1/7: {source: none}
     SPEED_1/8: {source: none}
 
-# rack_mount (spec 1.11): guide 'Mount': two brackets and four M4 x 8 screws ship in the box, fitted "on the
+# rack_mount (spec 1.11): guide 'Mount': two brackets and four M4 x 8 screws ship in the box, fitted "on the front or the rear of the chassis"; Cisco recommends the I/O side toward the cold aisle. front = brackets on the I/O end, ears flush with the I/O face (bracket figure); rear = brackets on the non-I/O end, I/O face 268.7 mm in front
 rack_mount:
   ears: true
   positions: {front: 0, rear: 268.7}

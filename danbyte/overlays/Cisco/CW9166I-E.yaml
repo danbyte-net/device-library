@@ -20,7 +20,7 @@ meta:
     - https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9164-series-access-points/catalyst-9166i-9164i-dg.html
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Cisco/CW9166I-E.yaml
 
-# width_mm with the USB housing on one side (body 241.3): the size of the whole model (Danbyte 2026-12-29)
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 241.3 x 241.3 mm (data sheet, 9.5 x 9.5 in); depth 60.9 mm = Cisco's 56.9 mm body (2.2 in) plus the mounting feet (about 4 mm). ESTIMATE: no side view of this model exists in Cisco's documents or the FCC photos; the side profile, the feet and the cable bay's depth are the Catalyst 9136I's (FCC photos), scaled to 241.3 mm; width_mm with the USB housing on one side (body 241.3): the size of the whole model (Danbyte 2026-12-29)
 width_mm: 245.3
 height_mm: 241.3
 depth_mm: 60.9
@@ -31,7 +31,7 @@ power-ports:
   add:
     - name: DC
       type: dc-terminal
-      why: the 54 V DC input jack, missing upstream (hardware installation guide figure 2 item 7 'DC 54V power
+      why: 'the 54 V DC input jack, missing upstream (hardware installation guide figure 2 item 7 ''DC 54V power input port''; data sheet ''DC power input (54V/MA-PWR-50WAC)''; DC power adapter 50 W, 54 VDC). dc-terminal as the pack''s other DC inputs (NetBox has no barrel-jack type); its port:DC anchor sits on the round 8.1 mm opening (FCC photo). maximum_draw left out: Cisco gives only the PoE figure (30.5 W)'
 
 console-ports:
   remove:

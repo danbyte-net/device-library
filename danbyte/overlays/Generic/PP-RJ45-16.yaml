@@ -15,7 +15,7 @@ model3d:
     front: assets/Generic/PP-RJ45-16.front.webp
     rear: assets/Generic/PP-RJ45-16.rear.webp
     iso: assets/Generic/PP-RJ45-16.iso.webp
-    model_sha256: 2e9354dff3a8ed0f895f719fcff093355a07eb8e7a696f92c70b2dd9a40c1f77
+    model_sha256: d1753614eaf740621cbcada8a2720ac37bc7fe6eb13da061cdd1cbc1818b81aa
 
 # rack_mount (spec 1.11): ears flush with the front plate (REVIEW-22: front position only)
 rack_mount:

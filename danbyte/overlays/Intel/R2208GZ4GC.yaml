@@ -25,7 +25,7 @@ meta:
 module-bays:
   PSU1:
     modules: [FXX750PCRPS]
-    why: two rear PSU bays (TPS Figure 8 "1st / 2nd Power Supply Module", left / right seen from the rear);
+    why: 'two rear PSU bays (TPS Figure 8 "1st / 2nd Power Supply Module", left / right seen from the rear); names as the upstream Intel R2312WFTZS. Modules: FXX750PCRPS (ARK compatible products list R2208GZ4GC). The TPS also names AC 460W Gold and DC 750W Gold options; their order codes were not confirmed for this system'
   PSU2:
     modules: [FXX750PCRPS]
 
@@ -62,7 +62,7 @@ model3d:
     model_sha256: 290bb2b753582e08eceed58a092c4fa07ce87a22194e9cfc1db20038700dba5c
     modules: {PSU1: FXX750PCRPS, PSU2: FXX750PCRPS}
 
-# rack_mount (spec 1.11): the ears are part of the chassis (TPS Figure 1: 486 mm over the ears, modelled 482.6 = the rack face; faces flush
+# rack_mount (spec 1.11): the ears are part of the chassis (TPS Figure 1: 486 mm over the ears, modelled 482.6 = the rack face; faces flush at the ear front); ARK includes "(1) Value rail kit" = AXXVRAIL "Value rack mount rail kit", 1U-4U, 2/3 extension from the rack (TPS section 2.6; AXXPRAIL / AXXPRAIL755 tool-less full-extension kits are options)
 rack_mount:
   ears: true
   positions: {front: 0}

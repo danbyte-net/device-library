@@ -22,7 +22,7 @@ meta:
       url: https://www.cisco.com/c/en/us/support/wireless/wireless-9178-series-access-points/series.html
   sources: ['https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9178i-dg.html']
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 251 x 251 mm without the brackets (data sheet, 9.9 x 9.9 x 2.0 in); depth 56 = Cisco's 51 mm body plus 5 mm mounting feet (measured on Cisco's
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 251 x 251 mm without the brackets (data sheet, 9.9 x 9.9 x 2.0 in); depth 56 = Cisco's 51 mm body plus 5 mm mounting feet (measured on Cisco's FCC photos, +-1)
 width_mm: 251
 height_mm: 251
 depth_mm: 56
