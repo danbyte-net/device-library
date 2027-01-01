@@ -83,3 +83,10 @@ Everything in this repository, upstream and ours, is
 
 Manufacturer and model names identify the hardware a file describes. This
 project is not affiliated with, endorsed by, or sponsored by any of them.
+
+The licence covers our own work. It gives no rights to the manufacturers'
+names, trademarks or product designs, which belong to them. The 3D models are
+our own drawings, made to document hardware that people have in their racks.
+
+Do you make hardware that is shown here, and is something wrong or should it
+not be here? Write to support@danbyte.net.
