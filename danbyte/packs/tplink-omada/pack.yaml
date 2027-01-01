@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: tplink-omada
+name: TP-Link Omada
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: TP-Link Omada gateways, hardware controllers and managed switches.
+blender: 5.3
+spec: 1.18
+requires: [generic-connectors, port-parts]
+types:
+  device:
+    - TP-Link/ER605
+    - TP-Link/ER707-M2
+    - TP-Link/ER7206
+    - TP-Link/ER7412-M2
+    - TP-Link/ER8411
+    - TP-Link/OC200
+    - TP-Link/OC300
+    - TP-Link/TL-SG2008
+    - TP-Link/TL-SG2008P
+    - TP-Link/TL-SG2210MP
+    - TP-Link/TL-SG3428XMP

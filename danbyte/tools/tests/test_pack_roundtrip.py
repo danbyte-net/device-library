@@ -4,7 +4,7 @@
 The fixtures are each source's YAML files as split, copied unchanged but where
 the library edits a file by hand: e.g. cisco-catalyst-9500's N3048
 `rack_mount: front`, which no rack_mount reads (left out of its overlay).
-siemens-industrial's are its own files since 0.1.1."""
+siemens-industrial's and tplink-omada's are their own files."""
 import json
 
 import pytest

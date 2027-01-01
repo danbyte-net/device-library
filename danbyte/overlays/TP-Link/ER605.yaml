@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/ER605-V2.yaml
+meta:
+  category: router
+  roles: [gateway, firewall]
+  family: TP-Link Omada
+  summary: Desktop VPN gateway with five GbE ports and a USB port.
+  links:
+    - kind: datasheet
+      title: ER605 V2.30 Datasheet
+      url: https://static.tp-link.com/upload/product-overview/2026/202611/20261106/ER605(UN)2.30_Datasheet.pdf
+    - kind: install-guide
+      title: ER605 V2.30 Installation Guide
+      url: https://static.tp-link.com/upload/manual/2026/202610/20261029/7100002500_ER605%202.30_IG.pdf
+    - kind: product-page
+      title: ER605
+      url: https://www.omadanetworks.com/uk/business-networking/omada-router-wired-router/er605/
+  sources:
+    - https://static.tp-link.com/upload/product-overview/2026/202611/20261106/ER605(UN)2.30_Datasheet.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+drop:
+  - {key: weight, why: the published weight could not be confirmed for hardware V2.30}
+  - {key: weight_unit, why: the published weight could not be confirmed for hardware V2.30}
+
+part_number: ER605
+u_height: 0
+
+# size of the unit without its loose rack ears
+width_mm: 158.0
+height_mm: 25.2
+depth_mm: 101.8
+comments: 'Omada ER605, hardware V2.30: 1 x GbE WAN, 2 x GbE WAN/LAN, 2 x GbE LAN, USB 2.0. 158 x 101 x 25 mm, steel. Adapter 12 V DC 1 A, max. 7.94 W. Desk or wall.'
+console-ports:
+  remove:
+    - {name: USB, why: 'a USB 2.0 host port for a modem or storage, not a console port'}
+
+# model3d
+model3d:
+  file: assets/TP-Link/ER605.glb
+  far: assets/TP-Link/ER605.far.glb
+  renders:
+    front: assets/TP-Link/ER605.front.webp
+    rear: assets/TP-Link/ER605.rear.webp
+    iso: assets/TP-Link/ER605.iso.webp
+    model_sha256: 34924ca31c3b42e67424c21524c40db959c269a6b5458281ae656f1537e11fab
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    USB: {source: none}

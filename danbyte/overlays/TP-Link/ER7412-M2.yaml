@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/TP-Link/ER7412-M2.yaml
+meta:
+  category: router
+  roles: [gateway, firewall]
+  family: TP-Link Omada
+  summary: VPN gateway with two 2.5 GbE, eight GbE and two SFP ports, 1U high and narrower than a rack.
+  links:
+    - kind: datasheet
+      title: ER7412-M2 V1.30 Datasheet
+      url: https://static.tp-link.com/upload/product-overview/2026/202611/20261106/ER7412-M2(UN)1.30%20Datasheet.pdf
+    - kind: install-guide
+      title: ER7412-M2 / ER8411 Installation Guide
+      url: https://static.tp-link.com/upload/manual/2025/202509/20250905/7100001387%20_ER8411(UN)1.20_IG.pdf
+    - kind: product-page
+      title: ER7412-M2
+      url: https://www.omadanetworks.com/en/business-networking/omada-router-wired-router/er7412-m2/
+  sources:
+    - https://static.tp-link.com/upload/product-overview/2026/202611/20261106/ER7412-M2(UN)1.30%20Datasheet.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+# size of the unit without its loose rack ears
+width_mm: 294.3
+depth_mm: 183.1
+
+# model3d
+model3d:
+  file: assets/TP-Link/ER7412-M2.glb
+  far: assets/TP-Link/ER7412-M2.far.glb
+  renders:
+    front: assets/TP-Link/ER7412-M2.front.webp
+    rear: assets/TP-Link/ER7412-M2.rear.webp
+    iso: assets/TP-Link/ER7412-M2.iso.webp
+    model_sha256: da342a13f9ebbf8550fc1229577ca421cc209173b64b3bbd7d897e1a07434857
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    USB: {source: none}
+
+# rack_mount: shown without the loose ears
+rack_mount: {ears: false}

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/TP-Link/ER8411.yaml
+meta:
+  category: router
+  roles: [gateway, firewall]
+  family: TP-Link Omada
+  summary: 1U VPN gateway with two 10G SFP+, one SFP and eight GbE ports and two built-in supplies.
+  links:
+    - kind: install-guide
+      title: ER8411 V1.20 Installation Guide
+      url: https://static.tp-link.com/upload/manual/2025/202509/20250905/7100001387%20_ER8411(UN)1.20_IG.pdf
+    - kind: product-page
+      title: ER8411
+      url: https://www.omadanetworks.com/uk/business-networking/omada-router-wired-router/er8411/
+    - kind: product-page
+      title: ER8411 Support
+      url: https://support.omadanetworks.com/uk/product/er8411/
+  sources:
+    - https://static.tp-link.com/upload/manual/2025/202509/20250905/7100001387%20_ER8411(UN)1.20_IG.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+depth_mm: 223.1
+
+# model3d
+model3d:
+  file: assets/TP-Link/ER8411.glb
+  far: assets/TP-Link/ER8411.far.glb
+  renders:
+    front: assets/TP-Link/ER8411.front.webp
+    rear: assets/TP-Link/ER8411.rear.webp
+    iso: assets/TP-Link/ER8411.iso.webp
+    model_sha256: b4152b40e74e3e486095ce1ef689f6c26df0a7d9be47303092a6b97ac4752175
+  leds:
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    FAN: {source: none}
+    PWR1: {source: none}
+    PWR2: {source: none}
+    USB1: {source: none}
+    USB2: {source: none}
+
+# rack_mount: the ears in the box stand level with the unit's face (estimate)
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
