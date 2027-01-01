@@ -1,0 +1,34 @@
+---
+manufacturer: TP-Link
+model: TL-SG2008
+slug: tp-link-tl-sg2008
+part_number: TL-SG2008
+u_height: 0
+is_full_depth: false
+weight: 580
+weight_unit: g
+comments: 'Omada SG2008 (sold as TL-SG2008), hardware V4.30: 8 x GbE at the rear, lamps at the front. 209 x 126 x 26 mm, steel. Adapter 12 V DC 1 A or PoE on port 8, max. 6.4 W, no fan.'
+power-ports:
+  - name: PS1
+    type: dc-terminal
+    maximum_draw: 7
+interfaces:
+  - name: Port 1
+    type: 1000base-t
+  - name: Port 2
+    type: 1000base-t
+  - name: Port 3
+    type: 1000base-t
+  - name: Port 4
+    type: 1000base-t
+  - name: Port 5
+    type: 1000base-t
+  - name: Port 6
+    type: 1000base-t
+  - name: Port 7
+    type: 1000base-t
+  - name: Port 8
+    type: 1000base-t
+    label: PoE IN
+    poe_mode: pd
+    poe_type: type1-ieee802.3af

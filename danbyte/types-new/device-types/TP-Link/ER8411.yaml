@@ -1,0 +1,41 @@
+---
+manufacturer: TP-Link
+model: ER8411
+slug: tp-link-er8411
+part_number: ER8411
+u_height: 1
+is_full_depth: false
+comments: 'Omada ER8411, hardware V1.20: 2 x 10G SFP+, 1 x GbE SFP, 8 x GbE, RJ45 console, 2 x USB 3.0. 440 x 220 x 44 mm. Two built-in supplies (PWR1 main), max. 26.36 W, two fans. The rack ears are in the box; TP-Link publishes no drawing of them, so their shape here is an estimate that fits the holes in the side walls.'
+console-ports:
+  - name: Console
+    type: rj-45
+power-ports:
+  - name: PWR1
+    type: iec-60320-c14
+    maximum_draw: 27
+  - name: PWR2
+    type: iec-60320-c14
+    maximum_draw: 27
+interfaces:
+  - name: wan1
+    type: 10gbase-x-sfpp
+  - name: wan/lan2
+    type: 10gbase-x-sfpp
+  - name: wan/lan3
+    type: 1000base-x-sfp
+  - name: wan/lan4
+    type: 1000base-t
+  - name: wan/lan5
+    type: 1000base-t
+  - name: wan/lan6
+    type: 1000base-t
+  - name: wan/lan7
+    type: 1000base-t
+  - name: wan/lan8
+    type: 1000base-t
+  - name: wan/lan9
+    type: 1000base-t
+  - name: wan/lan10
+    type: 1000base-t
+  - name: wan/lan11
+    type: 1000base-t

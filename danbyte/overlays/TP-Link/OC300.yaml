@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/OC300.yaml
+meta:
+  category: wireless-controller
+  roles: [controller]
+  family: TP-Link Omada
+  summary: Hardware controller for Omada networks with two GbE ports and a built-in supply.
+  links:
+    - kind: install-guide
+      title: OC200 / OC220 / OC300 Installation Guide
+      url: https://static.tp-link.com/upload/manual/2026/202607/20260716/7100002936_OC200Multi-model_IG.pdf
+    - kind: product-page
+      title: OC300
+      url: https://www.omadanetworks.com/uk/business-networking/omada-controller-hardware/oc300/
+    - kind: product-page
+      title: OC300 Support
+      url: https://support.omadanetworks.com/uk/product/oc300/
+  sources:
+    - https://static.tp-link.com/upload/manual/2026/202607/20260716/7100002936_OC200Multi-model_IG.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+part_number: OC300
+
+# size of the unit without its loose rack ears
+width_mm: 294.3
+depth_mm: 183.1
+comments: 'Omada OC300, hardware V1.20: 2 x GbE, USB 3.0 for backups. 294 x 180 x 44 mm, steel. Built-in supply, no fan. The rack ears from the box are not modelled: TP-Link publishes no drawing of them.'
+console-ports:
+  remove:
+    - {name: backup-usb, why: 'a USB port for backups to a stick, not a console port'}
+
+# model3d
+model3d:
+  file: assets/TP-Link/OC300.glb
+  far: assets/TP-Link/OC300.far.glb
+  renders:
+    front: assets/TP-Link/OC300.front.webp
+    rear: assets/TP-Link/OC300.rear.webp
+    iso: assets/TP-Link/OC300.iso.webp
+    model_sha256: e0bfee911ce629c465b01298ee95cf602166329601e1aa441ff05e7bda2cc2a0
+  leds:
+    POWER: {source: device.status}
+    port:*: {source: interface.oper_status}
+    CLOUD: {source: none}
+
+# rack_mount: shown without the loose ears
+rack_mount: {ears: false}

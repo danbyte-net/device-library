@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/ER707-M2.yaml
+meta:
+  category: router
+  roles: [gateway, firewall]
+  family: TP-Link Omada
+  summary: Desktop VPN gateway with two 2.5 GbE, four GbE and one SFP port.
+  links:
+    - kind: install-guide
+      title: ER707-M2 V1.30 Installation Guide
+      url: https://static.tp-link.com/upload/manual/2025/202511/20251125/7100002153_ER707-M2_IG_REV1.30.0.pdf
+    - kind: product-page
+      title: ER707-M2
+      url: https://www.omadanetworks.com/uk/business-networking/omada-router-wired-router/er707-m2/
+    - kind: product-page
+      title: ER707-M2 Support
+      url: https://support.omadanetworks.com/uk/product/er707-m2/
+  sources:
+    - https://static.tp-link.com/upload/manual/2025/202511/20251125/7100002153_ER707-M2_IG_REV1.30.0.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+u_height: 0
+
+# size of the unit without its loose rack ears
+width_mm: 226.0
+height_mm: 35.2
+depth_mm: 134.8
+weight: 886
+weight_unit: g
+comments: 'Omada ER707-M2, hardware V1.30: 2 x 2.5 GbE, 4 x GbE, 1 x GbE SFP, USB 2.0. 226 x 131 x 35 mm, steel. Adapter 12 V DC 1.5 A, max. 14.2 W. The rack ears from the box are not modelled: TP-Link publishes no drawing of them.'
+power-ports:
+  12VDC: {maximum_draw: 15}
+
+# model3d
+model3d:
+  file: assets/TP-Link/ER707-M2.glb
+  far: assets/TP-Link/ER707-M2.far.glb
+  renders:
+    front: assets/TP-Link/ER707-M2.front.webp
+    rear: assets/TP-Link/ER707-M2.rear.webp
+    iso: assets/TP-Link/ER707-M2.iso.webp
+    model_sha256: 667987d5dc45cee41c3e708e019c5755fd70586df65dec3abcb1bd8c0772025f
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    USB: {source: none}

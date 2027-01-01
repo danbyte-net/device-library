@@ -1,0 +1,42 @@
+---
+manufacturer: TP-Link
+model: ER7412-M2
+slug: tp-link-er7412-m2
+part_number: ER7412-M2
+u_height: 1
+is_full_depth: false
+weight: 1168
+weight_unit: g
+comments: 'Omada ER7412-M2, hardware V1.30: 2 x 2.5 GbE, 8 x GbE, 2 x GbE SFP, RJ45 console, USB 3.0. 294 x 180 x 44 mm, steel. Built-in supply, max. 18.5 W, no fan. The rack ears from the box are not modelled: TP-Link publishes no drawing of them.'
+console-ports:
+  - name: Console
+    type: rj-45
+power-ports:
+  - name: PWR
+    type: iec-60320-c14
+    maximum_draw: 19
+interfaces:
+  - name: wan/lan1
+    type: 2.5gbase-t
+  - name: wan/lan2
+    type: 2.5gbase-t
+  - name: wan/lan3
+    type: 1000base-t
+  - name: wan/lan4
+    type: 1000base-t
+  - name: wan/lan5
+    type: 1000base-t
+  - name: wan/lan6
+    type: 1000base-t
+  - name: wan/lan7
+    type: 1000base-t
+  - name: wan/lan8
+    type: 1000base-t
+  - name: wan/lan9
+    type: 1000base-t
+  - name: wan/lan10
+    type: 1000base-t
+  - name: wan/lan11
+    type: 1000base-x-sfp
+  - name: wan/lan12
+    type: 1000base-x-sfp

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/TL-SG3428XMP.yaml
+meta:
+  category: switch
+  roles: [access, poe]
+  family: TP-Link Omada
+  summary: 1U L2+ switch with 24 PoE+ GbE ports (384 W) and four 10G SFP+ ports.
+  links:
+    - kind: datasheet
+      title: SG3428XMP V3.30 Datasheet
+      url: https://static.tp-link.com/upload/product-overview/2026/202608/20260828/SG3428XMP(UN)%203.30_datasheet.pdf
+    - kind: product-page
+      title: SG3428XMP
+      url: https://www.omadanetworks.com/uk/business-networking/omada-switch-access-plus/sg3428xmp/
+    - kind: product-page
+      title: SG3428XMP Support
+      url: https://support.omadanetworks.com/uk/product/sg3428xmp/
+  sources:
+    - https://static.tp-link.com/upload/product-overview/2026/202608/20260828/SG3428XMP(UN)%203.30_datasheet.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+part_number: TL-SG3428XMP
+weight: 4.99
+weight_unit: kg
+comments: 'Omada SG3428XMP (sold as TL-SG3428XMP), hardware V3.30: 24 x GbE PoE+ with 384 W together, 4 x 10G SFP+, RJ45 and micro-USB console. 440 x 330 x 44 mm. Built-in supply, max. 486.2 W, two fans. The rack ears are in the box; TP-Link publishes no drawing of them, so their shape here is an estimate that fits the holes in the side walls.'
+depth_mm: 333.5
+power-ports:
+  PWR1: {maximum_draw: 487}
+
+# model3d
+model3d:
+  file: assets/TP-Link/TL-SG3428XMP.glb
+  far: assets/TP-Link/TL-SG3428XMP.far.glb
+  renders:
+    front: assets/TP-Link/TL-SG3428XMP.front.webp
+    rear: assets/TP-Link/TL-SG3428XMP.rear.webp
+    iso: assets/TP-Link/TL-SG3428XMP.iso.webp
+    model_sha256: 13cff625dc8623ce15d3a547afac637462ffcb9ad3cf761c4396cfcaee18ecf1
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    FAN: {source: none}
+    MODE_POE: {source: none}
+    MODE_SPEED: {source: none}
+    POE_MAX: {source: none}
+
+# rack_mount: the ears in the box stand level with the unit's face (estimate)
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front

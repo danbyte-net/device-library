@@ -1,0 +1,24 @@
+# split-pack rules for the 3D workflow's working folder `tplink-omada`: the
+# library pack its entries go into. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/tplink-omada.yaml --force
+packs:
+  tplink-omada:
+    name: TP-Link Omada
+    description: TP-Link Omada gateways, hardware controllers and managed switches.
+    requires: [generic-connectors, port-parts]
+
+rules:
+  - match: "device/TP-Link/*"
+    pack: tplink-omada
+  - match: "device/TP-Link/ER605"
+    why:
+      "drop/weight*": the published weight could not be confirmed for hardware V2.30
+      "console-ports/USB": a USB 2.0 host port for a modem or storage, not a console port
+  - match: "device/TP-Link/ER7206"
+    why:
+      "power-ports/power": hardware V2.30 has no built-in supply and no C6 inlet
+      "power-ports/12VDC": hardware V2.30 takes 12 V DC from an adapter, 7.5 W at most (data sheet)
+      "interfaces/wan/lan6": the sixth port of hardware V2.30 (one SFP and five RJ45, data sheet)
+  - match: "device/TP-Link/OC[23]00"
+    why:
+      "console-ports/backup-usb": a USB port for backups to a stick, not a console port

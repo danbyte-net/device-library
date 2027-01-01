@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/OC200.yaml
+meta:
+  category: wireless-controller
+  roles: [controller]
+  family: TP-Link Omada
+  summary: Hardware controller for Omada networks with two GbE ports, powered by PoE or micro-USB.
+  links:
+    - kind: install-guide
+      title: OC200 / OC220 / OC300 Installation Guide
+      url: https://static.tp-link.com/upload/manual/2026/202607/20260716/7100002936_OC200Multi-model_IG.pdf
+    - kind: product-page
+      title: OC200
+      url: https://www.omadanetworks.com/uk/business-networking/omada-controller-hardware/oc200/
+    - kind: product-page
+      title: OC200 Support
+      url: https://support.omadanetworks.com/uk/product/oc200/
+  sources:
+    - https://static.tp-link.com/upload/manual/2026/202607/20260716/7100002936_OC200Multi-model_IG.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+u_height: 0
+
+# size of the unit without its loose rack ears
+width_mm: 100.0
+height_mm: 25.3
+depth_mm: 98.7
+comments: 'Omada OC200, hardware V3: 2 x GbE (port 1 takes PoE 802.3af/at), USB 2.0 for backups, micro-USB for power (5 V, at least 1 A). 100 x 98 x 25 mm, steel. Desk or wall.'
+console-ports:
+  remove:
+    - {name: backup-usb, why: 'a USB port for backups to a stick, not a console port'}
+
+power-ports:
+  Micro USB Power: {maximum_draw: 5, label: ''}
+
+interfaces:
+  '1': {type: 1000base-t, label: ETH1 PoE In}
+  '2': {type: 1000base-t, label: ''}
+
+# model3d
+model3d:
+  file: assets/TP-Link/OC200.glb
+  far: assets/TP-Link/OC200.far.glb
+  renders:
+    front: assets/TP-Link/OC200.front.webp
+    rear: assets/TP-Link/OC200.rear.webp
+    iso: assets/TP-Link/OC200.iso.webp
+    model_sha256: 6e68be3e9d1751a053c3500e3007436891d6cf45a5138193d7e68adea36db6dc
+  leds:
+    POWER: {source: device.status}
+    port:*: {source: interface.oper_status}
+    CLOUD: {source: none}

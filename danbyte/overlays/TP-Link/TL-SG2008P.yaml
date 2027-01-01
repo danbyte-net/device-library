@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/TL-SG2008P.yaml
+meta:
+  category: switch
+  roles: [access, poe]
+  family: TP-Link Omada
+  summary: Desktop smart switch with eight GbE ports at the rear, four of them PoE+ (62 W).
+  links:
+    - kind: product-page
+      title: SG2008P
+      url: https://www.omadanetworks.com/en/business-networking/omada-switch-access/sg2008p/
+    - kind: product-page
+      title: SG2008P Support
+      url: https://support.omadanetworks.com/uk/product/sg2008p/
+  sources:
+    - https://www.omadanetworks.com/en/business-networking/omada-switch-access/sg2008p/
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+u_height: 0
+
+# size of the unit without its loose rack ears
+width_mm: 209.1
+height_mm: 26.1
+depth_mm: 126.4
+comments: 'Omada SG2008P (sold as TL-SG2008P), hardware V3.30: 8 x GbE at the rear, ports 1 to 4 PoE+ with 62 W together; lamps at the front. 209 x 126 x 26 mm, steel. Adapter 53.5 V DC 1.31 A, max. 74.7 W, no fan.'
+power-ports:
+  PS1: {maximum_draw: 75}
+
+# model3d
+model3d:
+  file: assets/TP-Link/TL-SG2008P.glb
+  far: assets/TP-Link/TL-SG2008P.far.glb
+  renders:
+    front: assets/TP-Link/TL-SG2008P.front.webp
+    rear: assets/TP-Link/TL-SG2008P.rear.webp
+    iso: assets/TP-Link/TL-SG2008P.iso.webp
+    model_sha256: eb98addd08117049c41aacb95454c59b1987f4195bf4278fa79ea1022ad1a3a8
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    POE_1: {source: none}
+    POE_2: {source: none}
+    POE_3: {source: none}
+    POE_4: {source: none}
+    POE_MAX: {source: none}

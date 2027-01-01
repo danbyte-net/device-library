@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/TP-Link/TL-SG2210MP.yaml
+meta:
+  category: switch
+  roles: [access, poe]
+  family: TP-Link Omada
+  summary: Smart switch with eight PoE+ GbE ports (150 W) and two SFP ports, 1U high and narrower than a rack.
+  links:
+    - kind: datasheet
+      title: SG2210MP V5.20 Datasheet
+      url: https://static.tp-link.com/upload/product-overview/2026/202608/20260828/SG2210MP(UN)5.20_datasheet.pdf
+    - kind: install-guide
+      title: SG2210MP Installation Guide
+      url: https://static.tp-link.com/upload/manual/2025/202512/20251223/7100002464_SG2210MP(UN)5.26_IG.pdf
+    - kind: product-page
+      title: SG2210MP
+      url: https://www.omadanetworks.com/en/business-networking/omada-switch-access/sg2210mp/
+  sources:
+    - https://static.tp-link.com/upload/product-overview/2026/202608/20260828/SG2210MP(UN)5.20_datasheet.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+part_number: TL-SG2210MP
+
+# size of the unit without its loose rack ears
+width_mm: 294.3
+depth_mm: 183.5
+weight: 1770
+weight_unit: g
+comments: 'Omada SG2210MP (sold as TL-SG2210MP), hardware V5.20: 8 x GbE PoE+ with 150 W together, 2 x SFP. 294 x 180 x 44 mm, steel. Built-in supply, max. 175.6 W, no fan. The rack ears from the box are not modelled: TP-Link publishes no drawing of them.'
+power-ports:
+  PS1: {maximum_draw: 176}
+
+interfaces:
+  Ethernet 1: {label: ''}
+  Ethernet 2: {label: ''}
+  Ethernet 3: {label: ''}
+  Ethernet 4: {label: ''}
+  Ethernet 5: {label: ''}
+  Ethernet 6: {label: ''}
+  Ethernet 7: {label: ''}
+  Ethernet 8: {label: ''}
+  Ethernet 9: {label: ''}
+  Ethernet 10: {label: ''}
+
+# model3d
+model3d:
+  file: assets/TP-Link/TL-SG2210MP.glb
+  far: assets/TP-Link/TL-SG2210MP.far.glb
+  renders:
+    front: assets/TP-Link/TL-SG2210MP.front.webp
+    rear: assets/TP-Link/TL-SG2210MP.rear.webp
+    iso: assets/TP-Link/TL-SG2210MP.iso.webp
+    model_sha256: 65c1cb1b8b61d46c945f3672f4c9482cfd0247fe8f2c90b5b02ccd91691dea80
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
+    MODE_POE: {source: none}
+    MODE_SPEED: {source: none}
+    POE_MAX: {source: none}
+
+# rack_mount: shown without the loose ears
+rack_mount: {ears: false}

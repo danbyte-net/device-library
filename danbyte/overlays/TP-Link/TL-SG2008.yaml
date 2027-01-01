@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/TP-Link/TL-SG2008.yaml
+meta:
+  category: switch
+  roles: [access]
+  family: TP-Link Omada
+  summary: Desktop smart switch with eight GbE ports at the rear; port 8 can power it.
+  links:
+    - kind: datasheet
+      title: SG2008 V4.30 Datasheet
+      url: https://static.tp-link.com/upload/product-overview/2026/202608/20260828/SG2008(UN)4.30_datasheet.pdf
+    - kind: product-page
+      title: SG2008
+      url: https://www.omadanetworks.com/en/business-networking/omada-switch-access/sg2008/
+    - kind: product-page
+      title: SG2008 Support
+      url: https://support.omadanetworks.com/uk/product/sg2008/
+  sources:
+    - https://static.tp-link.com/upload/product-overview/2026/202608/20260828/SG2008(UN)4.30_datasheet.pdf
+    - https://static.tp-link.com/upload/manual/2026/202611/20261119/EOS%20List_Business-V8.pdf
+
+# size of the unit without its loose rack ears
+width_mm: 209.1
+height_mm: 26.1
+depth_mm: 126.4
+
+# model3d
+model3d:
+  file: assets/TP-Link/TL-SG2008.glb
+  far: assets/TP-Link/TL-SG2008.far.glb
+  renders:
+    front: assets/TP-Link/TL-SG2008.front.webp
+    rear: assets/TP-Link/TL-SG2008.rear.webp
+    iso: assets/TP-Link/TL-SG2008.iso.webp
+    model_sha256: 61183c9e3726854dacc35bda48f0d5d236c7a3803f82f5d90548a2c1832db830
+  leds:
+    PWR: {source: device.status}
+    SYS: {source: device.status}
+    port:*: {source: interface.oper_status}
