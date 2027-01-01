@@ -37,7 +37,7 @@ module-bays:
   SM 1:
     position: '1'
     modules: [C-SM-16P4M2X, C-SM-NIM-ADPT]
-    why: 'SM 1 / NIM 1 positions ''1'', PIM 1 ''2'' as the C8300-1N1S-4T2X (upstream: SM1 / NIM1 / PIM1)'
+    why: 'SM 1 / NIM 1 positions ''1'', PIM 1 ''2'' as the C8300-1N1S-4T2X (upstream: SM1 / NIM1 / PIM1) SM subslot 1/0 (Service Module)'
   NIM 1:
     position: '1'
     modules: [C-NIM-1X, C-NIM-1M, C-NIM-2T, C-NIM-4X, C-NIM-8T, C-NIM-8M]
@@ -70,7 +70,7 @@ model3d:
     SFP_EN_0/0/4: {source: none}
     SFP_EN_0/0/5: {source: none}
 
-# rack_mount (spec 1.11 / 1.15): HIG 'Install and Connect' figs 8-12 (1RU): brackets flush with the I/O
+# rack_mount (spec 1.11 / 1.15): HIG 'Install and Connect' figs 8-12 (1RU): brackets flush with the I/O side (front), or flush with the power-supply side (the box turned round: reversed 0). Left out: the 'I/O mount with RFID' position and the two mid-mounts (the guide gives no offsets; its figures are perspective views)
 rack_mount:
   ears: true
   positions: {front: 0, reversed: 0}

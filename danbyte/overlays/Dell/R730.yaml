@@ -27,47 +27,47 @@ module-bays:
     - name: PCIe Slot 7
       position: PCIe-7
       label: '7'
-      why: default riser 3 (slots 6 + 7); upstream stops at slot 6. Name / position / label as upstream's pattern
+      why: 'added: Dell R730 Owner''s Manual Figure 5 shows seven PCIe slots and Table 18 lists slot 7 on the; default riser 3 (slots 6 + 7); upstream stops at slot 6. Name / position / label as upstream''s pattern'
     - name: Drive 0
       label: '0'
       position: '0'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 1
       label: '1'
       position: '1'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 2
       label: '2'
       position: '2'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 3
       label: '3'
       position: '3'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 4
       label: '4'
       position: '4'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 5
       label: '5'
       position: '5'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 6
       label: '6'
       position: '6'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
     - name: Drive 7
       label: '7'
       position: '7'
       modules: ['3.5in SAS/SATA drive, 13G carrier']
-      why: (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell's '3.5in x 8' label figure in the R740 ISM
+      why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: NOT in the R730 Owner''s Manual (no numbering figure): ESTIMATE column by column, top first; (0 over 1, 2 over 3, 4 over 5, 6 over 7), as Dell''s ''3.5in x 8'' label figure in the R740 ISM'
 
 model3d:
   file: assets/Dell/R730.glb
@@ -100,7 +100,7 @@ model3d:
       Drive 6: 3.5in SAS/SATA drive, 13G carrier
       Drive 7: 3.5in SAS/SATA drive, 13G carrier
 
-# rack_mount (spec 1.11; owner rule for servers): the ear blocks / control-panel flanks are the ears, front
+# front drive configuration modelled: 8 x 3.5-inch hot-swap (Owner's Manual Figure 2, the first front view listed; up to 16 x 2.5-inch in Figure 3); drive slots are module bays (REVIEW-33); the optional front bezel is not modelled (Dell chassis dimensions: Za 18.0 mm without bezel); the four Ethernet connectors of Figure 5 (item 9) sit on the network daughter card: upstream puts them in the module bay 'Network Daughter Card Slot 1'; the photos show it with 0FM487 seated (renders.modules); the optional optical drive (Figure 2 item 12) is modelled as drawn; Quick Sync bezel and tape slot are not; the rear USB (2), VGA, system ID connector and the front USB / VGA / vFlash slot are modelled, not listed; rack_mount (spec 1.11; owner rule for servers): the ear blocks / control-panel flanks are the ears, front at y 0, sliding rail kit; the ear's rack face is Za = 18.0 mm behind (Dell chassis dimensions table)
 rack_mount:
   ears: true
   positions: {front: 0}

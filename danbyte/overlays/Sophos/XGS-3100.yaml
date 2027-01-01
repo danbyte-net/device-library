@@ -39,7 +39,7 @@ power-ports:
   add:
     - name: RPS
       type: other
-      why: 'internal-PS = the fixed internal AC supply (C14 + rocker at the rear; OI p. 5: 50 W idle / 182 W'
+      why: 'internal-PS = the fixed internal AC supply (C14 + rocker at the rear; OI p. 5: 50 W idle / 182 W full load, PoE addition 76 W: upstream values kept). RPS = the rear DC connector for the optional external redundant supply XRP 2000 (OI p. 4, XRP mounting instructions), behind a removable cover (cover:port:RPS); type other (Danbyte 2026-12)'
 
 # model3d (spec section 8); bay A shows its blank (empty:A) in the photos, no module types yet
 model3d:
@@ -69,7 +69,7 @@ model3d:
     SPEED_LAN 8: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): the brackets from the box in the flush front position (no Sophos drawing of
+# rack_mount (spec 1.11): the brackets from the box in the flush front position (no Sophos drawing of the brackets: shape estimated); sliding rails are an option, not in the box
 rack_mount:
   ears: true
   positions: {front: 0}

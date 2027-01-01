@@ -18,7 +18,7 @@ drop:
   - key: subdevice_role
     why: modelled as the unit alone with its own rack units, not as a child of a tray (REVIEW-22 answer 2)
 
-# u_height (REVIEW-22 answer 2): the rack units the unit itself needs; upstream had 0 / subdevice_role child
+# u_height (REVIEW-22 answer 2): the rack units the unit itself needs; upstream had 0 / subdevice_role child (Cisco's C9800-L-RMNT tray); the unit alone stands on a shelf in Danbyte
 u_height: 1
 
 # weight (hardware installation guide, Controller Specifications Table 1: 4.4 lbs (2 kg)); upstream 3.95 lb

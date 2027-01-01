@@ -213,7 +213,7 @@ model3d:
       Drive 22: 2.5in SAS/SATA drive, 16G carrier
       Drive 23: 2.5in SAS/SATA drive, 16G carrier
 
-# rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at
+# front drive configuration modelled: 24 x 2.5-inch SAS/SATA/NVMe (ISM front view figure 1); drive slots are module bays (REVIEW-33); the optional front bezel is not modelled (ISM chassis dimensions: Za 22.00 mm without bezel); rack_mount (spec 1.11; owner rule for servers): the control-panel flanks are the ears, front of the flanks at y 0, sliding rail kit (ISM 'Rail sizing and rack compatibility matrix'); the ear's rack face is Za = 22.0 mm behind
 rack_mount:
   ears: true
   positions: {front: 0}

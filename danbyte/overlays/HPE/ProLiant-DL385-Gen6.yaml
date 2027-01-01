@@ -22,7 +22,7 @@ meta:
     - https://support.hpe.com/hpesc/public/docDisplay?docId=c01749628&docLocale=en_US
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/HPE/ProLiant-DL380-Gen6.yml
 
-# depth_mm = ear front to the seated PSU handle bar (ESTIMATE: QuickSpecs gives only 27.25 in / 69.98 cm
+# depth_mm = ear front to the seated PSU handle bar (ESTIMATE: QuickSpecs gives only 27.25 in / 69.98 cm WITH the bezel, which is not modelled)
 depth_mm: 694.0
 module-bays:
   PSU 1:
@@ -31,7 +31,7 @@ module-bays:
     modules: [503296-B21]
   Drive 1:
     modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
-    why: 'REVIEW-33 front drive bays, HP numbering from 1 (MSG p. 75 / UG p. 15 ''Hard drive numbering'':'
+    why: 'REVIEW-33 front drive bays, HP numbering from 1 (MSG p. 75 / UG p. 15 ''Hard drive numbering'': column by column, top first); HP sells the drive in its carrier and names no carrier part number: by model. The bezel prints the bay numbers 1-4 / 5-8 left of the columns (product photos: modelled as prints)'
   Drive 2:
     modules: ['2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier']
   Drive 3:
@@ -117,7 +117,7 @@ model3d:
       Drive 7: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
       Drive 8: 2.5in SAS/SATA drive, HP ProLiant G6 SFF carrier
 
-# rack_mount (spec 1.11; owner rule for servers): the ears are part of the chassis front (front left /
+# front modelled: 8 SFF bays + the slim SATA optical bay (MSG p. 67; every pre-configured model, CTO 572431-B21), the optical drive fitted (QuickSpecs p. 21: DVD-RW standard on Performance models); the optional second 8 SFF cage 516914-B21 replaces the optical bay and is not modelled; drive slots are module bays; the rear PCI slots 1-6 (two risers, MSG p. 70) are modelled as closed slot covers, no module bays (no card types); the front / rear USB, VGA, PS/2 keyboard and mouse are modelled, not listed; rack_mount (spec 1.11; owner rule for servers): the ears are part of the chassis front (front left / right bezel with the quick release levers, MSG p. 17 / 67), front at y 0; sliding rails: the '2U Quick Deploy Rail System' with cable management arm in the shipping carton (UG p. 31 / 32); spare rack mounting hardware kit SFF 574765-001 (MSG p. 21); no sellable -B21 option number for the rails found. The ear's rack face is 18.0 mm behind the ear front (ESTIMATE: HP publishes no side dimension)
 rack_mount:
   ears: true
   positions: {front: 0}

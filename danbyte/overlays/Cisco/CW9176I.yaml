@@ -22,7 +22,7 @@ meta:
       url: https://www.cisco.com/c/en/us/support/wireless/wireless-9176-series-access-points/series.html
   sources: ['https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9176-dg.html']
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 240 x 240 mm without the brackets (data sheet and deployment guide, 9.5 x 9.5 x 2.0 in, 24 x 24 x 5.1 cm); depth 56 = Cisco's 51 mm body plus 5 mm mounting feet
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 240 x 240 mm without the brackets (data sheet and deployment guide, 9.5 x 9.5 x 2.0 in, 24 x 24 x 5.1 cm); depth 56 = Cisco's 51 mm body plus 5 mm mounting feet (measured on Cisco's FCC photos, +-1)
 width_mm: 240
 height_mm: 240
 depth_mm: 56

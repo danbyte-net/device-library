@@ -20,7 +20,7 @@ module-bays:
       - GEN-SW-NM-12T
       - GEN-SW-NM-6X
       - GEN-SW-NM-12X
-    why: two rows of 4 slots, Slot 1 top left, numbered left to right, top row first
+    why: REVIEW-40 port-module slots (front, left to right) and PSU bays (rear, PSU 1 left seen from the rear); two rows of 4 slots, Slot 1 top left, numbered left to right, top row first
   Slot 2:
     modules:
       - GEN-SW-NM-8T

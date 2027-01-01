@@ -107,7 +107,7 @@ model3d:
     model_sha256: 22a45dd81329dfd41f08330599d8b3f38ba9136961578f04d26a6dc370b695e5
     modules: {PS1: PA-3200 650W AC power supply, PS2: PA-3200 650W AC power supply, Fan Tray: PA-3200 fan tray}
 
-# rack_mount (spec 1.11): two brackets ship in the box, fitted in the front-mount or mid-mount position
+# rack_mount (spec 1.11): two brackets ship in the box, fitted in the front-mount or mid-mount position (HWR p.19-21). mid: ESTIMATE 178 mm from the isometric figure HWR p.20 (no dimension published)
 rack_mount:
   ears: true
   positions: {front: 0, mid: 178}

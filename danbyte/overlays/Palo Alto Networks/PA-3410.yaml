@@ -31,7 +31,7 @@ console-ports:
 module-bays:
   PS1:
     modules: [450W AC Power Supply (PA-3400 / PA-1400 Series)]
-    why: 'PSU bays (HW ref back panel: PS1 right, PS2 left seen from the rear; both ship with a 450 W AC supply); AC module by model, no'
+    why: 'PSU bays (HW ref back panel: PS1 right, PS2 left seen from the rear; both ship with a 450 W AC supply); AC module by model, no Palo Alto SKU published (REVIEW-31); the DC supply has no vendor figure (not modelled)'
   PS2:
     modules: [450W AC Power Supply (PA-3400 / PA-1400 Series)]
 
@@ -84,7 +84,7 @@ model3d:
     SPEED_management: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): the four-post kit (PAN-PA-3400-RACK4, HW ref) ships in the box (QSG); ears in the
+# rack_mount (spec 1.11): the four-post kit (PAN-PA-3400-RACK4, HW ref) ships in the box (QSG); ears in the front-mount position only, rear support brackets in adjustable side rails (fixed)
 rack_mount:
   ears: true
   positions: {front: 0}

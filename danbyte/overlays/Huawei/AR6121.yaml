@@ -53,7 +53,7 @@ model3d:
     ACT_GE10/ETH: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11 / 1.15): IG-RACK: brackets on both sides close to the front panel or the rear
+# rack_mount (spec 1.11 / 1.15): IG-RACK: brackets on both sides close to the front panel or the rear panel: close to the port face = front 0 (modelled), close to the handle face = reversed 0
 rack_mount:
   ears: true
   positions: {front: 0, reversed: 0}

@@ -17,7 +17,7 @@ meta:
     - https://help.ui.com/hc/en-us/articles/204910134-Understanding-Device-LED-Status-Indicators
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/USW-Pro-XG-8-PoE.yaml
 
-# comments: the two plates and the adapter in the box (QIG index page, tech specs); the unit is
+# comments: the two plates and the adapter in the box (QIG index page, tech specs); the unit is modelled alone, without either plate (Danbyte 2026-12-13)
 comments: 'UniFi Switch Pro XG 8PoE, 10G 8-Port Switch with 802.3bt PoE++, (60W w/o PoE) External VDC PSU (8) 1/10 Gigabit 60W PoE++ IEEE 802.3bt, (2) SFP+
 
 
@@ -30,7 +30,7 @@ comments: 'UniFi Switch Pro XG 8PoE, 10G 8-Port Switch with 802.3bt PoE++, (60W 
 
   '
 
-# height_mm / depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); with the feet and the prints
+# real size (Danbyte 2026-12-13): tech specs 210.4 x 173.8 x 43.7 mm; the modelled feet add 0.75 mm below the body (ESTIMATE, measured 1.0 +-0.5 on Ubiquiti's front render); height_mm / depth_mm = the whole model (Danbyte 2026-12-29: a size smaller than the model shrinks it); with the feet and the prints
 width_mm: 210.4
 height_mm: 44.5
 depth_mm: 174.3

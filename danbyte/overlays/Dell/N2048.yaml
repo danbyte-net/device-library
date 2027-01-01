@@ -24,7 +24,7 @@ meta:
     - https://www.dell.com/en-us/work/shop/networkingwarranty/cp/networkingwarranty
     - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerSwitch-N2048.yaml
 
-# weight (spec sheet: 4.05 kg)
+# the upstream file (https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerSwitch-N2048.yaml, read 2026-12-06) reproduced line for line; our lines are marked # danbyte:; weight (spec sheet: 4.05 kg)
 weight: 4.05
 weight_unit: kg
 power-ports:
@@ -37,10 +37,10 @@ interfaces:
   add:
     - name: Tw1/0/1
       type: dell-stacking
-      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088 at 21 Gb (the community schema has no dell-stacking); which port is Tw1/0/1 is not stated (top modelled)
     - name: Tw1/0/2
       type: dell-stacking
-      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088
+      why: rear stacking ports (Dell OS6 Tw notation, CLI p. 231 / p. 2274); the receptacle is mini-SAS SFF-8088 at 21 Gb (the community schema has no dell-stacking); which port is Tw1/0/1 is not stated (top modelled)
 
 # model3d (spec section 8); the photos show the unit as shipped
 model3d:
@@ -130,7 +130,7 @@ model3d:
     ACT_Tw1/0/2: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11, REVIEW-25): the two bolt-on mounting brackets in the box (IG p. 10: "two
+# rack_mount (spec 1.11, REVIEW-25): the two bolt-on mounting brackets in the box (IG p. 10: "two mounting brackets, bolts, and cage nuts") are modelled as ears in the flush front position (IG Figure 7); Dell publishes no bracket drawing or part number: ear holes / flange are ESTIMATES to EIA-310 (465.1 mm hole spacing). Depth as modelled 258.8 = 257.0 chassis (IG p. 4) + 1.5 RPS housing + 0.3 USB-A shell
 rack_mount:
   ears: true
   positions: {front: 0}

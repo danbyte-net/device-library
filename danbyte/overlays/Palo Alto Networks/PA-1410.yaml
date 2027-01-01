@@ -20,7 +20,7 @@ meta:
     - https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Palo%20Alto%20Networks/PA-1410.yaml
 
-# is_full_depth false: the same 361.4 mm chassis as the PA-1420 and PA-34x0 (HW ref
+# is_full_depth false: the same 361.4 mm chassis as the PA-1420 and PA-34x0 (HW ref physical specifications; upstream PA-1410 had true)
 is_full_depth: false
 
 # weight (HW ref Physical Specifications: firewall weight 14 lbs (6.35 kg); data sheet 15.5 lb); upstream had 7
@@ -34,7 +34,7 @@ console-ports:
 module-bays:
   PS1:
     modules: [450W AC Power Supply (PA-3400 / PA-1400 Series)]
-    why: 'PSU bays (HW ref back panel: PS1 right, PS2 left seen from the rear; ships with one 450 W AC supply in PS2 and a blank in PS1); AC module by model, no'
+    why: 'PSU bays (HW ref back panel: PS1 right, PS2 left seen from the rear; ships with one 450 W AC supply in PS2 and a blank in PS1); AC module by model, no Palo Alto SKU published (REVIEW-31); the DC supply has no vendor figure (not modelled)'
   PS2:
     modules: [450W AC Power Supply (PA-3400 / PA-1400 Series)]
 
@@ -81,7 +81,7 @@ model3d:
     SPEED_management: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11): the four-post kit (PAN-1RU-RACK-KIT-4POST, HW ref) ships in the box (QSG); ears in the
+# rack_mount (spec 1.11): the four-post kit (PAN-1RU-RACK-KIT-4POST, HW ref) ships in the box (QSG); ears in the front-mount position only, rear support brackets in adjustable side rails (fixed)
 rack_mount:
   ears: true
   positions: {front: 0}

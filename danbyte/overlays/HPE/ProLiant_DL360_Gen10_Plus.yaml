@@ -17,7 +17,7 @@ meta:
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/HPE/ProLiant-DL360-Gen10-Plus.yaml
     - https://support.hpe.com/hpesc/public/docDisplay?docId=c04399819&page=GUID-B33760C1-3A5A-46BE-84D4-73E82041EE78.html&docLocale=en_US
 
-# weight (QuickSpecs a50002559enw p. 61: SFF minimum 13.29 kg). The model shows the 8 SFF front (owner's
+# weight (QuickSpecs a50002559enw p. 61: SFF minimum 13.29 kg). The model shows the 8 SFF front (owner's choice: the most common DL360 configuration) as the QuickSpecs p. 1 view: eight drive carriers in place and the Universal Media Bay option with the optical drive, DisplayPort and USB 2.0 port (callouts 4-7)
 weight: 13.29
 weight_unit: kg
 module-bays:
@@ -61,7 +61,7 @@ model3d:
     ODD: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11, owner's server rule): the front flanks are part of the chassis (y 0 = their front
+# rack_mount (spec 1.11, owner's server rule): the front flanks are part of the chassis (y 0 = their front face); the server rides on sliding rails (QuickSpecs: "Server does not support shelf mounted rail kits") rail kit P26485-B21 'HPE ProLiant DL300 Gen10 Plus 1U SFF Easy Install Rail Kit' (a50002559enw p. 57)
 rack_mount:
   ears: true
   positions: {front: 0}

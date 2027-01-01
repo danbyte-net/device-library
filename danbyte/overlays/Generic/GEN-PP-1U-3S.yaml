@@ -18,7 +18,7 @@ module-bays:
       - GEN-PP-CAS-12LC-1MPO
       - GEN-PP-CAS-24LC-2MPO
       - GEN-PP-INS-BLANK
-    why: REVIEW-40 insert slots, numbered left to right seen from the front (printed between the slots);
+    why: REVIEW-40 insert slots, numbered left to right seen from the front (printed between the slots); every insert fits every slot (inserts by part number)
   Slot 2:
     modules:
       - GEN-PP-INS-6LCD

@@ -46,5 +46,5 @@ model3d:
     BEACON: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (REVIEW-22 answer 2): a compact unit, no ears (Cisco's bracket kit is a separate part); on a
+# rack_mount (REVIEW-22 answer 2): a compact unit, no ears (Cisco's bracket kit is a separate part); on a shelf in Danbyte; 269 mm is wider than a half-width slot
 rack_mount: {ears: false}

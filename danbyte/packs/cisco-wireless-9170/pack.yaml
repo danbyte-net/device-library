@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: cisco-wireless-9170
 name: Cisco Wireless 9170
-version: 1.6.85
+version: 1.6.86
 license: CC-BY-4.0
 author: Christian Rose
 description: Cisco CW9176D1 and CW9178I access points. The CW9172I, CW9174I and CW9176I are in the Access points pack.

@@ -22,12 +22,12 @@ meta:
     - https://www.dell.com/en-us/lp/networking-warranty
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Dell/PowerSwitch-S4048-ON.yaml
 
-# airflow (normal airflow PSUs / fans, I/O side to PSU side, IG p. 23 / DS), weight (IG p. 35: 9.86 kg
+# airflow (normal airflow PSUs / fans, I/O side to PSU side, IG p. 23 / DS), weight (IG p. 35: 9.86 kg with factory-installed components; the data sheet says 8.4 kg)
 airflow: front-to-rear
 weight: 9.86
 weight_unit: kg
 
-# real size (unit alone, Danbyte 2026-12-06): face 434 x 43.5 mm (IG p. 35); IG depth 460 mm, data sheet 435 mm (chassis only): the body is 435; depth_mm = what the model measures with its
+# real size (unit alone, Danbyte 2026-12-06): face 434 x 43.5 mm (IG p. 35); IG depth 460 mm, data sheet 435 mm (chassis only): the body is 435; depth_mm = what the model measures with its modules seated (body 435 mm + the handles, ESTIMATE reach)
 width_mm: 434.0
 height_mm: 43.5
 depth_mm: 460.0
@@ -54,7 +54,7 @@ module-bays:
         - S4048, AC Power Supply, PSU to I/O Panel Airflow
         - S4048, DC Power Supply, I/O Panel to PSU Airflow
         - S4048, DC Power Supply, PSU to I/O Panel Airflow
-      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data'
+      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data sheet''s ordering lines; never mix airflows: the switch powers down within a minute, IG p. 29). Ships with one PSU in PSU1 and a blank plate in PSU2 (IG p. 24-25), three fan modules (all three required)'
     - name: PSU2
       position: '2'
       modules:
@@ -62,19 +62,19 @@ module-bays:
         - S4048, AC Power Supply, PSU to I/O Panel Airflow
         - S4048, DC Power Supply, I/O Panel to PSU Airflow
         - S4048, DC Power Supply, PSU to I/O Panel Airflow
-      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data'
+      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data sheet''s ordering lines; never mix airflows: the switch powers down within a minute, IG p. 29). Ships with one PSU in PSU1 and a blank plate in PSU2 (IG p. 24-25), three fan modules (all three required)'
     - name: Fan 1
       position: '1'
       modules: ['S4048 Fan Module, I/O Panel to PSU Airflow', 'S4048 Fan Module, PSU to I/O Panel Airflow']
-      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data'
+      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data sheet''s ordering lines; never mix airflows: the switch powers down within a minute, IG p. 29). Ships with one PSU in PSU1 and a blank plate in PSU2 (IG p. 24-25), three fan modules (all three required)'
     - name: Fan 2
       position: '2'
       modules: ['S4048 Fan Module, I/O Panel to PSU Airflow', 'S4048 Fan Module, PSU to I/O Panel Airflow']
-      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data'
+      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data sheet''s ordering lines; never mix airflows: the switch powers down within a minute, IG p. 29). Ships with one PSU in PSU1 and a blank plate in PSU2 (IG p. 24-25), three fan modules (all three required)'
     - name: Fan 3
       position: '3'
       modules: ['S4048 Fan Module, I/O Panel to PSU Airflow', 'S4048 Fan Module, PSU to I/O Panel Airflow']
-      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data'
+      why: 'module bays (IG Figures 3 / 12 / 20; Danbyte 2026-12-06: no part_number, modules by model name = the data sheet''s ordering lines; never mix airflows: the switch powers down within a minute, IG p. 29). Ships with one PSU in PSU1 and a blank plate in PSU2 (IG p. 24-25), three fan modules (all three required)'
 
 # model3d (spec section 8); the photos show both PSUs and the three fan modules
 model3d:
@@ -178,5 +178,5 @@ model3d:
     ACT_Management1: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (Danbyte 2026-12-06): Dell ReadyRails only (inner rails on the chassis sides, no ears of its
+# rack_mount (Danbyte 2026-12-06): Dell ReadyRails only (inner rails on the chassis sides, no ears of its own); the guide gives no faceplate offset from the post
 rack_mount: {ears: false, rails: fixed}

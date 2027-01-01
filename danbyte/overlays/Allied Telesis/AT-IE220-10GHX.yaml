@@ -19,7 +19,7 @@ meta:
     - https://www.alliedtelesis.com/dk/en/products/end-of-sale-list/
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Allied%20Telesis/IE340-12GP.yaml
 
-# DIN-rail device (Danbyte's answer 2026-12-06): the space it takes on the rail = the model's bbox incl.
+# DIN-rail device (Danbyte's answer 2026-12-06): the space it takes on the rail = the model's bbox incl. the pre-installed DIN bracket flanges (71.2) and from the power plug (9.5 proud) to the back of the DIN clip (IG Figure 62); the enclosure alone is 65 x 155.4 x 137 (IG Table 13). Origin of the glb: on the DIN contact plane (back of the clip), on the rail centre line, centred across the width; din_rail_mm = rail centre line below the top edge (155.4 - 92.7)
 width_mm: 71.2
 height_mm: 155.4
 depth_mm: 154.6
@@ -51,5 +51,5 @@ model3d:
     POE_port1.0.8: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount: not a rack device (DIN rail bracket pre-installed, wall brackets in the box: IG p. 23,
+# rack_mount: not a rack device (DIN rail bracket pre-installed, wall brackets in the box: IG p. 23, 64-75; mounted vertically only, IG Figure 12); no ears
 rack_mount: {ears: false}

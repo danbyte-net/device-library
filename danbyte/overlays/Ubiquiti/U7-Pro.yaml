@@ -20,14 +20,14 @@ meta:
     - https://help.ui.com/hc/en-us/articles/1500001268521-Ubiquiti-s-Vintage-and-Legacy-Products
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Ubiquiti/U7-Pro.yaml
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front):
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to the front): dia 206 x 46 mm (Ubiquiti tech specs), the unit without its mount; depth = back plane (the contact plane) to the dome
 width_mm: 206
 height_mm: 206
 depth_mm: 46
 interfaces:
   remove:
     - name: Wlan 3
-      why: 'upstream''s ''Wlan 3'' (ieee802.11ax) removed: Ubiquiti publishes three radios (''Tri-radio 2.4 / 5 / 6'
+      why: 'upstream''s ''Wlan 3'' (ieee802.11ax) removed: Ubiquiti publishes three radios (''Tri-radio 2.4 / 5 / 6 GHz'') and upstream lists four; ''Wlan 4'' (ieee802.11be) is kept as the 6 GHz radio (6 GHz 2x2, 802.11be, 5.8 Gbps at BW320)'
   Wlan 0: {type: ieee802.11be}
   Wlan 1: {type: ieee802.11be}
 

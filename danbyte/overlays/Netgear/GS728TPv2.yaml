@@ -36,7 +36,7 @@ model3d:
     iso: assets/Netgear/GS728TPv2.iso.webp
     model_sha256: 36798c71a08b8080a4dd89e8318f78e252b976b4dfb00691864f9e2d753e0857
 
-# rack_mount (spec 1.11): HIG Step 4, the supplied L brackets on the sides, ears flush with the front
+# rack_mount (spec 1.11): HIG Step 4, the supplied L brackets on the sides, ears flush with the front panel (rack figure); the guide shows the front fitting only
 rack_mount:
   ears: true
   positions: {front: 0}

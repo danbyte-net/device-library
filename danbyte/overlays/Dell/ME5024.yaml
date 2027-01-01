@@ -32,7 +32,7 @@ module-bays:
     modules: [403-BCQU, 403-BCQV, 403-BCQT, 403-BCQP]
   Drive 0:
     modules: ['2.5in SAS drive, PowerVault ME5 carrier']
-    why: chassis and not on the drive module (one type for every slot)
+    why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: ME5 owner''s manual figure 8 (''integers on disks indicate drive slot numbering sequence''):; 0-23 left to right. The figure draws the numbers on the disks, so they are not printed on this model''s; chassis and not on the drive module (one type for every slot)'
   Drive 1:
     modules: ['2.5in SAS drive, PowerVault ME5 carrier']
   Drive 2:
@@ -125,7 +125,7 @@ model3d:
       Drive 22: 2.5in SAS drive, PowerVault ME5 carrier
       Drive 23: 2.5in SAS drive, PowerVault ME5 carrier
 
-# rack_mount (spec 1.11): ME5 Deployment Guide 'Install the 2U enclosure using toolless rails': static
+# front drive configuration: 24 x 2.5-inch SAS (ME5OM figure 8); drive slots are module bays (REVIEW-33), empty slots show a blank drive carrier module (ME5OM 'Replacing a blank drive carrier module'; no figure: estimate); rack_mount (spec 1.11): ME5 Deployment Guide 'Install the 2U enclosure using toolless rails': static rails, the enclosure slides onto them and is fastened by the screws in the rack-mount ears
 rack_mount:
   ears: true
   positions: {front: 0}

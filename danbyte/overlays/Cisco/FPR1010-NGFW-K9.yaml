@@ -37,7 +37,7 @@ power-ports:
   PSU:
     type: dc-terminal
     maximum_draw: 150
-    why: the chassis input is the external supply's 4-pin DC connector (guide, figure 7, callout 4); the C14 is
+    why: the chassis input is the external supply's 4-pin DC connector (guide, figure 7, callout 4); the C14 is on the supply; upstream had iec-60320-c14 / 115 W, the guide lists the 150 W supply for the 1010
 
 interfaces:
   Ethernet1/7: {poe_mode: pse, poe_type: type2-ieee802.3at}

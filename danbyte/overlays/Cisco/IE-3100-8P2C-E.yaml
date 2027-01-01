@@ -21,7 +21,7 @@ meta:
   sources:
     - https://www.cisco.com/content/dam/cisco-cdc/site/images/photography/products/networking/switches/product-8p2c-e-758x484.png
 
-# DIN-rail device (Danbyte 2026-12-06): width / height / depth = the model's bbox, from the front of the
+# DIN-rail device (Danbyte 2026-12-06): width / height / depth = the model's bbox, from the front of the plugged terminal blocks (12.6 proud, data sheet Figure 3) to the DIN contact plane; the body alone is 76.2 x 127.0 x 129.0 (comments). glb origin on the DIN contact plane, rail centre line, centred across the width; din_rail_mm = the rail centre line below the top edge (ESTIMATE: the rail height on the unit is not published)
 width_mm: 76.2
 height_mm: 127.0
 depth_mm: 141.6
@@ -31,9 +31,9 @@ aux-ports:
   add:
     - name: Alarm
       type: other
-      why: the alarm connector (2 dry-contact inputs + 1 Form-C relay output on one 6-wire pluggable
+      why: 'the alarm connector (2 dry-contact inputs + 1 Form-C relay output on one 6-wire pluggable terminal block, HIG p. 11): no NetBox component type, so an aux port of type other (Danbyte 2026-12-06), anchor port:Alarm'
 
-# model3d (spec section 8); the photos are framed to width_mm x height_mm (0U, as photo_frame_check); the
+# model3d (spec section 8); the photos are framed to width_mm x height_mm (0U, as photo_frame_check); the door over the micro-USB console and SD slot is closed (cover:port:usb0)
 model3d:
   file: assets/Cisco/IE-3100-8P2C-E.glb
   far: assets/Cisco/IE-3100-8P2C-E.far.glb

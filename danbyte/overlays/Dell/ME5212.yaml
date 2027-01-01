@@ -22,7 +22,7 @@ meta:
     - https://dl.dell.com/content/manual42008602-dell-technologies-powervault-m52xx-deployment-guide.pdf?language=en-us
     - https://github.com/netbox-community/devicetype-library/blob/master/device-types/Dell/PowerVault-ME5012.yaml
 
-# depth_mm = the model's measured depth with the rear modules seated (Danbyte 2026-12-12): the ops
+# front drive configuration: 12 x 3.5-inch SAS, horizontal (ME52XX owner's manual figure 7; Deployment Guide: 'Each 2U12 drive slot holds a single low profile 3.5 in. disk drive in its carrier'); drive slots are module bays (REVIEW-33), empty slots show a blank carrier (Deployment Guide figure 6; shape: estimate); depth_mm = the model's measured depth with the rear modules seated (Danbyte 2026-12-12): the ops panel relief (y -0.8) to the controller handles (y 618.6). Dell: 618.7 mm (ME52XX owner's manual table 41, 2U12); the rear plate sits 4.0 in front of the handles (estimate, as the ME5024)
 depth_mm: 619.4
 module-bays:
   PSU-1:
@@ -35,7 +35,7 @@ module-bays:
     modules: [403-BCQU, 403-BCQV, 403-BCQT, 403-BCQP]
   Drive 0:
     modules: ['3.5in SAS drive, PowerVault ME5 carrier']
-    why: '(right of the handle): the drive module carries a label:bay field there (REVIEW-37), the chassis none'
+    why: 'REVIEW-33 front drive bays (Dell numbers the slots from 0); a carrier per drive type, by model; slot numbers: ME52XX owner''s manual figure 7 (''integers on disks indicate drive slot numbering sequence''):; 0-3 top row, 4-7 middle row, 8-11 bottom row, left to right. The figure prints them on the carriers; (right of the handle): the drive module carries a label:bay field there (REVIEW-37), the chassis none'
   Drive 1:
     modules: ['3.5in SAS drive, PowerVault ME5 carrier']
   Drive 2:
@@ -92,7 +92,7 @@ model3d:
       Drive 10: 3.5in SAS drive, PowerVault ME5 carrier
       Drive 11: 3.5in SAS drive, PowerVault ME5 carrier
 
-# rack_mount (spec 1.11): Deployment Guide 'Install the 2U enclosure using toolless rails': static rails
+# rack_mount (spec 1.11): Deployment Guide 'Install the 2U enclosure using toolless rails': static rails (lengths adjust from 60 cm to 86 cm; pins for square or round holes), the enclosure slides onto them and is fastened by the screws in the rack mount ears. The ears ship with the enclosure (Deployment Guide figure 1 'Rack mount ears') and are modelled, 482.6 mm across as the ME5024's (Dell: 483 W). Rail kit part number NOT FOUND
 rack_mount:
   ears: true
   positions: {front: 0}

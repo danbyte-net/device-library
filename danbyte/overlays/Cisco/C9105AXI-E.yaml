@@ -28,7 +28,7 @@ meta:
     - https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/guide-c07-744444.html
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/device-types/Cisco/C9105AXI-E.yaml
 
-# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome):
+# body size (REVIEW-41 2; width x height seen from the front, depth = mounting face to radome): 150 x 150 mm (data sheet, 5.9 x 5.9 x 1.18 in, without bracket); depth 30 mm (data sheet; no feet)
 width_mm: 150
 height_mm: 150
 depth_mm: 30

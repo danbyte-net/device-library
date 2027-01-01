@@ -18,7 +18,7 @@ meta:
     - https://raw.githubusercontent.com/netbox-community/devicetype-library/master/module-types/HPE/865408-B21.yaml
     - https://support.hpe.com/hpesc/public/api/document/a50002559enw
 
-# weight (Flex Slot PSU Product Information Reference c04399819: all AC supplies 0.91 kg; 6.80 x 4.04 x
+# weight (Flex Slot PSU Product Information Reference c04399819: all AC supplies 0.91 kg; 6.80 x 4.04 x 22.53 cm incl. the handle)
 weight: 0.91
 weight_unit: kg
 power-ports:

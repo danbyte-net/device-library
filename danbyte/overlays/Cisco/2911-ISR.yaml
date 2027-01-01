@@ -34,10 +34,10 @@ depth_mm: 307.2
 module-bays:
   PSU:
     modules: [PWR-2911-AC, PWR-2911-POE, PWR-2911-DC, PWR-2911-DC-POE]
-    why: the power supply slides out of the I/O side (HIG p183); without it a PS blank panel (I/O) and a PS
+    why: the power supply slides out of the I/O side (HIG p183); without it a PS blank panel (I/O) and a PS blank cap (bezel) close the bay = empty:PSU (one filler, both faces). PIDs from EOL11158
   RPS:
     modules: [RPS-ADPTR-2911]
-    why: RPS adapter position on the bezel side (HIG Fig 1-4 callout 9, blank panel shown); RPS-ADPTR-2911
+    why: 'RPS adapter position on the bezel side (HIG Fig 1-4 callout 9, blank panel shown); RPS-ADPTR-2911 has no Cisco face figure: no module type, the bay shows its blank (empty:RPS)'
 
 # model3d (spec section 8); photos with PWR-2911-AC seated, the EHWIC / SM / RPS bays show their blanks
 model3d:
@@ -70,7 +70,7 @@ model3d:
     SPEED_0/2: {source: none}
     port:*: {source: interface.oper_status}
 
-# rack_mount (spec 1.11 / 1.15): HIG p87 figs 3-4..3-7: brackets at the I/O end (Cisco 'back mounting',
+# rack_mount (spec 1.11 / 1.15): HIG p87 figs 3-4..3-7: brackets at the I/O end (Cisco 'back mounting', = front 0 here) or at the bezel end (Cisco 'front mounting', the box turned round: reversed 0). The two centre positions are left out: perspective figures, no offsets
 rack_mount:
   ears: true
   positions: {front: 0, reversed: 0}
