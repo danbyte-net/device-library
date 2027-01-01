@@ -64,6 +64,11 @@
       ],
       "description": "Export spec version the models follow."
     },
+    "min_danbyte": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "The oldest Danbyte that can use the pack, when it uses something older versions don't have. Leave it out when every version can. Such a pack is listed apart (`newer_packs` in `packs.json`), where Danbyte 0.23 and older don't see it. A pack that is already out keeps its older users only without it: put what needs a newer Danbyte in a pack of its own."
+    },
     "requires": {
       "description": "Other packs this one needs installed for everything in it to draw and connect, by id: a switch pack needs the connectors its cabled ports show. Danbyte warns when one is missing; it does not refuse the install.",
       "type": "array",

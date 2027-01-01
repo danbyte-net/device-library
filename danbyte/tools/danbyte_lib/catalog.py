@@ -242,6 +242,8 @@ def build(repo: Repo, out: Path, *, today: dt.date | None = None, copy_assets: b
                    "includes": [], "file": f"packs/{res['file']}"}
             if res.get("port_parts"):
                 row["port_parts"] = res["port_parts"]
+            if res.get("min_danbyte"):
+                row["min_danbyte"] = res["min_danbyte"]
             built.append(row)
         info = {b["id"]: b for b in built}
         for path, _data, _error in repo.bundles():
@@ -257,9 +259,14 @@ def build(repo: Repo, out: Path, *, today: dt.date | None = None, copy_assets: b
                           # A bundle's licences and authors are its packs'.
                           "license": ", ".join(sorted({p["license"] for p in inside if p["license"]})),
                           "author": ", ".join(sorted({p["author"] for p in inside if p["author"]})),
-                          "requires": [], "file": f"packs/{res['file']}"})
+                          "requires": [], "file": f"packs/{res['file']}",
+                          **({"min_danbyte": res["min_danbyte"]} if res["min_danbyte"] else {})})
     (out / "packs.json").write_text(json.dumps({"format": FORMAT, "generated": today.isoformat(),
-                                                "packs": built}, indent=2, ensure_ascii=False) + "\n",
+                                                # Danbyte 0.23 and older read only
+                                                # "packs", and don't know min_danbyte.
+                                                "packs": [b for b in built if not b.get("min_danbyte")],
+                                                "newer_packs": [b for b in built if b.get("min_danbyte")],
+                                                }, indent=2, ensure_ascii=False) + "\n",
                                     encoding="utf-8")
     more = community.build(repo, out, rows, fmt=FORMAT, generated=today.isoformat(),
                            copy_files=copy_community, zips=copy_community)

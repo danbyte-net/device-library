@@ -171,7 +171,8 @@ Also takes the keys of [rowFields](#rowfields).
 |---|---|---|---|
 | `format` | `"danbyte-library/catalog/v1"` | yes |  |
 | `generated` | string | yes |  |
-| `packs` | list of mapping | yes |  |
+| `packs` | list of [packRow](#packrow) | yes |  |
+| `newer_packs` | list of [packRow](#packrow) | yes | The packs and bundles with a `min_danbyte`, in the same form. They are kept out of `packs` because Danbyte 0.23 and older don't know `min_danbyte` and would install them. |
 
 ### community
 
@@ -185,3 +186,23 @@ Also takes the keys of [rowFields](#rowfields).
 | `root` | `"community/"` | yes | Folder of the YAML files, relative to the folder holding `community.json`. `community/all.zip` holds them all with this index, `community/makers/<maker>.zip` one maker's. |
 | `fields` | `["kind", "file", "model", "part_number", "slug", "u_height", "ports", "bays", "hash"]` | yes | The columns of a row, in order. `kind`: device or module. `file`: the YAML under `root`. `part_number`, `slug`: empty when the YAML has none. `u_height`: null for a module or when not given. `ports`: interfaces and front ports; `bays`: module and device bays. `hash`: the first 8 hex digits of the file's SHA-256. There is no category: the YAML doesn't say. |
 | `makers` | map of name → list of list of values | yes | Rows by manufacturer. |
+
+### packRow
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes |  |
+| `name` | string | yes |  |
+| `version` | string | yes |  |
+| `license` | string | yes | The licence of the pack's models and photos. |
+| `author` | string | yes |  |
+| `counts` | map of name → integer | yes | Entries per kind (device, module, pluggable, rack-kit, rack-type), and `port-part`: the port parts it ships. |
+| `file` | string | yes | Relative URL of the zip, `packs/<id>-<version>.zip`. |
+| `size` | integer | yes | Bytes. |
+| `sha256` | string | yes | The zip's checksum; the build is deterministic. |
+| `description` | string | yes | One sentence on what the pack holds; may be empty. |
+| `requires` | list of string | yes | Ids of the packs this one needs installed too. Offer them with the download. |
+| `kind` | one of `pack`, `bundle` | yes | `pack`: a set of entries. `bundle`: several packs in one zip (`includes`); Danbyte installs each pack in it. Offer bundles first, as the one download. |
+| `includes` | list of string | yes | For a bundle: the ids of the packs in it, in install order. Empty for a pack. |
+| `port_parts` | list of string |  | For a pack that ships port parts (the `port-parts` pack): their names. Port parts are not catalog entries; Danbyte's generated models place one at every port of the types a part lists. Left out when it ships none. |
+| `min_danbyte` | string |  | The oldest Danbyte that can install it. Left out when every version can; always there in `newer_packs`. |

@@ -21,6 +21,7 @@ Files: `danbyte/bundles/<id>/bundle.yaml`. Start each with the editor line, so V
 | `name` | string | yes | The name shown for the download. |
 | `description` | string |  | One sentence on what the bundle holds. |
 | `version` | string |  | Leave out to take the highest version among its packs. |
+| `min_danbyte` | string (pattern) |  | The oldest Danbyte that can use the bundle. Needed when a pack in it has one, and at least as high. |
 | `includes` | list of string (pattern) | yes | The packs in the bundle, by id, in the order Danbyte installs them: a pack after the ones it requires. |
 
 Example:

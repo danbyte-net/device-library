@@ -173,9 +173,9 @@ def load_rules(path: Path | None) -> list[dict]:
 
 
 def load_pack_defs(path: Path | None) -> dict[str, dict]:
-    """``packs:`` of a rules file - ``{id: {name, description, requires}}`` -
-    the library packs one source folder is split into. Empty: one pack,
-    named as the source."""
+    """``packs:`` of a rules file - ``{id: {name, description, requires,
+    min_danbyte}}`` - the library packs one source folder is split into.
+    Empty: one pack, named as the source."""
     doc = _rules_doc(path)
     defs = doc.get("packs") or {} if isinstance(doc, dict) else {}
     if not isinstance(defs, dict):
@@ -719,6 +719,9 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
             value = extra.get(k, manifest.get(k)) if k == "description" else manifest.get(k)
             if value is not None:
                 pack[k] = value
+        least = extra.get("min_danbyte") or manifest.get("min_danbyte")
+        if least:
+            pack["min_danbyte"] = str(least)
         if extra.get("requires"):
             pack["requires"] = [str(x) for x in extra["requires"]]
         its = {k: sorted(v) for k, v in its.items() if v}
