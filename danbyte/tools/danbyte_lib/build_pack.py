@@ -141,6 +141,7 @@ def pack_files(repo: Repo, pack_id: str) -> tuple[dict[str, bytes], dict]:
     facts["id"] = facts["id"] or pack_id
     facts["description"] = str(data.get("description") or "")
     facts["requires"] = [str(x) for x in data.get("requires") or []]
+    facts["min_danbyte"] = str(data.get("min_danbyte") or "")
     facts["counts"] = counts
     facts["port_parts"] = names
     return files, facts
@@ -229,10 +230,12 @@ def bundle_files(repo: Repo, bundle_id: str) -> tuple[dict[str, bytes], dict]:
     if data.get("description"):
         manifest["description"] = str(data["description"])
     manifest["version"] = version
+    if data.get("min_danbyte"):
+        manifest["min_danbyte"] = str(data["min_danbyte"])
     manifest["packs"] = packs
     files["bundle.yaml"] = yamlio.dump(manifest).encode("utf-8")
     facts = {"id": bundle_id, "name": manifest["name"], "description": str(data.get("description") or ""),
-             "version": version, "includes": [p["id"] for p in packs], "packs": packs, "counts": counts}
+             "version": version, "min_danbyte": str(data.get("min_danbyte") or ""), "includes": [p["id"] for p in packs], "packs": packs, "counts": counts}
     return files, facts
 
 

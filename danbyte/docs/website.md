@@ -20,6 +20,7 @@ danbyte-lib build-catalog --out site-data
 | `items/<vendor-slug>/<slug>.json` | One per entry: the row plus the full merged record (`record`) and the library's additions (`additions`). For the detail page. |
 | `items/<vendor-slug>/<slug>.yaml` | The same entry's **definition file** (the row's `definition`): the merged record as YAML, the file Danbyte's device type import reads. Offer it as the "definition" download. |
 | `packs.json` | `{format, generated, packs[]}`: every pack and bundle (`kind`) with its `description`, the packs it `requires` or `includes`, its zip, size and checksum. `counts` gives entries per kind, and `port-part` for a pack that ships port parts; that pack (`port-parts`) also lists their names in `port_parts`. |
+| `packs.json` → `newer_packs[]` | The packs and bundles that need a certain Danbyte (`min_danbyte`), in the same form as `packs[]`. Show them with the others, with "Needs Danbyte 0.24.0 or newer". They have their own list because Danbyte 0.23 and older don't know the key. |
 | `packs/<id>-<version>.zip` | **The file a user downloads to install a pack in Danbyte.** |
 | `community.json` | `{format, generated, count, root, fields[], makers{}}`: the community types, the device and module types from the upstream library that have no Danbyte version. See [below](#community-types). |
 | `community/device-types/<Maker>/…`, `community/module-types/<Maker>/…` | Their YAML files, byte for byte as upstream. |

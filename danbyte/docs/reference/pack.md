@@ -25,6 +25,7 @@ Files: `danbyte/packs/<id>/pack.yaml`. Start each with the editor line, so VS Co
 | `description` | string |  | One paragraph on what the pack holds. |
 | `blender` | string or number |  | Blender version the models were exported with. |
 | `spec` | string or number |  | Export spec version the models follow. |
+| `min_danbyte` | string (pattern) |  | The oldest Danbyte that can use the pack, when it uses something older versions don't have. Leave it out when every version can. Such a pack is listed apart (`newer_packs` in `packs.json`), where Danbyte 0.23 and older don't see it. A pack that is already out keeps its older users only without it: put what needs a newer Danbyte in a pack of its own. |
 | `requires` | list of string (pattern) |  | Other packs this one needs installed for everything in it to draw and connect, by id: a switch pack needs the connectors its cabled ports show. Danbyte warns when one is missing; it does not refuse the install. |
 | `types` | mapping |  | The entries, by kind. |
 | `port_parts` | list of string (pattern) |  | Port parts it ships, by name, from `danbyte/port-parts/index.yaml`: `build-pack` writes them with their index as `port-parts/`. Danbyte matches parts by name per tenant, so one installed pack carrying them is enough; packs whose ports are drawn with them require that pack. |

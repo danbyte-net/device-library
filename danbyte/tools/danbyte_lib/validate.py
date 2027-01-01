@@ -63,6 +63,18 @@ def _budget_of(entry: Entry) -> str | None:
     return None
 
 
+def _too_new(key: str, pid: str, pack: dict, owner: dict) -> list[str]:
+    """A pack or bundle that older Danbytes get, naming one they don't."""
+    def parts(doc: dict) -> tuple[int, ...]:
+        raw = str(doc.get("min_danbyte") or "0").split(".")
+        return tuple(int(x) if x.isdigit() else 0 for x in raw)
+
+    if parts(pack) <= parts(owner):
+        return []
+    least = pack["min_danbyte"]
+    return [f"{key}: {pid} needs Danbyte {least}: set min_danbyte to {least} or higher, or leave it out"]
+
+
 class Validator:
     def __init__(self, repo: Repo, *, assets: bool = True):
         self.repo = repo
@@ -297,6 +309,9 @@ class Validator:
             for ref in refs:
                 if isinstance(ref, str) and not self.repo.entry_path(kind, ref).is_file():
                     r.errors.append(f"types.{kind}: {ref} is not in danbyte/{KIND_DIRS[kind]}/")
+        packs = {p.parent.name: (d or {}) for p, d, _e in self.repo.packs()}
+        for need in data.get("requires") or []:
+            r.errors += _too_new("requires", str(need), packs.get(str(need)) or {}, data)
         if data.get("port_parts"):
             try:
                 have = {str(p.get("name")) for p in pp.parts_of(pp.load_index(pp.index_path(self.repo.danbyte)))}
@@ -386,6 +401,7 @@ class Validator:
             if pid not in packs:
                 r.errors.append(f"includes: {pid} is not in danbyte/packs/")
                 continue
+            r.errors += _too_new("includes", pid, packs[pid], data)
             for need in packs[pid].get("requires") or []:
                 if need not in includes:
                     r.errors.append(f"includes: {pid} requires {need}, which the bundle lacks")

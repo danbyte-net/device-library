@@ -586,7 +586,8 @@
       "required": [
         "format",
         "generated",
-        "packs"
+        "packs",
+        "newer_packs"
       ],
       "additionalProperties": false,
       "properties": {
@@ -599,92 +600,14 @@
         "packs": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "id",
-              "name",
-              "version",
-              "license",
-              "author",
-              "counts",
-              "file",
-              "size",
-              "sha256",
-              "description",
-              "requires",
-              "kind",
-              "includes"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "version": {
-                "type": "string"
-              },
-              "license": {
-                "type": "string",
-                "description": "The licence of the pack's models and photos."
-              },
-              "author": {
-                "type": "string"
-              },
-              "counts": {
-                "type": "object",
-                "description": "Entries per kind (device, module, pluggable, rack-kit, rack-type), and `port-part`: the port parts it ships.",
-                "additionalProperties": {
-                  "type": "integer"
-                }
-              },
-              "file": {
-                "type": "string",
-                "description": "Relative URL of the zip, `packs/<id>-<version>.zip`."
-              },
-              "size": {
-                "type": "integer",
-                "description": "Bytes."
-              },
-              "sha256": {
-                "type": "string",
-                "description": "The zip's checksum; the build is deterministic."
-              },
-              "description": {
-                "type": "string",
-                "description": "One sentence on what the pack holds; may be empty."
-              },
-              "requires": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "Ids of the packs this one needs installed too. Offer them with the download."
-              },
-              "kind": {
-                "enum": [
-                  "pack",
-                  "bundle"
-                ],
-                "description": "`pack`: a set of entries. `bundle`: several packs in one zip (`includes`); Danbyte installs each pack in it. Offer bundles first, as the one download."
-              },
-              "includes": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "For a bundle: the ids of the packs in it, in install order. Empty for a pack."
-              },
-              "port_parts": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "For a pack that ships port parts (the `port-parts` pack): their names. Port parts are not catalog entries; Danbyte's generated models place one at every port of the types a part lists. Left out when it ships none."
-              }
-            }
+            "$ref": "#/$defs/packRow"
+          }
+        },
+        "newer_packs": {
+          "type": "array",
+          "description": "The packs and bundles with a `min_danbyte`, in the same form. They are kept out of `packs` because Danbyte 0.23 and older don't know `min_danbyte` and would install them.",
+          "items": {
+            "$ref": "#/$defs/packRow"
           }
         }
       }
@@ -791,6 +714,98 @@
               "maxItems": 9
             }
           }
+        }
+      }
+    },
+    "packRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "version",
+        "license",
+        "author",
+        "counts",
+        "file",
+        "size",
+        "sha256",
+        "description",
+        "requires",
+        "kind",
+        "includes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "description": "The licence of the pack's models and photos."
+        },
+        "author": {
+          "type": "string"
+        },
+        "counts": {
+          "type": "object",
+          "description": "Entries per kind (device, module, pluggable, rack-kit, rack-type), and `port-part`: the port parts it ships.",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "file": {
+          "type": "string",
+          "description": "Relative URL of the zip, `packs/<id>-<version>.zip`."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Bytes."
+        },
+        "sha256": {
+          "type": "string",
+          "description": "The zip's checksum; the build is deterministic."
+        },
+        "description": {
+          "type": "string",
+          "description": "One sentence on what the pack holds; may be empty."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the packs this one needs installed too. Offer them with the download."
+        },
+        "kind": {
+          "enum": [
+            "pack",
+            "bundle"
+          ],
+          "description": "`pack`: a set of entries. `bundle`: several packs in one zip (`includes`); Danbyte installs each pack in it. Offer bundles first, as the one download."
+        },
+        "includes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For a bundle: the ids of the packs in it, in install order. Empty for a pack."
+        },
+        "port_parts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For a pack that ships port parts (the `port-parts` pack): their names. Port parts are not catalog entries; Danbyte's generated models place one at every port of the types a part lists. Left out when it ships none."
+        },
+        "min_danbyte": {
+          "type": "string",
+          "description": "The oldest Danbyte that can install it. Left out when every version can; always there in `newer_packs`."
         }
       }
     }
