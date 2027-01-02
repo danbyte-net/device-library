@@ -118,6 +118,10 @@ aux-ports:
       type: other
       why: "Plug-in terminal block, named as printed on the unit"
 
+module-bays:
+  Communication card slot:
+    modules: [NETWORK-M3]
+
 model3d:
   file: assets/Eaton/5PX1500IRT2UG2.glb
   far: assets/Eaton/5PX1500IRT2UG2.far.glb

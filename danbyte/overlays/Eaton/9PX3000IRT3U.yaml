@@ -124,6 +124,8 @@ aux-ports:
     - {name: RPO / ROO, type: other, why: 'the two plug-in terminal blocks, named as printed'}
 
 module-bays:
+  Communication card slot:
+    modules: [NETWORK-M3]
   Environmental Sensor 1:
     internal: true
     why: 'a sensor is wired to the network card, the unit itself has no opening for it: no bay: anchor'
