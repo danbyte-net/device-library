@@ -47,6 +47,9 @@
     "rack_mount": {
       "$ref": "common.schema.json#/$defs/rackMount"
     },
+    "ups": {
+      "$ref": "common.schema.json#/$defs/upsDevice"
+    },
     "part_number": {
       "type": "string",
       "maxLength": 50,

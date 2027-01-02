@@ -228,7 +228,8 @@ class Validator:
             extra = sorted(found - bays)
             if extra:
                 r.errors.append(f"model: {label} names not in module-bays: {', '.join(extra[:6])}")
-        lack = sorted(bays - got_bays)
+        unseen = {str(b.get("name")) for b in merged.get("module-bays") or [] if b.get("internal")}
+        lack = sorted(bays - got_bays - unseen)
         if lack:
             r.errors.append(f"model: module bays without a bay: anchor: {', '.join(lack[:6])}")
         if got_bays != got_empty:

@@ -21,6 +21,7 @@ Files: `danbyte/overlays/<Vendor>/<model>.yaml`. Start each with the editor line
 | `meta` | [meta](meta.md) |  | Catalog facts (see meta). |
 | `model3d` | [model3d](common.md#model3d) |  | The 3D model of a device or module type (export spec §1-§8). Danbyte assembles a device from its chassis file plus one file per installed module, placed at the chassis' `bay:` empties, and lights `led:` meshes from live status. |
 | `rack_mount` | [rackMount](common.md#rackmount) |  | How the device sits on a rack's rails (export spec §3, §8 "Rack mounting"). Danbyte puts the ear plane on the rack's front rail and the faceplate at the chosen position's offset. |
+| `ups` | [upsDevice](common.md#upsdevice) |  | What the maker says about a UPS or a battery cabinet (export spec §16). Leave out every number the data sheet doesn't say. Needs Danbyte 0.24: set `min_danbyte` on the pack. |
 | `part_number` | string |  | NetBox key, overriding upstream: The vendor part number, when upstream's is wrong. |
 | `u_height` | number (0–…) |  | NetBox key, overriding upstream: Height in rack units. |
 | `is_full_depth` | boolean |  | NetBox key, overriding upstream: Whether it occupies the rack's full depth. |
