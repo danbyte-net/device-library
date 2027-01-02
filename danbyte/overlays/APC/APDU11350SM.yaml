@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/APC/APDU11350SM.yaml
+meta:
+  category: pdu
+  roles: [power, 0u]
+  family: APC NetShelter Rack PDU Advanced
+  summary: Vertical 0U rack PDU, three-phase 32 A, 22.1 kW, switched and metered per outlet, with 24 C13/C15 and 24 4-in-1 outlets, a colour LCD and a gigabit network port.
+  links:
+    - {kind: product-page, title: APDU11350SM, url: 'https://www.se.com/ie/en/product/APDU11350SM/'}
+    - kind: other
+      title: Dimension drawing APDU11350SM
+      url: https://download.se.com/files?p_Doc_Ref=APDU11350SM_EN
+    - kind: other
+      title: User guide TME47353
+      url: https://download.se.com/files?p_Doc_Ref=TME47353_EN
+  sources:
+    - https://www.se.com/ie/en/product/APDU11350SM/
+    - https://download.se.com/files?p_Doc_Ref=APDU11350SM_EN
+    - https://download.se.com/files?p_Doc_Ref=TME47353_EN
+
+# box of the model: with the outlet blocks (4 in front of the case), the display and its jacks (13.5), the mounting buttons (6 behind the back), the cord gland (36.6) and 60 of the fixed cord above the body; the body alone is 1780 x 56 x 75 mm
+width_mm: 57.6
+height_mm: 1876.6
+depth_mm: 94.8
+aux-ports:
+  add:
+    - name: Link 1
+      type: other
+      description: RJ45, link to the next strip
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: Link 2
+      type: other
+      description: RJ45, link to the next strip
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: Sensor 1
+      type: other
+      description: RJ45 with 10 contacts, for sensors
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: Sensor 2
+      type: other
+      description: RJ45 with 10 contacts, for sensors
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: USB
+      type: other
+      description: USB-A
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+
+# model3d (0U, spec section 14): origin = middle of the back plane at the lower end, outlets face -Y; the buttons stand 3.5 behind the back plane, their heights are in the extra property danbyte_buttons_mm of the node Body
+model3d:
+  file: assets/APC/APDU11350SM.glb
+  far: assets/APC/APDU11350SM.far.glb
+  renders:
+    iso: assets/APC/APDU11350SM.iso.webp
+    model_sha256: e42c71f1501e85ea0e983380c15db04662cc4f279f3f8baa14b88daed26f3ac2
+  leds:
+    OUTLET_1:
+      source: device.status
+      only: [green]
+    OUTLET_2:
+      source: device.status
+      only: [green]
+    OUTLET_3:
+      source: device.status
+      only: [green]
+    OUTLET_4:
+      source: device.status
+      only: [green]
+    OUTLET_5:
+      source: device.status
+      only: [green]
+    OUTLET_6:
+      source: device.status
+      only: [green]
+    OUTLET_7:
+      source: device.status
+      only: [green]
+    OUTLET_8:
+      source: device.status
+      only: [green]
+    OUTLET_9:
+      source: device.status
+      only: [green]
+    OUTLET_10:
+      source: device.status
+      only: [green]
+    OUTLET_11:
+      source: device.status
+      only: [green]
+    OUTLET_12:
+      source: device.status
+      only: [green]
+    OUTLET_13:
+      source: device.status
+      only: [green]
+    OUTLET_14:
+      source: device.status
+      only: [green]
+    OUTLET_15:
+      source: device.status
+      only: [green]
+    OUTLET_16:
+      source: device.status
+      only: [green]
+    OUTLET_17:
+      source: device.status
+      only: [green]
+    OUTLET_18:
+      source: device.status
+      only: [green]
+    OUTLET_19:
+      source: device.status
+      only: [green]
+    OUTLET_20:
+      source: device.status
+      only: [green]
+    OUTLET_21:
+      source: device.status
+      only: [green]
+    OUTLET_22:
+      source: device.status
+      only: [green]
+    OUTLET_23:
+      source: device.status
+      only: [green]
+    OUTLET_24:
+      source: device.status
+      only: [green]
+    OUTLET_25:
+      source: device.status
+      only: [green]
+    OUTLET_26:
+      source: device.status
+      only: [green]
+    OUTLET_27:
+      source: device.status
+      only: [green]
+    OUTLET_28:
+      source: device.status
+      only: [green]
+    OUTLET_29:
+      source: device.status
+      only: [green]
+    OUTLET_30:
+      source: device.status
+      only: [green]
+    OUTLET_31:
+      source: device.status
+      only: [green]
+    OUTLET_32:
+      source: device.status
+      only: [green]
+    OUTLET_33:
+      source: device.status
+      only: [green]
+    OUTLET_34:
+      source: device.status
+      only: [green]
+    OUTLET_35:
+      source: device.status
+      only: [green]
+    OUTLET_36:
+      source: device.status
+      only: [green]
+    OUTLET_37:
+      source: device.status
+      only: [green]
+    OUTLET_38:
+      source: device.status
+      only: [green]
+    OUTLET_39:
+      source: device.status
+      only: [green]
+    OUTLET_40:
+      source: device.status
+      only: [green]
+    OUTLET_41:
+      source: device.status
+      only: [green]
+    OUTLET_42:
+      source: device.status
+      only: [green]
+    OUTLET_43:
+      source: device.status
+      only: [green]
+    OUTLET_44:
+      source: device.status
+      only: [green]
+    OUTLET_45:
+      source: device.status
+      only: [green]
+    OUTLET_46:
+      source: device.status
+      only: [green]
+    OUTLET_47:
+      source: device.status
+      only: [green]
+    OUTLET_48:
+      source: device.status
+      only: [green]
+    LOAD: {source: device.status}
+    STATUS: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# hangs in the keyholes of the NetShelter SX Gen 2 at this height (see comments)
+rack_mount: {side_offset_mm: -4}

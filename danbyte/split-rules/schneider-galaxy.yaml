@@ -1,0 +1,14 @@
+# split-pack rules for the 3D workflow's working folder of the Galaxy pack: the
+# library pack its entries go into. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/schneider-galaxy.yaml --force
+packs:
+  schneider-galaxy:
+    name: Schneider Galaxy
+    description: Schneider Electric Galaxy VS UPS with its battery cabinet and modules.
+    requires: [generic-connectors, port-parts]
+
+rules:
+  - match: "device/Schneider Electric/*"
+    pack: schneider-galaxy
+  - match: "module/Schneider Electric/*"
+    pack: schneider-galaxy

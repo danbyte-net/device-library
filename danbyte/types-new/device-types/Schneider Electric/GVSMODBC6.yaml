@@ -1,0 +1,66 @@
+---
+manufacturer: Schneider Electric
+model: GVSMODBC6
+slug: schneider-electric-gvsmodbc6
+part_number: GVSMODBC6
+u_height: 0
+is_full_depth: true
+weight: 145
+weight_unit: kg
+comments: 'Galaxy VS modular battery cabinet for up to six strings of four battery modules GVSBTHU (ordered as string GVSBTH4). 480 V DC nominal per string, float 545 V, boost 571 V, end 384 V; breaker 150 A (JDF36150) and a fuse 150 A. 145 kg empty, 913 kg with six strings. IP20, RAL 9003. Cables enter at the top or the rear. Free space: 914 mm in front, 150 mm behind, 550 mm above. At most four modular cabinets on one UPS. Never mix GVSBTHU and GVSBTHULL in one system.'
+power-ports:
+  - name: DC UPS
+    type: dc-terminal
+    label: DC+ DC-
+  - name: DC Next Cabinet
+    type: dc-terminal
+    label: DC+ DC-
+module-bays:
+  - name: String 1 Module 1
+    position: 1A
+  - name: String 1 Module 2
+    position: 1B
+  - name: String 1 Module 3
+    position: 1C
+  - name: String 1 Module 4
+    position: 1D
+  - name: String 2 Module 1
+    position: 2A
+  - name: String 2 Module 2
+    position: 2B
+  - name: String 2 Module 3
+    position: 2C
+  - name: String 2 Module 4
+    position: 2D
+  - name: String 3 Module 1
+    position: 3A
+  - name: String 3 Module 2
+    position: 3B
+  - name: String 3 Module 3
+    position: 3C
+  - name: String 3 Module 4
+    position: 3D
+  - name: String 4 Module 1
+    position: 4A
+  - name: String 4 Module 2
+    position: 4B
+  - name: String 4 Module 3
+    position: 4C
+  - name: String 4 Module 4
+    position: 4D
+  - name: String 5 Module 1
+    position: 5A
+  - name: String 5 Module 2
+    position: 5B
+  - name: String 5 Module 3
+    position: 5C
+  - name: String 5 Module 4
+    position: 5D
+  - name: String 6 Module 1
+    position: 6A
+  - name: String 6 Module 2
+    position: 6B
+  - name: String 6 Module 3
+    position: 6C
+  - name: String 6 Module 4
+    position: 6D

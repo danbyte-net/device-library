@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Schneider Electric/GVSUPS30KMHS.yaml
+meta:
+  category: ups
+  roles: [power]
+  family: Galaxy VS
+  summary: Floor-standing three-phase UPS, 30 kW / 30 kVA at 400 V, marine certified, for external batteries; one 50 kW power module in three places, network management built in.
+  links:
+    - {kind: product-page, title: GVSUPS30KMHS, url: 'https://www.se.com/uk/en/product/GVSUPS30KMHS/'}
+    - kind: datasheet
+      title: 990-91141 Galaxy VS technical specifications
+      url: https://productinfo.se.com/galaxyvs_iec/990-91141_master-galaxy-vs-technical-specifications-iec/990-91141B%20Galaxy%20VS%20Technical%20Specifications/English/990-91141%20Technical%20Specifications%2020-100%20kW%20&%2010-50%20kW_0000193410.xml
+    - kind: install-guide
+      title: 990-91111 Galaxy VS for external batteries, installation
+      url: https://productinfo.se.com/galaxyvs_iec/990-91111-master-galaxy-vs-ups-for-external-batteries-installation/990-91111D%20Galaxy%20VS%20UPS%20for%20External%20Batteries%20Installation/English/990-91111%20Installation%20Galaxy%20VS%2010-100%20kW_0000170131.xml
+    - kind: config-guide
+      title: 990-5910 Galaxy VS operation
+      url: https://productinfo.se.com/galaxyvs_iec/990-5910_master-galaxy-vs-operation/990-5910B%20Galaxy%20VS%20Operation/English/990-5910%20Operation%20manual%20Galaxy%20VS_0000153852.xml
+    - kind: other
+      title: Dimension drawing GVSUPS20K150KMHS
+      url: https://www.se.com/dk/da/download/document/GVSUPS20K150KMHS_EN/
+  sources:
+    - https://www.se.com/uk/en/product/GVSUPS30KMHS/
+    - https://productinfo.se.com/galaxyvs_iec/990-91141_master-galaxy-vs-technical-specifications-iec/990-91141B%20Galaxy%20VS%20Technical%20Specifications/English/990-91141%20Technical%20Specifications%2020-100%20kW%20&%2010-50%20kW_0000193410.xml
+    - https://www.se.com/dk/da/download/document/GVSUPS20K150KMHS_EN/
+
+width_mm: 521
+height_mm: 1485
+depth_mm: 847
+
+# UPS keys (spec section 16). kw / kva = the rating of this order number
+ups:
+  kind: ups
+  kw: 30
+  kva: 30
+  phases_in: 3
+  phases_out: 3
+  voltage_in: 400 V
+  voltage_out: 400 V
+  efficiency_pct: 97.0
+  runtime:
+    - strings: 2
+      points:
+        - [24, 8.5]
+        - [27, 7.2]
+        - [30, 6.1]
+    - strings: 3
+      points:
+        - [24, 14.5]
+        - [27, 12.5]
+        - [30, 11]
+    - strings: 4
+      points:
+        - [24, 21.5]
+        - [27, 18.5]
+        - [30, 16]
+    - strings: 5
+      points:
+        - [24, 28.5]
+        - [27, 24.5]
+        - [30, 21.5]
+    - strings: 6
+      points:
+        - [24, 36]
+        - [27, 31]
+        - [30, 27]
+    - strings: 7
+      points:
+        - [24, 43.5]
+        - [27, 37.5]
+        - [30, 32.5]
+    - strings: 8
+      points:
+        - [24, 51]
+        - [27, 44]
+        - [30, 38.5]
+    - strings: 9
+      points:
+        - [24, 59]
+        - [27, 51]
+        - [30, 45]
+    - strings: 10
+      points:
+        - [24, 67]
+        - [27, 58]
+        - [30, 51]
+    - strings: 11
+      points:
+        - [24, 75.5]
+        - [27, 65.5]
+        - [30, 57.5]
+    - strings: 12
+      points:
+        - [24, 84]
+        - [27, 72.5]
+        - [30, 63.5]
+    - strings: 13
+      points:
+        - [24, 92.5]
+        - [27, 80]
+        - [30, 70.5]
+    - strings: 14
+      points:
+        - [24, 100]
+        - [27, 87.5]
+        - [30, 77]
+    - strings: 15
+      points:
+        - [24, 110]
+        - [27, 95.5]
+        - [30, 83.5]
+    - strings: 16
+      points:
+        - [24, 115]
+        - [27, 100]
+        - [30, 90.5]
+    - strings: 17
+      points:
+        - [24, 125]
+        - [27, 110]
+        - [30, 97.5]
+    - strings: 18
+      points:
+        - [24, 135]
+        - [27, 115]
+        - [30, 100]
+    - strings: 19
+      points:
+        - [24, 145]
+        - [27, 125]
+        - [30, 110]
+    - strings: 20
+      points:
+        - [24, 155]
+        - [27, 135]
+        - [30, 115]
+    - strings: 21
+      points:
+        - [24, 160]
+        - [27, 140]
+        - [30, 125]
+    - strings: 22
+      points:
+        - [24, 170]
+        - [27, 150]
+        - [30, 130]
+    - strings: 23
+      points:
+        - [24, 180]
+        - [27, 155]
+        - [30, 140]
+    - strings: 24
+      points:
+        - [24, 190]
+        - [27, 165]
+        - [30, 145]
+
+aux-ports:
+  add:
+    - name: UNIVERSAL I/O
+      type: other
+      description: 8P8C, temperature and contact sensors
+      why: connectors that carry no network, named as printed
+    - name: DISPLAY
+      type: other
+      description: 8P8C, not Ethernet
+      why: connectors that carry no network, named as printed
+    - name: SERVICE PORT
+      type: other
+      description: 8P8C, for the maker's service
+      why: connectors that carry no network, named as printed
+    - name: EXT1
+      type: other
+      description: 8P8C
+      why: connectors that carry no network, named as printed
+    - name: EXT2
+      type: other
+      description: 8P8C
+      why: connectors that carry no network, named as printed
+    - name: PBUS1 1
+      type: other
+      description: 8P8C, parallel bus 1
+      why: connectors that carry no network, named as printed
+    - name: PBUS1 2
+      type: other
+      description: 8P8C, parallel bus 1
+      why: connectors that carry no network, named as printed
+    - name: PBUS2 1
+      type: other
+      description: 8P8C, parallel bus 2
+      why: connectors that carry no network, named as printed
+    - name: PBUS2 2
+      type: other
+      description: 8P8C, parallel bus 2
+      why: connectors that carry no network, named as printed
+    - name: MODBUS
+      type: other
+      description: six screw terminals
+      why: connectors that carry no network, named as printed
+    - name: DISPLAY POWER
+      type: other
+      description: two-pole plug
+      why: connectors that carry no network, named as printed
+    - name: USB 1
+      type: other
+      description: USB-A
+      why: connectors that carry no network, named as printed
+    - name: USB 2
+      type: other
+      description: USB-A
+      why: connectors that carry no network, named as printed
+    - name: J6600
+      type: other
+      description: 9 poles, EPO
+      why: connectors that carry no network, named as printed
+    - name: J6601
+      type: other
+      description: 3 poles, UOB
+      why: connectors that carry no network, named as printed
+    - name: J6602
+      type: other
+      description: 6 poles, SIB / BB1 / BB2
+      why: connectors that carry no network, named as printed
+    - name: J6603
+      type: other
+      description: 5 poles, trip BB1
+      why: connectors that carry no network, named as printed
+    - name: J6604
+      type: other
+      description: 5 poles, trip BB2
+      why: connectors that carry no network, named as printed
+    - name: J6608
+      type: other
+      description: 8P8C, modular battery cabinet
+      why: connectors that carry no network, named as printed
+    - name: J6609
+      type: other
+      description: 8 poles, LBB / EUOB / UOB / SSIB
+      why: connectors that carry no network, named as printed
+    - name: J6611
+      type: other
+      description: 4 poles, battery temperature sensors
+      why: connectors that carry no network, named as printed
+    - name: J6614
+      type: other
+      description: 6 poles, UIB / MBB / RIMB
+      why: connectors that carry no network, named as printed
+    - name: J6616
+      type: other
+      description: 8 poles, input contacts
+      why: connectors that carry no network, named as printed
+    - name: J6617
+      type: other
+      description: 12 poles, output relays
+      why: connectors that carry no network, named as printed
+    - name: J6619
+      type: other
+      description: 3 poles, modular battery cabinet
+      why: connectors that carry no network, named as printed
+
+module-bays:
+  Power Module 1:
+    modules: [GVPM50KD]
+  Power Module 2:
+    modules: [GVPM50KD]
+  Power Module 3:
+    modules: [GVPM50KD]
+
+# model3d
+model3d:
+  file: assets/Schneider/GVSUPS30KMHS.glb
+  far: assets/Schneider/GVSUPS30KMHS.far.glb
+  empty: filler
+  renders:
+    front: assets/Schneider/GVSUPS30KMHS.front.webp
+    rear: assets/Schneider/GVSUPS30KMHS.rear.webp
+    iso: assets/Schneider/GVSUPS30KMHS.iso.webp
+    model_sha256: 620450d89afacdd1b6ba3d7bda4da15a5eae9d511d3253716a6932a867489c0f
+  leds:
+    BATTERY: {source: none}
+    BYPASS: {source: none}
+    HIMB: {source: none}
+    INPUT: {source: none}
+    INVERTER: {source: none}
+    OUTPUT: {source: device.status}
+  views:
+    - id: front-open
+      name: Front open
+      move:
+        - {part: Knob Left, turn: 90}
+        - {part: Knob Right, turn: 90}
+        - {part: Front Panel, turn: 24, then: hide, step: 2}
+    - id: controller
+      name: Controller ports
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Display, slide: 150, then: hide, step: 2}
+    - id: module-out
+      name: Power module out
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Power Module 1, slide: 660, step: 2}
+    - id: terminals-left
+      name: Terminals left
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Lower Plate, slide: 350, then: hide, step: 2}
+        - {part: Terminal Cover, slide: 350, then: hide, step: 3}
+    - id: terminals-right
+      name: Terminals right
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Lower Plate, slide: 350, then: hide, step: 2}
+        - {part: Terminal Cover, slide: 350, then: hide, step: 3}
+    - id: rear-plate
+      name: Rear cable entry open
+      move:
+        - {part: Rear Plate, slide: 300, then: hide}
+    - id: top-open
+      name: Signal boards
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Top Cover, slide: 400, then: hide, step: 2}

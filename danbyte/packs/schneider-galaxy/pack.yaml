@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: schneider-galaxy
+name: Schneider Galaxy
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: Schneider Electric Galaxy VS UPS with its battery cabinet and modules.
+blender: 5.3
+spec: 1.19
+min_danbyte: 0.24.0
+requires: [generic-connectors, port-parts]
+types:
+  device: [Schneider Electric/GVSMODBC6, Schneider Electric/GVSUPS30KMHS]
+  module: [Schneider Electric/GVPM50KD, Schneider Electric/GVSBTHU]

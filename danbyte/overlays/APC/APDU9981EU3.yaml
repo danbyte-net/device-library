@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/APC/APDU9981EU3.yaml
+meta:
+  category: pdu
+  roles: [power, 0u]
+  family: APC NetShelter Rack PDU 9000
+  summary: Vertical 0U rack PDU, three-phase 16 A, 11 kW, switched, with 21 C13 and 3 C19 outlets, an LCD and a gigabit network port.
+  links:
+    - {kind: product-page, title: APDU9981EU3, url: 'https://www.se.com/ie/en/product/APDU9981EU3/'}
+    - kind: other
+      title: Dimension drawing APDU9981EU3
+      url: https://download.se.com/files?p_Doc_Ref=APDU9981EU3_EN
+    - kind: other
+      title: Overview and specifications 990-91396
+      url: https://download.se.com/files?p_Doc_Ref=990-91396
+  sources:
+    - https://www.se.com/ie/en/product/APDU9981EU3/
+    - https://download.se.com/files?p_Doc_Ref=APDU9981EU3_EN
+    - https://download.se.com/files?p_Doc_Ref=990-91396
+
+# box of the model: with the display and its jacks (9.4 in front of the cover), the mounting buttons (6.9 behind the back), the cord gland (43 above the body) and 60 of the fixed cord; the body alone is 1792 x 55 x 46 mm
+width_mm: 56.4
+height_mm: 1895.0
+depth_mm: 62.6
+aux-ports:
+  add:
+    - name: Link A
+      type: other
+      description: RJ45, link to the next strip
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: Link B
+      type: other
+      description: RJ45, link to the next strip
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: Universal I/O
+      type: other
+      description: RJ45 for sensors and dry contacts
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+    - name: USB
+      type: other
+      description: USB-A
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as the alarm ports of our other packs'
+
+# model3d (0U, spec section 14): origin = middle of the back plane at the lower end, outlets face -Y; the buttons stand 4.4 behind the back plane, their heights are in the extra property danbyte_buttons_mm of the node Body
+model3d:
+  file: assets/APC/APDU9981EU3.glb
+  far: assets/APC/APDU9981EU3.far.glb
+  renders:
+    iso: assets/APC/APDU9981EU3.iso.webp
+    model_sha256: 7f973ed4277dd972aa580cb0fada91440177924ccd92fa00b3b81ff72a6555ac
+  leds:
+    OUTLET_1:
+      source: device.status
+      only: [green]
+    OUTLET_2:
+      source: device.status
+      only: [green]
+    OUTLET_3:
+      source: device.status
+      only: [green]
+    OUTLET_4:
+      source: device.status
+      only: [green]
+    OUTLET_5:
+      source: device.status
+      only: [green]
+    OUTLET_6:
+      source: device.status
+      only: [green]
+    OUTLET_7:
+      source: device.status
+      only: [green]
+    OUTLET_8:
+      source: device.status
+      only: [green]
+    OUTLET_9:
+      source: device.status
+      only: [green]
+    OUTLET_10:
+      source: device.status
+      only: [green]
+    OUTLET_11:
+      source: device.status
+      only: [green]
+    OUTLET_12:
+      source: device.status
+      only: [green]
+    OUTLET_13:
+      source: device.status
+      only: [green]
+    OUTLET_14:
+      source: device.status
+      only: [green]
+    OUTLET_15:
+      source: device.status
+      only: [green]
+    OUTLET_16:
+      source: device.status
+      only: [green]
+    OUTLET_17:
+      source: device.status
+      only: [green]
+    OUTLET_18:
+      source: device.status
+      only: [green]
+    OUTLET_19:
+      source: device.status
+      only: [green]
+    OUTLET_20:
+      source: device.status
+      only: [green]
+    OUTLET_21:
+      source: device.status
+      only: [green]
+    OUTLET_22:
+      source: device.status
+      only: [green]
+    OUTLET_23:
+      source: device.status
+      only: [green]
+    OUTLET_24:
+      source: device.status
+      only: [green]
+    LOAD: {source: device.status}
+    STATUS: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# hangs in the keyholes of the NetShelter SX Gen 2 at this height (see comments)
+rack_mount: {side_offset_mm: 16}

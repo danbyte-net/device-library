@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/APC/AP7554.yaml
+meta:
+  category: pdu
+  roles: [power, 0u]
+  family: APC Basic Rack PDU
+  summary: Vertical 0U rack PDU, single-phase 16 A, 3.7 kW, unmanaged, with 20 C13 and 4 C19 outlets.
+  links:
+    - {kind: product-page, title: AP7554, url: 'https://www.se.com/ie/en/product/AP7554/'}
+    - kind: other
+      title: Data sheet AP7554
+      url: https://www.se.com/ie/en/product/download-pdf/AP7554
+    - kind: other
+      title: Dimension drawing AP7554
+      url: https://download.se.com/files?p_Doc_Ref=AP7554_EN
+  sources:
+    - https://www.se.com/ie/en/product/AP7554/
+    - https://www.se.com/ie/en/product/download-pdf/AP7554
+    - https://download.se.com/files?p_Doc_Ref=AP7554_EN
+
+# box of the model: with the outlets (3 in front of the cover), the mounting buttons (6.5 behind the back), the cord bush and 60 of the fixed cord above the body; the body alone is 1619 x 55 x 44 mm
+width_mm: 55.9
+height_mm: 1685.0
+depth_mm: 53.8
+
+# model3d (0U, spec section 14): origin = middle of the back plane at the lower end, outlets face -Y; the buttons stand 4.0 behind the back plane, their heights are in the extra property danbyte_buttons_mm of the node Body
+model3d:
+  file: assets/APC/AP7554.glb
+  far: assets/APC/AP7554.far.glb
+  renders:
+    iso: assets/APC/AP7554.iso.webp
+    model_sha256: 80d6d42ab6d19844d24df42baccd0802ed494e1484a896d306e10b5d89a8d049
+
+# hangs in the keyholes of the NetShelter SX Gen 2 at this height (see comments)
+rack_mount: {side_offset_mm: 125}

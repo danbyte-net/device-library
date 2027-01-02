@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: apc-pdu
+name: APC Rack PDU
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: APC rack power distribution units, vertical and horizontal.
+blender: 5.3
+spec: 1.19
+min_danbyte: 0.24.0
+requires: [generic-connectors, port-parts]
+types:
+  device: [APC/AP7554, APC/AP7920B, APC/AP8853, APC/APDU11350SM, APC/APDU9981EU3]

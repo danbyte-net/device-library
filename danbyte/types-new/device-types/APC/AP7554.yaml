@@ -1,0 +1,88 @@
+---
+manufacturer: APC
+model: AP7554
+slug: apc-ap7554
+part_number: AP7554
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 5.57
+weight_unit: kg
+comments: 'APC basic rack PDU, vertical 0U, single-phase 16 A, 200-240 V, 3680 VA. 20 x C13 (10 A) and 4 x C19 (16 A), numbered from the bottom; no display, lamps, switches or breakers. Body 1619 x 55 x 44 mm. Two mounting buttons at the back, 1556 mm apart. To hang in the keyholes of a NetShelter SX Gen 2 set the mount offset to 125 mm (exact: 125.2; lower button 30.3 mm above the lower end, button rest 155.5 mm above the lower edge of U1). Fixed cord of 3.05 m with a blue IEC 60309 16 A 3-pin plug.'
+power-ports:
+  - name: Input
+    type: iec-60309-2p-e-6h
+    maximum_draw: 3680
+power-outlets:
+  - name: '1'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '2'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '3'
+    type: iec-60320-c19
+    power_port: Input
+  - name: '4'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '5'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '6'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '7'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '8'
+    type: iec-60320-c19
+    power_port: Input
+  - name: '9'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '10'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '11'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '12'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '13'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '14'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '15'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '16'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '17'
+    type: iec-60320-c19
+    power_port: Input
+  - name: '18'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '19'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '20'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '21'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '22'
+    type: iec-60320-c19
+    power_port: Input
+  - name: '23'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '24'
+    type: iec-60320-c13
+    power_port: Input

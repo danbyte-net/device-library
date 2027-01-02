@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Schneider Electric/GVSMODBC6.yaml
+meta:
+  category: ups
+  roles: [power]
+  family: Galaxy VS
+  summary: Floor-standing modular battery cabinet of the Galaxy VS UPS for up to six battery strings (24 modules), with 150 A breaker and battery monitoring.
+  links:
+    - {kind: product-page, title: GVSMODBC6, url: 'https://www.se.com/uk/en/product/GVSMODBC6/'}
+    - kind: install-guide
+      title: 990-91263 Galaxy VS modular battery cabinet, installation
+      url: https://productinfo.se.com/galaxyvs_iec/990-91263-master-galaxy-vs-modular-battery-cabinet-up-to-6-battery-strings/English/990-91263%20Modular%20Battery%20Cabinet%20installation_0000257050.xml
+    - kind: other
+      title: Dimension drawing GVSMODBC6
+      url: https://www.se.com/ca/en/download/document/GVSMODBC6-GalaxyVS_MBC_EN/
+    - kind: other
+      title: Battery runtimes 7/2026
+      url: https://www.se.com/ng/en/download/document/SPD_ACOS-BBT777_EN/
+  sources:
+    - https://www.se.com/uk/en/product/GVSMODBC6/
+    - https://productinfo.se.com/galaxyvs_iec/990-91263-master-galaxy-vs-modular-battery-cabinet-up-to-6-battery-strings/English/990-91263%20Modular%20Battery%20Cabinet%20installation_0000257050.xml
+    - https://www.se.com/ca/en/download/document/GVSMODBC6-GalaxyVS_MBC_EN/
+
+width_mm: 521
+height_mm: 1485
+depth_mm: 847
+
+# UPS keys (spec section 16); the batteries are modules in the bays, so no battery: here
+ups: {kind: battery}
+aux-ports:
+  add:
+    - name: J8007
+      type: other
+      description: 8P8C, signal cable from the UPS (J6608) or the cabinet before
+      why: signal connectors of the battery monitor board 640-7552, behind the covers, named as in the manual; they carry no network
+    - name: J8008
+      type: other
+      description: 8P8C, signal cable to the next cabinet; termination plug in the last one
+      why: signal connectors of the battery monitor board 640-7552, behind the covers, named as in the manual; they carry no network
+    - name: J8011
+      type: other
+      description: 3 poles
+      why: signal connectors of the battery monitor board 640-7552, behind the covers, named as in the manual; they carry no network
+    - name: J8014
+      type: other
+      description: 3 poles
+      why: signal connectors of the battery monitor board 640-7552, behind the covers, named as in the manual; they carry no network
+
+module-bays:
+  String 1 Module 1:
+    group: String 1
+    modules: [GVSBTHU]
+  String 1 Module 2:
+    group: String 1
+    modules: [GVSBTHU]
+  String 1 Module 3:
+    group: String 1
+    modules: [GVSBTHU]
+  String 1 Module 4:
+    group: String 1
+    modules: [GVSBTHU]
+  String 2 Module 1:
+    group: String 2
+    modules: [GVSBTHU]
+  String 2 Module 2:
+    group: String 2
+    modules: [GVSBTHU]
+  String 2 Module 3:
+    group: String 2
+    modules: [GVSBTHU]
+  String 2 Module 4:
+    group: String 2
+    modules: [GVSBTHU]
+  String 3 Module 1:
+    group: String 3
+    modules: [GVSBTHU]
+  String 3 Module 2:
+    group: String 3
+    modules: [GVSBTHU]
+  String 3 Module 3:
+    group: String 3
+    modules: [GVSBTHU]
+  String 3 Module 4:
+    group: String 3
+    modules: [GVSBTHU]
+  String 4 Module 1:
+    group: String 4
+    modules: [GVSBTHU]
+  String 4 Module 2:
+    group: String 4
+    modules: [GVSBTHU]
+  String 4 Module 3:
+    group: String 4
+    modules: [GVSBTHU]
+  String 4 Module 4:
+    group: String 4
+    modules: [GVSBTHU]
+  String 5 Module 1:
+    group: String 5
+    modules: [GVSBTHU]
+  String 5 Module 2:
+    group: String 5
+    modules: [GVSBTHU]
+  String 5 Module 3:
+    group: String 5
+    modules: [GVSBTHU]
+  String 5 Module 4:
+    group: String 5
+    modules: [GVSBTHU]
+  String 6 Module 1:
+    group: String 6
+    modules: [GVSBTHU]
+  String 6 Module 2:
+    group: String 6
+    modules: [GVSBTHU]
+  String 6 Module 3:
+    group: String 6
+    modules: [GVSBTHU]
+  String 6 Module 4:
+    group: String 6
+    modules: [GVSBTHU]
+
+# model3d
+model3d:
+  file: assets/Schneider/GVSMODBC6.glb
+  far: assets/Schneider/GVSMODBC6.far.glb
+  empty: nothing
+  renders:
+    front: assets/Schneider/GVSMODBC6.front.webp
+    rear: assets/Schneider/GVSMODBC6.rear.webp
+    iso: assets/Schneider/GVSMODBC6.iso.webp
+    model_sha256: 9d10bbbbef510f85bc0438ac6b2ea1df679780c4d7340a399bf62865891bdc0a
+  leds:
+    STRING_1:
+      source: modules.status
+      bays: [String 1 Module *]
+    STRING_2:
+      source: modules.status
+      bays: [String 2 Module *]
+    STRING_3:
+      source: modules.status
+      bays: [String 3 Module *]
+    STRING_4:
+      source: modules.status
+      bays: [String 4 Module *]
+    STRING_5:
+      source: modules.status
+      bays: [String 5 Module *]
+    STRING_6:
+      source: modules.status
+      bays: [String 6 Module *]
+  views:
+    - id: front-open
+      name: Front open
+      move:
+        - {part: Knob Left, turn: 90}
+        - {part: Knob Right, turn: 90}
+        - {part: Front Panel, turn: 24, then: hide, step: 2}
+    - id: batteries
+      name: Battery strings
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Battery Cover, slide: 300, then: hide, step: 2}
+    - id: breaker
+      name: Breaker and DC terminals
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Breaker Cover, slide: 300, then: hide, step: 2}
+        - {part: Clear Cover, slide: 250, then: hide, step: 3}
+    - id: monitor-board
+      name: Battery monitor board
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Top Cover, slide: 400, then: hide, step: 2}
+        - {part: Breaker Cover, slide: 300, then: hide, step: 2}
+        - {part: Clear Cover, slide: 250, then: hide, step: 3}
+        - {part: Board Cover, slide: 250, then: hide, step: 4}
+    - id: signal-ports
+      name: Signal ports
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Top Cover, slide: 400, then: hide, step: 2}
+        - {part: Breaker Cover, slide: 300, then: hide, step: 2}
+        - {part: Clear Cover, slide: 250, then: hide, step: 3}
+        - {part: Board Cover, slide: 250, then: hide, step: 4}
+    - id: string-lamps
+      name: String lamps
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+    - id: cable-box
+      name: Rear cable box out
+      move:
+        - {part: Conduit Box, slide: 300, then: hide}
+    - id: top-open
+      name: Top open
+      move:
+        - {part: Front Panel, turn: 24, then: hide}
+        - {part: Top Cover, slide: 400, then: hide, step: 2}

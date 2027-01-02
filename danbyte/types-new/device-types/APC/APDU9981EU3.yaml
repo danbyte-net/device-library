@@ -1,0 +1,119 @@
+---
+manufacturer: APC
+model: APDU9981EU3
+slug: apc-apdu9981eu3
+part_number: APDU9981EU3
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 7.0
+weight_unit: kg
+comments: 'APC NetShelter rack PDU 9000 series, switched, vertical 0U, three-phase 16 A, 380-415 V input, 11.0 kW. 21 x C13 (10 A) and 3 x C19 (16 A) on three phases: 1-8 on L1, 9-16 on L2, 17-24 on L3; no circuit breakers. Body 1792 x 55 x 46 mm. Two mounting buttons at the back, 1556 mm apart. To hang in the keyholes of a NetShelter SX Gen 2 set the mount offset to 16 mm (exact: 15.7; lower button 139.8 mm above the lower end, button rest 155.5 mm above the lower edge of U1). Fixed cord of 1.83 m with a red IEC 60309 16 A 5-pin plug. Gigabit network port, two Link ports to chain strips, a port for sensors or dry contacts, micro-USB console, USB-A.'
+console-ports:
+  - name: Console
+    type: usb-micro-b
+power-ports:
+  - name: Input
+    type: iec-60309-3p-n-e-6h
+    maximum_draw: 11000
+power-outlets:
+  - name: '1'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '2'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '3'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '4'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '5'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '6'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '7'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: A
+  - name: '8'
+    type: iec-60320-c19
+    power_port: Input
+    feed_leg: A
+  - name: '9'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '10'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '11'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '12'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '13'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '14'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '15'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: B
+  - name: '16'
+    type: iec-60320-c19
+    power_port: Input
+    feed_leg: B
+  - name: '17'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '18'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '19'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '20'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '21'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '22'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '23'
+    type: iec-60320-c13
+    power_port: Input
+    feed_leg: C
+  - name: '24'
+    type: iec-60320-c19
+    power_port: Input
+    feed_leg: C
+interfaces:
+  - name: Network
+    type: 1000base-t
+    mgmt_only: true

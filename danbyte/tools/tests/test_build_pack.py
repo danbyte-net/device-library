@@ -106,8 +106,9 @@ def test_a_bundle_is_its_packs_in_one_zip():
 
 
 #: Large, and only for industrial sites: not in the starter library.
-NOT_IN_STARTER = {"cisco-8200-secure-routers", "cisco-voice-gateways", "cisco-wireless-9170", "eaton-power",
-                  "siemens-industrial", "tplink-omada"}
+NOT_IN_STARTER = {"apc-pdu", "cisco-8200-secure-routers", "cisco-voice-gateways",
+                  "cisco-wireless-9170", "eaton-power", "schneider-galaxy", "siemens-industrial",
+                  "tplink-omada"}
 
 
 def test_a_zip_danbyte_would_refuse_is_not_built(tmp_path, monkeypatch):

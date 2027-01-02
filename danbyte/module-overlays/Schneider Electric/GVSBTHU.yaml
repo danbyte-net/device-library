@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Schneider Electric/GVSBTHU.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [power]
+  family: Galaxy VS
+  summary: Battery module of the Galaxy VS UPS, 120 V 9 Ah, sealed lead-acid; four of them make one string.
+  links:
+    - {kind: product-page, title: GVSBTHU, url: 'https://www.se.com/uk/en/product/GVSBTHU/'}
+    - kind: product-page
+      title: GVSBTH4, string of four
+      url: https://www.se.com/uk/en/product/GVSBTH4/
+    - kind: install-guide
+      title: 990-91263 Galaxy VS modular battery cabinet, installation
+      url: https://productinfo.se.com/galaxyvs_iec/990-91263-master-galaxy-vs-modular-battery-cabinet-up-to-6-battery-strings/English/990-91263%20Modular%20Battery%20Cabinet%20installation_0000257050.xml
+    - kind: other
+      title: Battery runtimes 7/2026
+      url: https://www.se.com/ng/en/download/document/SPD_ACOS-BBT777_EN/
+  sources: ['https://www.se.com/uk/en/product/GVSBTHU/', 'https://www.se.com/uk/en/product/GVSBTH4/']
+
+# UPS keys (spec section 16). wh = the 1080 VAh Schneider states
+ups: {kind: battery, wh: 1080, chemistry: vrla}
+
+# model3d
+model3d:
+  file: assets/Schneider/GVSBTHU.glb
+  far: assets/Schneider/GVSBTHU.far.glb
+  renders:
+    front: assets/Schneider/GVSBTHU.front.webp
+    rear: assets/Schneider/GVSBTHU.rear.webp
+    iso: assets/Schneider/GVSBTHU.iso.webp
+    model_sha256: 6c0aee14d45aa5cb88c1350c04531b8e79766338a5db30fcf8b89dc791b7223c
