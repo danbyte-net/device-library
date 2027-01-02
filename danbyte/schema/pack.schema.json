@@ -101,6 +101,10 @@
           "$ref": "#/$defs/refs",
           "description": "Pluggables: `danbyte/pluggables/<ref>.yaml`."
         },
+        "cable": {
+          "$ref": "#/$defs/refs",
+          "description": "Cables: `danbyte/cables/<ref>.yaml`. The pack sets `min_danbyte: 0.24.0`."
+        },
         "rack-kit": {
           "$ref": "#/$defs/refs",
           "description": "Rack kits: `danbyte/racks/kits/<ref>/kit.yaml`."

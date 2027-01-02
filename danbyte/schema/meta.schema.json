@@ -8,12 +8,12 @@
   "additionalProperties": false,
   "properties": {
     "category": {
-      "description": "The entry's category, from a closed list so the website's filters stay small. Device types use one of the hardware categories (industrial control: `plc` for controllers, `io-module`, `communication-module` and `interface-module` for the modules around them, `power-supply` for DIN-rail power supplies; industrial switches stay `switch` with the `industrial` role); module types use `module` (plus `module_kind`); pluggables use `pluggable`; rack types `rack`; rack kits `rack-kit`.",
+      "description": "The entry's category, from a closed list so the website's filters stay small. Device types use one of the hardware categories (industrial control: `plc` for controllers, `io-module`, `communication-module` and `interface-module` for the modules around them, `power-supply` for DIN-rail power supplies; industrial switches stay `switch` with the `industrial` role); module types use `module` (plus `module_kind`); pluggables use `pluggable`; cables use `cable`; rack types `rack`; rack kits `rack-kit`.",
       "enum": [
         "switch", "router", "firewall", "server", "storage", "access-point",
         "wireless-controller", "load-balancer", "optical", "console-server", "pdu", "ups",
         "patch-panel", "kvm", "appliance", "plc", "io-module", "communication-module", "interface-module", "power-supply", "other",
-        "module", "pluggable", "rack", "rack-kit"
+        "module", "pluggable", "cable", "rack", "rack-kit"
       ],
       "examples": ["switch"]
     },

@@ -17,9 +17,11 @@ Files: `danbyte/pluggables/<Vendor>/<NAME>.yaml`. Start each with the editor lin
 | Key | Type | Required | Description |
 |---|---|---|---|
 | `format` | [format](common.md#format) |  | The library format this file is written for. Optional; the tools write it, and a later format will change the value. |
+| `manufacturer` | string |  | The maker. Danbyte takes it from the folder; here it is for the reader. |
 | `name` | string | yes | The part's name: the vendor part number for a real part (`SFP-10G-SR`), the common name in capitals for a generic one (`RJ45-PLUG`). Equals the file name. |
 | `kind` | one of `transceiver`, `plug`, `cord`, `blanking`, `cable-manager`, `shelf` | yes | transceiver (a module in a cage, with a `port:<connector>` empty a cord seats in), plug or cord (a cable end; cord = one-piece parts such as DACs and stack cables), or a rack part: blanking, cable-manager, shelf. |
 | `connector` | string (pattern) |  | The connector it presents or is: `rj45`, `lc`, `sc`, `mpo`, `c13` / `c15` / `c19` (IEC cords), `dac` / `aoc` (one-piece cables), `stack` (stack cable heads, chosen by `fits`). Danbyte groups parts by medium from it: lc/sc/mpo… fibre, dac/twinax DAC, rj45 copper. A cord seats at a transceiver's `port:<connector>` empty when the connectors match. |
+| `shielded` | boolean |  | The plug has a metal shield. Left out when it isn't known. |
 | `fits` | list of string (pattern) |  | The port types (NetBox interface, console or power port type slugs, or Danbyte extension types such as `cisco-stackpower`) it plugs into. Required for every kind but rack parts. |
 | `parts` | list of [partNumber](common.md#partnumber) |  | Every vendor part number this model stands for, as printed on the label and as switches report them (`SFP-10G-SR`, not `SFP-10G-SR=`; a trailing `=` is ignored). Empty for a generic fallback. |
 | `standard` | string |  | The IEEE / MSA name (`10GBASE-SR`, `100GBASE-SR4`, `1000BASE-T`), or the stack system for stack cables. |
@@ -28,16 +30,17 @@ Files: `danbyte/pluggables/<Vendor>/<NAME>.yaml`. Start each with the editor lin
 | `u_height` | integer (0–10) |  | Rack parts only: height in rack units, 0 for a vertical (0U) part such as a 2-post vertical cable manager. (Danbyte's importer in 0.21 takes 1-10 and refuses 0.) |
 | `cable` | [cable](#cable) |  | How Danbyte draws a cord's run from its `cable` empty to the other end (export spec §13): one round jacket, a zip cord (two side by side) or a ribbon (several side by side, along the empty's local X), with corners no tighter than the minimum bend radius where there is room. |
 | `comments` | string |  | What the model shows and where its sizes come from. |
-| `model3d` | mapping | yes | The part's model: origin where the plug meets the port, +Z out of the port, +Y up; a cord's run continues from its `cable` empty. Budgets: transceiver ≤ 1,500 triangles, plug or cord ≤ 2,000, rack part ≤ 5,000; ≤ 200 KB (rack parts ≤ 8 MB). No far copy. |
+| `model3d` | mapping | yes | The part's model: origin where the plug meets the port, +Z out of the port, +Y up; a cord's run continues from its `cable` empty. Budgets: transceiver ≤ 1,500 triangles, plug or cord ≤ 2,000, rack part ≤ 5,000; ≤ 200 KB (rack parts ≤ 8 MB). A small copy is optional. |
 | `meta` | [meta](meta.md) |  | Catalog facts (see meta); category `pluggable`. |
 
 ### model3d
 
-The part's model: origin where the plug meets the port, +Z out of the port, +Y up; a cord's run continues from its `cable` empty. Budgets: transceiver ≤ 1,500 triangles, plug or cord ≤ 2,000, rack part ≤ 5,000; ≤ 200 KB (rack parts ≤ 8 MB). No far copy.
+The part's model: origin where the plug meets the port, +Z out of the port, +Y up; a cord's run continues from its `cable` empty. Budgets: transceiver ≤ 1,500 triangles, plug or cord ≤ 2,000, rack part ≤ 5,000; ≤ 200 KB (rack parts ≤ 8 MB). A small copy is optional.
 
 | Key | Type | Required | Description |
 |---|---|---|---|
 | `file` | [glbPath](common.md#glbpath) | yes | A binary glTF 2.0 file (`.glb`) under `danbyte/`, normally `assets/<Vendor>/<PART>.glb`. Stored with Git LFS. |
+| `far` | [glbPath](common.md#glbpath) |  | A small copy for many at once, with the same origin and empties. It needs no baked AO. Danbyte 0.24 ignores it. |
 | `renders` | [renders](common.md#renders) |  | Photos of the part, for the catalog. Danbyte doesn't import them. |
 
 Example:

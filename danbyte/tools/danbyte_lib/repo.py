@@ -13,6 +13,7 @@ KIND_DIRS = {
     "device": "overlays",
     "module": "module-overlays",
     "pluggable": "pluggables",
+    "cable": "cables",
     "rack-kit": "racks/kits",
     "rack-type": "racks/types",
 }
@@ -21,6 +22,7 @@ KIND_SCHEMAS = {
     "device": "overlay.schema.json",
     "module": "module-overlay.schema.json",
     "pluggable": "pluggable.schema.json",
+    "cable": "cable.schema.json",
     "rack-kit": "rack-kit.schema.json",
     "rack-type": "rack-type.schema.json",
     "pack": "pack.schema.json",

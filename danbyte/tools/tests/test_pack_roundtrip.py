@@ -68,6 +68,17 @@ def test_pluggable_is_the_accessory(src):
     assert e.data["meta"]["category"] == "pluggable"
 
 
+CABLES = _each("cable-types/*/*.yaml")
+
+
+@pytest.mark.parametrize("src", CABLES, ids=[p.stem for p in CABLES])
+def test_cables_are_the_packs(src):
+    e = repo.find(f"cable/{src.parent.name}/{src.stem}")
+    got, want = ({k: v for k, v in d.items() if k not in ("format", "meta")}
+                 for d in (e.data, m.load_file(src)))
+    assert got == want
+
+
 KITS = _each("rack-kits/*/*/kit.yaml")
 RACKS = _each("rack-types/*/*.yaml")
 
@@ -106,7 +117,7 @@ def test_pack_lists_every_converted_entry():
     for source, folder in SOURCES.items():
         src = m.load_file(folder / "pack.yaml")
         # The source names its rack kits and types under either spelling.
-        for kind, keys in (("device", ("device",)), ("module", ("module",)), ("pluggable", ("accessory",)),
+        for kind, keys in (("device", ("device",)), ("module", ("module",)), ("pluggable", ("accessory",)), ("cable", ("cable",)),
                            ("rack-kit", ("rack-kit", "rack_kit")),
                            ("rack-type", ("rack-type", "rack_type", "rack"))):
             named = next((src["types"][k] for k in keys if k in src["types"]), None)
