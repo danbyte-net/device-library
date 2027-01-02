@@ -237,6 +237,18 @@
         }
       ]
     },
+    "rackRenders": {
+      "description": "The picture of a rack type or rack kit in the catalog.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iso"],
+      "properties": {
+        "iso": {
+          "$ref": "#/$defs/imagePath",
+          "description": "Three-quarter view; the catalog's thumbnail."
+        }
+      }
+    },
     "renders": {
       "description": "Device types: face photos rendered in Blender from the model (export spec §12). Danbyte stores them as the type's photos and places its ports on them.",
       "type": "object",

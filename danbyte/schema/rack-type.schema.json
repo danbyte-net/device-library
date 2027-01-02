@@ -160,6 +160,9 @@
     "look": {
       "$ref": "#/$defs/look"
     },
+    "renders": {
+      "$ref": "common.schema.json#/$defs/rackRenders"
+    },
     "meta": {
       "allOf": [
         {

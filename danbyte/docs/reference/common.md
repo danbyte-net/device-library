@@ -100,6 +100,14 @@ leds:
   port:*: {source: interface.oper_status}
 ```
 
+### rackRenders
+
+The picture of a rack type or rack kit in the catalog.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `iso` | [imagePath](#imagepath) | yes | Three-quarter view; the catalog's thumbnail. |
+
 ### renders
 
 Device types: face photos rendered in Blender from the model (export spec §12). Danbyte stores them as the type's photos and places its ports on them.

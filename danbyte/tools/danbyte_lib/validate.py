@@ -172,6 +172,7 @@ class Validator:
     def _assets(self, e: Entry, merged: dict, r: Result) -> None:
         block = merged.get("model3d") if isinstance(merged.get("model3d"), dict) else None
         if not block:
+            self._file(m.renders_of(merged).get("iso"), "renders.iso", r)
             return
         budget = _budget_of(e)
         views = [v for v in block.get("views") or [] if isinstance(v, dict)]
@@ -510,7 +511,7 @@ class Validator:
 def _asset_refs(data: dict) -> set[str]:
     block = data.get("model3d") if isinstance(data.get("model3d"), dict) else {}
     out = {block.get("file"), block.get("far"), block.get("inside")}
-    renders = block.get("renders") if isinstance(block.get("renders"), dict) else {}
+    renders = m.renders_of(data)
     out |= {renders.get(k) for k in ("front", "rear", "iso")}
     return {x for x in out if isinstance(x, str)}
 

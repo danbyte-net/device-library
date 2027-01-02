@@ -286,23 +286,28 @@ def strip_danbyte(doc: dict) -> dict:
     return out
 
 
+def renders_of(doc: dict) -> dict:
+    """An entry's pictures: ``model3d.renders``, or ``renders`` at the top of a
+    rack type, which has no model of its own."""
+    block = doc.get("model3d")
+    found = block.get("renders") if isinstance(block, dict) else doc.get("renders")
+    return found if isinstance(found, dict) else {}
+
+
 def rewrite_paths(doc: dict, old: str, new: str) -> dict:
-    """A copy of ``doc`` with every ``model3d`` path starting ``old`` moved to
-    ``new`` (``assets/`` <-> a pack's ``models/``)."""
+    """A copy of ``doc`` with every model and picture path starting ``old``
+    moved to ``new`` (``assets/`` <-> a pack's ``models/``)."""
     out = copy.deepcopy(doc)
-    block = out.get("model3d")
-    if not isinstance(block, dict):
-        return out
 
     def move(v):
         return new + v[len(old):] if isinstance(v, str) and v.startswith(old) else v
 
+    block = out.get("model3d")
     for k in ("file", "far", "inside"):
-        if k in block:
+        if isinstance(block, dict) and k in block:
             block[k] = move(block[k])
-    renders = block.get("renders")
-    if isinstance(renders, dict):
-        for k in ("front", "rear", "iso"):
-            if k in renders:
-                renders[k] = move(renders[k])
+    renders = renders_of(out)
+    for k in ("front", "rear", "iso"):
+        if k in renders:
+            renders[k] = move(renders[k])
     return out
