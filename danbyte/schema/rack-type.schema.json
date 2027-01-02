@@ -138,6 +138,25 @@
       "maximum": 2000,
       "description": "Danbyte: front rail to rear rail, mm; 0 for a 2-post frame (one rail plane). NetBox `mounting_depth` is read when this is missing. (Danbyte's importer in 0.21 reads 100-2000 and drops other values with a note.)"
     },
+    "rail_front_mm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Danbyte 0.24: the front posts behind the rack's front as it is delivered, mm. Left out: the place in the rack's 3D kit."
+    },
+    "rail_limits": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "Danbyte 0.24: how far the posts can be moved, mm, as the maker prints it. `front_*` is measured from the rack's front to the front posts, `depth_*` from the front posts to the rear posts. Leave out what is not printed: Danbyte refuses values outside the limits.",
+      "properties": {
+        "front_min": {"type": "number", "minimum": 0, "maximum": 1000},
+        "front_max": {"type": "number", "minimum": 0, "maximum": 1000},
+        "depth_min": {"type": "number", "minimum": 100, "maximum": 2000},
+        "depth_max": {"type": "number", "minimum": 100, "maximum": 2000}
+      },
+      "examples": [{"front_min": 51, "front_max": 800, "depth_min": 286, "depth_max": 915}]
+    },
     "look": {
       "$ref": "#/$defs/look"
     },

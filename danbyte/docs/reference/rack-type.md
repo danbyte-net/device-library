@@ -39,8 +39,30 @@ Files: `danbyte/racks/types/<Vendor>/<model>.yaml`. Start each with the editor l
 | `outer_width_mm` | integer (100–3000) |  | Danbyte: outer width, mm. |
 | `outer_depth_mm` | integer (100–3000) |  | Danbyte: outer depth, mm. |
 | `rail_depth_mm` | integer (0–2000) |  | Danbyte: front rail to rear rail, mm; 0 for a 2-post frame (one rail plane). NetBox `mounting_depth` is read when this is missing. (Danbyte's importer in 0.21 reads 100-2000 and drops other values with a note.) |
+| `rail_front_mm` | integer (0–1000) |  | Danbyte 0.24: the front posts behind the rack's front as it is delivered, mm. Left out: the place in the rack's 3D kit. |
+| `rail_limits` | mapping |  | Danbyte 0.24: how far the posts can be moved, mm, as the maker prints it. `front_*` is measured from the rack's front to the front posts, `depth_*` from the front posts to the rear posts. Leave out what is not printed: Danbyte refuses values outside the limits. |
 | `look` | [look](#look) |  | How the rack is drawn: its kit, doors, panels, roof, base and colour. |
 | `meta` | [meta](meta.md) |  | Catalog facts (see meta); category `rack`. |
+
+### rail_limits
+
+Danbyte 0.24: how far the posts can be moved, mm, as the maker prints it. `front_*` is measured from the rack's front to the front posts, `depth_*` from the front posts to the rear posts. Leave out what is not printed: Danbyte refuses values outside the limits.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `front_min` | number (0–1000) |  |  |
+| `front_max` | number (0–1000) |  |  |
+| `depth_min` | number (100–2000) |  |  |
+| `depth_max` | number (100–2000) |  |  |
+
+Example:
+
+```yaml
+front_min: 51
+front_max: 800
+depth_min: 286
+depth_max: 915
+```
 
 Example:
 
