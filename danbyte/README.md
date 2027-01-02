@@ -12,6 +12,7 @@ upstream sync always merges cleanly.
 | `module-overlays/` | The same for upstream **module types**. |
 | `types-new/` | Complete types upstream doesn't have yet. |
 | `pluggables/` | Transceivers, plugs and cords: what they fit and how they look. |
+| `cables/` | Cables by family: medium, sizes, the plug, and a row for each part number, length and color. |
 | `racks/kits/`, `racks/types/` | Rack kits (the parts a rack is built from) and rack types. |
 | `packs/<pack>/pack.yaml` | A pack: a named, versioned set of the entries above that Danbyte installs together. It may `requires:` other packs, and an entry may be in more than one pack. `port_parts:` names the port parts it ships. |
 | `bundles/<id>/bundle.yaml` | A bundle: several packs as one download. No entries of its own; it must include what its packs require. |

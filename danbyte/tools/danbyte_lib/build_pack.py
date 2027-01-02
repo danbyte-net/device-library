@@ -7,6 +7,7 @@ pack import reads a folder of complete files::
     device-types/<Vendor>/<PART>.yaml
     module-types/<Vendor>/<PART>.yaml
     accessory-types/<Vendor>/<NAME>.yaml
+    cable-types/<Vendor>/<NAME>.yaml
     rack-kits/<Vendor>/<NAME>/kit.yaml
     rack-types/<Vendor>/<NAME>.yaml
     models/<Vendor>/...            (every model and photo the files name)
@@ -38,6 +39,7 @@ LAYOUT = {
     "device": ("device-types", "device"),
     "module": ("module-types", "module"),
     "pluggable": ("accessory-types", "accessory"),
+    "cable": ("cable-types", "cable"),
     "rack-kit": ("rack-kits", "rack_kit"),
     "rack-type": ("rack-types", "rack"),
 }

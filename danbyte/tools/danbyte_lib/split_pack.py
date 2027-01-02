@@ -2,7 +2,7 @@
 
 Today's packs ship upstream NetBox YAML edited in place (``model3d:`` added,
 bays given ``modules:``, ports added with a ``# Danbyte overlay: …`` comment),
-plus ``accessory-types/``, ``rack-kits/``, ``rack-types/`` and ``models/``.
+plus ``accessory-types/``, ``cable-types/``, ``rack-kits/``, ``rack-types/`` and ``models/``.
 This diffs every type against its upstream file and writes:
 
 - ``danbyte/overlays/`` and ``danbyte/module-overlays/``: what the pack adds or
@@ -526,7 +526,7 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
     manifest = m.load_file(folder / "pack.yaml") if (folder / "pack.yaml").is_file() else {}
     pack_id = str(manifest.get("id") or folder.name)
     version = str(manifest.get("version") or "")
-    found: dict[str, dict[str, str]] = {"device": {}, "module": {}, "pluggable": {},
+    found: dict[str, dict[str, str]] = {"device": {}, "module": {}, "pluggable": {}, "cable": {},
                                          "rack-kit": {}, "rack-type": {}}
     dan = repo.danbyte
 
@@ -632,6 +632,18 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
         found["pluggable"][str(doc.get("name") or stem)] = f"{vendor}/{stem}"
         report.count("pluggable")
 
+    # cables (a pack's cable-types)
+    for src in sorted((folder / "cable-types").glob("*/*.y*ml")):
+        vendor, stem = src.parent.name, src.stem
+        doc = m.load_file(src)
+        meta, _ = rules_for(rules, f"cable/{vendor}/{stem}")
+        meta = {"category": "cable", **(doc.get("meta") or {}), **meta}
+        doc = {k: v for k, v in doc.items() if k != "meta"}
+        out = {"format": "danbyte-library/v1", "meta": meta, **_rewrite_pluggable(doc)}
+        emit(dan / "cables" / vendor / f"{stem}.yaml", out, "cable.schema.json")
+        found["cable"][str(doc.get("name") or stem)] = f"{vendor}/{stem}"
+        report.count("cable")
+
     # rack kits and rack types
     for src in sorted((folder / "rack-kits").glob("*/*/kit.yaml")):
         vendor, name = src.parent.parent.name, src.parent.name
@@ -696,6 +708,7 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
     listed = manifest.get("types") or {}
     types: dict[str, list[str]] = {}
     for old, kind in (("device", "device"), ("module", "module"), ("accessory", "pluggable"),
+                      ("cable", "cable"),
                       ("rack-kit", "rack-kit"), ("rack_kit", "rack-kit"),
                       ("rack-type", "rack-type"), ("rack_type", "rack-type"), ("rack", "rack-type")):
         for name in listed.get(old) or []:
@@ -761,7 +774,7 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
                 continue
             pack_file(pid, str(extra.get("name") or pid), split[pid], extra, parts)
     for extra in sorted(p.name for p in folder.iterdir()
-                        if p.name not in ("pack.yaml", "device-types", "module-types", "accessory-types",
+                        if p.name not in ("pack.yaml", "device-types", "module-types", "accessory-types", "cable-types",
                                           "rack-kits", "rack-types", "models", pp.FOLDER)):
         report.notes.append(f"{extra}: only its models/*.hq.glb are copied" if extra == "release"
                             else f"{extra}: not part of the library layout; not copied")

@@ -35,7 +35,7 @@ def cmd_new(args) -> int:
             kind = "module"
         else:
             print(f"no upstream device-types/{ref}.yaml or module-types/{ref}.yaml; "
-                  "pass --kind (pluggable, rack-kit, rack-type, pack, or device/module for a "
+                  "pass --kind (pluggable, cable, rack-kit, rack-type, pack, or device/module for a "
                   "Danbyte-only base)", file=sys.stderr)
             return 2
     path = repo.danbyte / "packs" / name / "pack.yaml" if kind == "pack" else repo.entry_path(kind, ref)
@@ -61,6 +61,9 @@ def cmd_new(args) -> int:
         doc.update({"meta": {"category": "pluggable"}, "name": name, "kind": "transceiver",
                     "connector": "lc", "fits": [], "parts": [name],
                     "model3d": {"file": f"assets/{vendor}/{name}.glb"}})
+    elif kind == "cable":
+        doc.update({"meta": {"category": "cable"}, "manufacturer": vendor, "name": name,
+                    "medium": "cat6a", "parts": []})
     elif kind == "rack-kit":
         doc.update({"meta": {"category": "rack-kit"}, "name": name, "frame": "cabinet",
                     "model3d": {"file": f"assets/{vendor}/{name}.kit.glb",

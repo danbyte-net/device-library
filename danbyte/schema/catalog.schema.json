@@ -76,6 +76,7 @@
             "device",
             "module",
             "pluggable",
+            "cable",
             "rack-type",
             "rack-kit"
           ]
@@ -233,6 +234,92 @@
             },
             "cable_profile": {
               "$ref": "#/$defs/nullableString"
+            }
+          }
+        },
+        "cable": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Cables: what they are and what they are sold in. Every part number is in the item's `record.parts`.",
+          "additionalProperties": false,
+          "properties": {
+            "medium": {
+              "type": "string"
+            },
+            "outer_diameter_mm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_bend_mm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "fiber_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "wiring": {
+              "type": "object",
+              "description": "The order of the wires at each end.",
+              "additionalProperties": false,
+              "properties": {
+                "a": {
+                  "$ref": "#/$defs/nullableString"
+                },
+                "b": {
+                  "$ref": "#/$defs/nullableString"
+                }
+              }
+            },
+            "plugs": {
+              "type": "object",
+              "description": "The id of each end's plug (`pluggable/<Vendor>/<NAME>`). The entry's model and pictures are those of the A end's.",
+              "additionalProperties": false,
+              "properties": {
+                "a": {
+                  "$ref": "#/$defs/nullableString"
+                },
+                "b": {
+                  "$ref": "#/$defs/nullableString"
+                }
+              }
+            },
+            "part_count": {
+              "type": "integer"
+            },
+            "lengths": {
+              "type": "array",
+              "description": "The different lengths, shortest first, such as `0.5 m`.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "color",
+                  "name"
+                ],
+                "properties": {
+                  "color": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/nullableString"
+                  }
+                }
+              }
             }
           }
         },
@@ -754,7 +841,7 @@
         },
         "counts": {
           "type": "object",
-          "description": "Entries per kind (device, module, pluggable, rack-kit, rack-type), and `port-part`: the port parts it ships.",
+          "description": "Entries per kind (device, module, pluggable, cable, rack-kit, rack-type), and `port-part`: the port parts it ships.",
           "additionalProperties": {
             "type": "integer"
           }

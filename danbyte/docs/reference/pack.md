@@ -39,6 +39,7 @@ The entries, by kind.
 | `device` | [refs](#refs) |  | Device overlays: `danbyte/overlays/<ref>.yaml`. |
 | `module` | [refs](#refs) |  | Module overlays: `danbyte/module-overlays/<ref>.yaml`. |
 | `pluggable` | [refs](#refs) |  | Pluggables: `danbyte/pluggables/<ref>.yaml`. |
+| `cable` | [refs](#refs) |  | Cables: `danbyte/cables/<ref>.yaml`. The pack sets `min_danbyte: 0.24.0`. |
 | `rack-kit` | [refs](#refs) |  | Rack kits: `danbyte/racks/kits/<ref>/kit.yaml`. |
 | `rack-type` | [refs](#refs) |  | Rack types: `danbyte/racks/types/<ref>.yaml`. |
 

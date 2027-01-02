@@ -32,7 +32,7 @@ The fields of one catalog entry.
 | Key | Type | Required | Description |
 |---|---|---|---|
 | `id` | string | yes | `<kind>/<Vendor>/<NAME>`, stable across builds. |
-| `kind` | one of `device`, `module`, `pluggable`, `rack-type`, `rack-kit` | yes |  |
+| `kind` | one of `device`, `module`, `pluggable`, `cable`, `rack-type`, `rack-kit` | yes |  |
 | `slug` | string (pattern) | yes | URL slug, unique within the vendor (NetBox's for device types). |
 | `vendor` | string | yes |  |
 | `vendor_slug` | string (pattern) | yes |  |
@@ -52,6 +52,7 @@ The fields of one catalog entry.
 | `ports` | [ports](#ports) | yes | A port summary derived from the merged record. |
 | `module_bays` | list of mapping | yes |  |
 | `pluggable` | mapping |  | Pluggables: what they fit and stand for. |
+| `cable` | mapping |  | Cables: what they are and what they are sold in. Every part number is in the item's `record.parts`. |
 | `lifecycle` | mapping | yes |  |
 | `has_3d` | boolean | yes |  |
 | `has_far` | boolean | yes |  |
@@ -90,6 +91,22 @@ Pluggables: what they fit and stand for.
 | `standard` | [nullableString](#nullablestring) |  |  |
 | `wavelength_nm` | integer or null |  |  |
 | `cable_profile` | [nullableString](#nullablestring) |  |  |
+
+#### rowFields.cable
+
+Cables: what they are and what they are sold in. Every part number is in the item's `record.parts`.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `medium` | string |  |  |
+| `outer_diameter_mm` | number or null |  |  |
+| `min_bend_mm` | number or null |  |  |
+| `fiber_count` | integer or null |  |  |
+| `wiring` | mapping |  | The order of the wires at each end. |
+| `plugs` | mapping |  | The id of each end's plug (`pluggable/<Vendor>/<NAME>`). The entry's model and pictures are those of the A end's. |
+| `part_count` | integer |  |  |
+| `lengths` | list of string |  | The different lengths, shortest first, such as `0.5 m`. |
+| `colors` | list of mapping |  |  |
 
 #### rowFields.lifecycle
 
@@ -196,7 +213,7 @@ Also takes the keys of [rowFields](#rowfields).
 | `version` | string | yes |  |
 | `license` | string | yes | The licence of the pack's models and photos. |
 | `author` | string | yes |  |
-| `counts` | map of name → integer | yes | Entries per kind (device, module, pluggable, rack-kit, rack-type), and `port-part`: the port parts it ships. |
+| `counts` | map of name → integer | yes | Entries per kind (device, module, pluggable, cable, rack-kit, rack-type), and `port-part`: the port parts it ships. |
 | `file` | string | yes | Relative URL of the zip, `packs/<id>-<version>.zip`. |
 | `size` | integer | yes | Bytes. |
 | `sha256` | string | yes | The zip's checksum; the build is deterministic. |

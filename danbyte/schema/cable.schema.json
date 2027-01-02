@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cable.schema.json",
+  "$comment": "danbyte-library/v1",
+  "title": "Cable",
+  "description": "A cable that is sold, in `danbyte/cables/<Vendor>/<NAME>.yaml` (a pack's `cable-types/`): its medium and sizes, the plug at its ends, and a row for each part number. Danbyte 0.24 and newer make a cable type of it; a pack with one sets `min_danbyte: 0.24.0`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manufacturer",
+    "name",
+    "medium"
+  ],
+  "properties": {
+    "format": {
+      "$ref": "common.schema.json#/$defs/format"
+    },
+    "meta": {
+      "$ref": "meta.schema.json"
+    },
+    "manufacturer": {
+      "description": "The maker.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "name": {
+      "description": "The maker's name for the family, without length and color (`NPC6ASZDB`). Equals the file name.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "medium": {
+      "description": "The cable's medium, a NetBox cable type slug.",
+      "enum": [
+        "cat3",
+        "cat5",
+        "cat5e",
+        "cat6",
+        "cat6a",
+        "cat7",
+        "cat7a",
+        "cat8",
+        "mrj21-trunk",
+        "dac-active",
+        "dac-passive",
+        "coaxial",
+        "rg-6",
+        "rg-8",
+        "rg-11",
+        "rg-59",
+        "rg-62",
+        "rg-213",
+        "lmr-100",
+        "lmr-200",
+        "lmr-400",
+        "mmf",
+        "mmf-om1",
+        "mmf-om2",
+        "mmf-om3",
+        "mmf-om4",
+        "mmf-om5",
+        "smf",
+        "smf-os1",
+        "smf-os2",
+        "aoc",
+        "stack",
+        "stack-power",
+        "power",
+        "usb"
+      ],
+      "examples": [
+        "cat6a"
+      ]
+    },
+    "description": {
+      "description": "One plain sentence.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "outer_diameter_mm": {
+      "description": "The outside of the jacket, in mm.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200
+    },
+    "min_bend_mm": {
+      "description": "The smallest bend radius of an installed cable, in mm.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5000
+    },
+    "fiber_count": {
+      "description": "Only for a fibre medium.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6912
+    },
+    "profile": {
+      "description": "The cross-section. Leave it out for the usual one: a zip cord for duplex fibre, else round.",
+      "enum": [
+        "round",
+        "zipcord",
+        "ribbon"
+      ]
+    },
+    "count": {
+      "description": "How many jackets a ribbon has side by side.",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8
+    },
+    "pitch_mm": {
+      "description": "From the middle of one jacket to the middle of the next, in mm.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200
+    },
+    "wiring": {
+      "description": "The order of the wires in the plugs: one value for both ends, or `a` and `b`.",
+      "oneOf": [
+        {
+          "enum": [
+            "t568a",
+            "t568b"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "a": {
+              "enum": [
+                "t568a",
+                "t568b"
+              ]
+            },
+            "b": {
+              "enum": [
+                "t568a",
+                "t568b"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "plug": {
+      "description": "The plug 3D draws: a pluggable of the same vendor, by name. One for both ends, or `a` and `b`. Left out, Danbyte draws the usual plug for the port.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "a": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "b": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        }
+      ]
+    },
+    "parts": {
+      "description": "What it is sold as: a row for each part number.",
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "part_number": {
+            "$ref": "common.schema.json#/$defs/partNumber"
+          },
+          "length": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000,
+            "description": "Leave it out for a cable cut to length."
+          },
+          "length_unit": {
+            "enum": [
+              "m",
+              "cm",
+              "ft",
+              "in"
+            ],
+            "description": "`m` when left out."
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "As a hex code."
+          },
+          "color_name": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "What the maker calls the color. Danbyte makes its own name from the hex code."
+          }
+        }
+      }
+    },
+    "comments": {
+      "description": "Where the facts are from.",
+      "type": "string"
+    }
+  }
+}

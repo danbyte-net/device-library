@@ -40,14 +40,15 @@ reads** and refuse a newer major.
 | Field | Notes |
 |---|---|
 | `id` | `<kind>/<Vendor>/<name>`, e.g. `device/Cisco/C9300-48P`. Stable; use it in URLs with `slug`. |
-| `kind` | `device`, `module`, `pluggable`, `rack-type`, `rack-kit`. |
-| `category` | `switch`, `router`, `firewall`, `server`, `storage`, `access-point`, `wireless-controller`, `load-balancer`, `optical`, `console-server`, `pdu`, `ups`, `patch-panel`, `kvm`, `appliance`, `plc`, `io-module`, `communication-module`, `interface-module`, `power-supply`, `other`; modules `module` (+ `module_kind`: `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `drive`, `io-module`, `communication-module`, `interface-module`, `other`); pluggables `pluggable` (+ `pluggable_kind`: `transceiver`, `plug`, `cord`); `rack`, `rack-kit`. |
+| `kind` | `device`, `module`, `pluggable`, `cable`, `rack-type`, `rack-kit`. |
+| `category` | `switch`, `router`, `firewall`, `server`, `storage`, `access-point`, `wireless-controller`, `load-balancer`, `optical`, `console-server`, `pdu`, `ups`, `patch-panel`, `kvm`, `appliance`, `plc`, `io-module`, `communication-module`, `interface-module`, `power-supply`, `other`; modules `module` (+ `module_kind`: `psu`, `fan`, `network-module`, `supervisor`, `line-card`, `stack-kit`, `drive`, `io-module`, `communication-module`, `interface-module`, `other`); pluggables `pluggable` (+ `pluggable_kind`: `transceiver`, `plug`, `cord`); `cable`, `rack`, `rack-kit`. |
 | `vendor`, `vendor_slug`, `model`, `part_number`, `family`, `roles`, `summary` | Text for cards and search. `summary` is one plain sentence, or null. |
 | `u_height`, `airflow`, `weight`, `max_power_w` | Specs, null where unknown. |
 | `din_profiles` | The DIN rails a DIN-rail unit clips onto (`ts35`, `ts15`, `g32`, `s7-1500`, `s7-300`), else empty. A DIN-rail unit has `u_height` 0: show "DIN rail", not "0U". |
 | `ports` | `summary` (ready-made lines like `48 × 1G RJ45 PoE+`) and `groups` (class, type, count, speed_mbps, connector, poe, mgmt) for filters; `interfaces`, `stack_ports` counts. |
 | `module_bays` | Bay name, position and the module part numbers that fit; link them to their own entries. |
 | `pluggable` | For pluggables: `connector`, `fits` (port types it plugs into), `parts` (orderable part numbers), `standard`, `wavelength_nm`, `cable_profile`. |
+| `cable` | For cables: `medium`, sizes, `wiring` and `plugs` of each end, `part_count`, and the `lengths` and `colors` it is sold in. The part numbers are in the item's `record.parts`, there can be hundreds. `models` and `photos` are those of its plug. |
 | `lifecycle` | `state` (`current`, `end-of-sale`, `end-of-support`, `unknown`) and the dates with their `source` when known. Only dates from a vendor notice; never guessed. |
 | `has_3d`, `has_far`, `has_photos`, `thumbnail` | `thumbnail` is the iso photo, for grids. |
 | `models` | `{far, standard, hq}`. `standard` is the model for a viewer; `far` a small copy for many at once; `hq` a close-up copy under `assets-hq/` or null (fall back to `standard`); the same node names and anchors as `standard`. `model_url` / `far_url` are the same as `standard` / `far` (kept for old readers). |

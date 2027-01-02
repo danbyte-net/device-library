@@ -12,7 +12,8 @@ from . import glb as g
 from . import merge as m
 from . import port_parts as pp
 from . import schemas
-from .repo import KIND_DIRS, KIND_SCHEMAS, TYPES_NEW, Entry, Repo
+from .catalog import ends_of
+from .repo import KIND_DIRS, KIND_SCHEMAS, TYPES_NEW, Entry, Repo, RepoError
 
 PORT_SECTIONS = ("interfaces", "console-ports", "console-server-ports", "aux-ports", "power-ports",
                  "power-outlets", "front-ports", "rear-ports")
@@ -96,6 +97,8 @@ class Validator:
         stem = Path(e.rel).stem if e.kind != "rack-kit" else e.name
         if e.kind == "pluggable" and e.data.get("name") not in (None, stem):
             r.warnings.append(f"name {e.data.get('name')!r} differs from the file name {stem!r}")
+        if e.kind == "cable" and e.data.get("name") not in (None, stem):
+            r.warnings.append(f"name {e.data.get('name')!r} differs from the file name {stem!r}")
         if e.kind == "rack-kit" and e.data.get("name") not in (None, stem):
             r.warnings.append(f"name {e.data.get('name')!r} differs from its folder {stem!r}")
 
@@ -115,6 +118,8 @@ class Validator:
                 r.errors.append("model3d.views: only a device type has views")
         if e.kind == "pluggable":
             self._pluggable(e.data, r)
+        if e.kind == "cable" and not r.errors:
+            self._cable(e, r)
         if self.assets:
             self._assets(e, merged, r)
         return r
@@ -156,6 +161,26 @@ class Validator:
                 and cable["pitch_mm"] < cable["jacket_mm"]:
             r.errors.append("cable.pitch_mm: a ribbon's pitch can't be narrower than its jacket")
 
+    def _cable(self, e: Entry, r: Result) -> None:
+        for name in dict.fromkeys(x for x in ends_of(e.data, "plug").values() if x):
+            try:
+                kind = self.repo.find(f"pluggable/{e.vendor}/{name}").data.get("kind")
+            except RepoError:
+                r.errors.append(f"plug: no pluggable {e.vendor}/{name}")
+                continue
+            if kind not in ("plug", "cord"):
+                r.errors.append(f"plug: {name} is a {kind}, not a plug")
+        seen: set[str] = set()
+        for p in e.data.get("parts") or []:
+            n = str(p.get("part_number") or "").lower()
+            if n and n in seen:
+                r.errors.append(f"parts: {p['part_number']} is there twice")
+            seen.add(n)
+        if e.data.get("fiber_count") and not e.data["medium"].startswith(("mmf", "smf", "aoc")):
+            r.errors.append(f"fiber_count: {e.data['medium']} has no fibres")
+        if e.data.get("count") and e.data.get("profile") != "ribbon":
+            r.errors.append("count: only a ribbon has one")
+
     # -- assets ------------------------------------------------------------
     def _file(self, rel: str | None, key: str, r: Result) -> Path | None:
         if not isinstance(rel, str):
@@ -184,7 +209,8 @@ class Validator:
             if path is None:
                 continue
             rep = g.check(path, budget, far=(key == "model3d.far"),
-                          animated=plays and key == "model3d.file")
+                          animated=plays and key == "model3d.file",
+                          needs_ao=e.kind != "pluggable" or key == "model3d.file")
             reports[key] = rep
             r.errors += [f"{key} ({path.name}): {p}" for p in rep.problems]
             r.warnings += [f"{key} ({path.name}): {p}" for p in rep.warnings]

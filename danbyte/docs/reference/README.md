@@ -9,6 +9,7 @@ One page per schema in `danbyte/schema/`, the public standard for what Danbyte a
 | [Device overlay](overlay.md) | What Danbyte adds to one upstream NetBox device type, in `danbyte/overlays/<Vendor>/<model>.yaml`. |
 | [Module overlay](module-overlay.md) | What Danbyte adds to one upstream NetBox module type, in `danbyte/module-overlays/<Vendor>/<model>.yaml`. |
 | [Pluggable](pluggable.md) | A part Danbyte seats in a port or a rack unit, in `danbyte/pluggables/<Vendor>/<NAME>.yaml` (a pack's `accessory-types/`): transceivers, plugs and cords (export spec §13), and rack parts: blanking panels, cable managers, shelves (§14). |
+| [Cable](cable.md) | A cable that is sold, in `danbyte/cables/<Vendor>/<NAME>.yaml` (a pack's `cable-types/`): its medium and sizes, the plug at its ends, and a row for each part number. |
 | [Rack type](rack-type.md) | A rack type with its Look, in `danbyte/racks/types/<Vendor>/<model>.yaml`. |
 | [Rack kit](rack-kit.md) | One style of rack as a kit of named parts, in `danbyte/racks/kits/<Vendor>/<NAME>/kit.yaml` (export spec §14). |
 | [Pack](pack.md) | A pack is a named, versioned selection of library entries, in `danbyte/packs/<id>/pack.yaml`. |

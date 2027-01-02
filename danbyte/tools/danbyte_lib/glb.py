@@ -120,12 +120,13 @@ def _image(j, b, start, ref, mode="RGB"):
 
 
 def check(path: Path, budget: str | None = None, *, far: bool | None = None,
-          animated: bool = False) -> GlbReport:
+          animated: bool = False, needs_ao: bool = True) -> GlbReport:
     """Check one glb. ``budget`` is a ``BUDGETS`` key (None: no budget check).
 
     Over the file-size budget is a problem (the plan enforces sizes); over the
     triangle budget is a warning (Danbyte notes it but draws the model).
-    ``animated``: a view plays an animation, so the file may have them."""
+    ``animated``: a view plays an animation, so the file may have them.
+    ``needs_ao``: False for a small copy of a plug, which has no baked AO."""
     path = Path(path)
     r = GlbReport(path=path)
     if is_lfs_pointer(path):
@@ -184,11 +185,13 @@ def check(path: Path, budget: str | None = None, *, far: bool | None = None,
     r.materials = len(mats)
     occ = [m for m in mats if "occlusionTexture" in m]
     r.ao = bool(occ)
-    if not occ:
+    if not occ and not needs_ao:
+        pass
+    elif not occ:
         probs.append("no baked AO (occlusionTexture) - spec 6b")
     elif any(m["occlusionTexture"].get("texCoord", 0) != 1 for m in occ):
         probs.append("occlusionTexture must use texCoord 1 (the AO UV map)")
-    if not has_uv1:
+    if not has_uv1 and (occ or needs_ao):
         probs.append("not every primitive has TEXCOORD_1 (the AO UV map)")
     for m in mats:
         p = m.get("pbrMetallicRoughness", {})

@@ -25,7 +25,8 @@ from . import community, ports, schemas
 from .repo import Entry, Repo, slugify
 
 FORMAT = "danbyte-library/catalog/v1"
-KIND_CATEGORY = {"module": "module", "pluggable": "pluggable", "rack-type": "rack", "rack-kit": "rack-kit"}
+KIND_CATEGORY = {"module": "module", "pluggable": "pluggable", "cable": "cable",
+                 "rack-type": "rack", "rack-kit": "rack-kit"}
 LIFECYCLE_KEYS = ("release_date", "end_of_sale", "end_of_security_updates", "end_of_support")
 
 
@@ -66,12 +67,47 @@ def _num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+def ends_of(record: dict, key: str) -> dict:
+    """``wiring`` or ``plug`` of a cable for its ``a`` and ``b`` end."""
+    raw = record.get(key)
+    if isinstance(raw, dict):
+        return {end: raw.get(end) for end in ("a", "b")}
+    return {"a": raw, "b": raw}
+
+
+_METRES = {"m": 1, "cm": 0.01, "ft": 0.3048, "in": 0.0254}
+
+
+def _cable(repo: Repo, e: Entry, record: dict) -> tuple[dict, dict]:
+    """A cable's own facts, and the record of the plug it is shown with."""
+    plugs, shown = {}, {}
+    for end, name in ends_of(record, "plug").items():
+        plugs[end] = f"pluggable/{e.vendor}/{name}" if name else None
+        if name and not shown:
+            shown = repo.find(plugs[end]).data
+    lengths, colors = {}, {}
+    parts = record.get("parts") or []
+    for p in parts:
+        unit = p.get("length_unit") or "m"
+        if p.get("length"):
+            lengths[f"{p['length']:g} {unit}"] = p["length"] * _METRES[unit]
+        if p.get("color"):
+            colors.setdefault(p["color"].lower(), p.get("color_name"))
+    return {"medium": record["medium"],
+            "outer_diameter_mm": _num(record.get("outer_diameter_mm")),
+            "min_bend_mm": _num(record.get("min_bend_mm")),
+            "fiber_count": record.get("fiber_count"),
+            "wiring": ends_of(record, "wiring"), "plugs": plugs, "part_count": len(parts),
+            "lengths": sorted(lengths, key=lengths.get),
+            "colors": [{"color": c, "name": n} for c, n in colors.items()]}, shown
+
+
 def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -> tuple[dict, dict]:
     """``(row, record)`` of one entry."""
     record = e.merged(strict=False)
     meta = record.get("meta") if isinstance(record.get("meta"), dict) else {}
     vendor = str(record.get("manufacturer") or e.vendor)
-    if e.kind == "pluggable":
+    if e.kind in ("pluggable", "cable"):
         model = str(record.get("name") or e.name)
     elif e.kind == "rack-kit":
         model = str(record.get("name") or e.name)
@@ -82,6 +118,12 @@ def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -
     category = meta.get("category") or KIND_CATEGORY.get(e.kind) or "other"
     block = record.get("model3d") if isinstance(record.get("model3d"), dict) else {}
     renders = m.renders_of(record)
+    cable = None
+    if e.kind == "cable":
+        # A cable is shown as its plug.
+        cable, plug = _cable(repo, e, record)
+        block = plug.get("model3d") if isinstance(plug.get("model3d"), dict) else {}
+        renders = m.renders_of(plug)
     life = dict(meta.get("lifecycle") or {})
     life["state"] = lifecycle_state(life, today)
     weight = None
@@ -125,6 +167,7 @@ def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -
                        "wavelength_nm": record.get("wavelength_nm"),
                        "cable_profile": (record.get("cable") or {}).get("profile")}
                       if e.kind == "pluggable" else None),
+        "cable": cable,
         "lifecycle": life,
         "has_3d": isinstance(block.get("file"), str),
         "has_far": isinstance(block.get("far"), str),
