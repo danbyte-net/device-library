@@ -15,8 +15,9 @@ class _Gated(Repo):
 
     def _with(self, rows):
         for path, data, error in rows:
+            data = {k: v for k, v in data.items() if k != "min_danbyte"}
             if path.parent.name in self.least:
-                data = {**data, "min_danbyte": self.least[path.parent.name]}
+                data["min_danbyte"] = self.least[path.parent.name]
             yield path, data, error
 
     def packs(self):
