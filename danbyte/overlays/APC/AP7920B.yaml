@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/APC/AP7920B.yaml
+meta:
+  category: pdu
+  roles: [power, 1u]
+  family: APC Switched Rack PDU
+  summary: Horizontal 1U rack PDU, single-phase 10 A, 2.3 kW, switched, with a C14 inlet, 8 C13 outlets and a network port.
+  links:
+    - {kind: product-page, title: AP7920B, url: 'https://www.se.com/ie/en/product/AP7920B/'}
+    - kind: other
+      title: Data sheet AP7920B
+      url: https://www.se.com/ie/en/product/download-pdf/AP7920B
+    - kind: other
+      title: Overview and specifications 990-5829
+      url: https://download.se.com/files?p_Doc_Ref=990-5829_EN
+  sources:
+    - https://www.se.com/ie/en/product/AP7920B/
+    - https://www.se.com/ie/en/product/download-pdf/AP7920B
+    - https://download.se.com/files?p_Doc_Ref=990-5829_EN
+
+# box of the model: the brackets make it 482.6 wide (no width_mm on a rack unit with ears); the unit alone is 445 x 43.9 x 108 mm, its outlets stand 3 in front of the face
+depth_mm: 113.9
+
+# model3d: origin = middle of the front of the brackets at the lower edge, outlets face -Y
+model3d:
+  file: assets/APC/AP7920B.glb
+  far: assets/APC/AP7920B.far.glb
+  renders:
+    front: assets/APC/AP7920B.front.webp
+    rear: assets/APC/AP7920B.rear.webp
+    iso: assets/APC/AP7920B.iso.webp
+    model_sha256: 06cfa43c6ecc75273edca71a31f73b1c4e5f63e23c318f8caa09edbe00ee8ea0
+  leds:
+    OUTLET_1:
+      source: device.status
+      only: [green]
+    OUTLET_2:
+      source: device.status
+      only: [green]
+    OUTLET_3:
+      source: device.status
+      only: [green]
+    OUTLET_4:
+      source: device.status
+      only: [green]
+    OUTLET_5:
+      source: device.status
+      only: [green]
+    OUTLET_6:
+      source: device.status
+      only: [green]
+    OUTLET_7:
+      source: device.status
+      only: [green]
+    OUTLET_8:
+      source: device.status
+      only: [green]
+    LOAD: {source: device.status}
+    STATUS: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# rack_mount: origin = front of the brackets; the unit's face stands 1 in front of it
+rack_mount:
+  ears: true
+  positions: {front: 1}
+  default: front
+  rails: none

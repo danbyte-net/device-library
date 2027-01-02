@@ -1,0 +1,42 @@
+---
+manufacturer: Schneider Electric
+model: GVSUPS30KMHS
+slug: schneider-electric-gvsups30kmhs
+part_number: GVSUPS30KMHS
+u_height: 0
+is_full_depth: true
+airflow: front-to-rear
+weight: 206
+weight_unit: kg
+comments: 'Galaxy VS UPS 30 kW, 380 / 400 / 415 V, for external batteries, halogen-free cables, marine certified (DNV, Bureau Veritas), start-up 5x8. One power module, in the lowest of three places. Input 3-phase: 47 / 45 / 43 A nominal, 58 / 55 / 53 A maximum; bypass 47 / 45 / 43 A; output 46 / 43 / 42 A (380 / 400 / 415 V). Battery 384 to 576 V DC (marine product page: 480 to 576 V), 81 A at full load and nominal voltage, 102 A at the lowest voltage. Single mains: links L1 to L3 between input and bypass are fitted. Cables enter at the rear or from below. Free space: 914 mm in front, 150 mm behind, 550 mm above. The ports sit behind the front panel, the signal terminals under the top cover.'
+console-ports:
+  - name: Console
+    type: usb-micro-b
+interfaces:
+  - name: NETWORK
+    type: 1000base-t
+    mgmt_only: true
+power-ports:
+  - name: Input
+    type: hardwired
+    label: L1 L2 L3
+  - name: Bypass
+    type: hardwired
+    label: L1 L2 L3 N
+  - name: Battery
+    type: dc-terminal
+    label: DC+ DC-
+power-outlets:
+  - name: Output
+    type: hardwired
+    power_port: Input
+    label: L1 L2 L3 N
+module-bays:
+  - name: Power Module 1
+    position: '1'
+  - name: Power Module 2
+    position: '2'
+  - name: Power Module 3
+    position: '3'
+  - name: Network Card
+    position: NMC

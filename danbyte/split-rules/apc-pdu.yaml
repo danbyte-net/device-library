@@ -1,0 +1,12 @@
+# split-pack rules for the 3D workflow's working folder of the APC rack PDU pack:
+# the library pack its entries go into. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/apc-pdu.yaml --force
+packs:
+  apc-pdu:
+    name: APC Rack PDU
+    description: APC rack power distribution units, vertical and horizontal.
+    requires: [generic-connectors, port-parts]
+
+rules:
+  - match: "device/APC/*"
+    pack: apc-pdu

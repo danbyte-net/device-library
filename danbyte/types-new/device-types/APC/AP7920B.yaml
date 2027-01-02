@@ -1,0 +1,47 @@
+---
+manufacturer: APC
+model: AP7920B
+slug: apc-ap7920b
+part_number: AP7920B
+u_height: 1
+is_full_depth: false
+airflow: passive
+weight: 2.26
+weight_unit: kg
+comments: APC switched rack PDU, horizontal 1U, single-phase 10 A (12 A for 100-240 V in North America), 200-240 V, 2300 VA. 8 x C13, numbered from the left, each switched, with its own lamp; no breaker. C14 inlet on the same side as the outlets, loose cord. Two-digit display of the current, network port 10 / 100 and serial port (RJ12). Body 445 x 43.9 x 108 mm. The two rack brackets are in the box; the unit can be mounted with the outlets to the front or to the rear.
+console-ports:
+  - name: Serial Port
+    type: rj-12
+power-ports:
+  - name: Input
+    type: iec-60320-c14
+    maximum_draw: 2300
+power-outlets:
+  - name: '1'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '2'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '3'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '4'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '5'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '6'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '7'
+    type: iec-60320-c13
+    power_port: Input
+  - name: '8'
+    type: iec-60320-c13
+    power_port: Input
+interfaces:
+  - name: Network
+    type: 100base-tx
+    mgmt_only: true

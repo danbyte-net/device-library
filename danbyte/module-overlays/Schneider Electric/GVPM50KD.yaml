@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Schneider Electric/GVPM50KD.yaml
+meta:
+  category: module
+  module_kind: other
+  roles: [power]
+  family: Galaxy VS
+  summary: 50 kW power module of the Galaxy VS and VL UPS.
+  links:
+    - {kind: product-page, title: GVPM50KD, url: 'https://www.se.com/uk/en/product/GVPM50KD/'}
+  sources: ['https://www.se.com/uk/en/product/GVPM50KD/']
+
+# UPS keys (spec section 16)
+ups: {kind: power, kw: 50, kva: 50}
+
+# model3d
+model3d:
+  file: assets/Schneider/GVPM50KD.glb
+  far: assets/Schneider/GVPM50KD.far.glb
+  renders:
+    front: assets/Schneider/GVPM50KD.front.webp
+    rear: assets/Schneider/GVPM50KD.rear.webp
+    iso: assets/Schneider/GVPM50KD.iso.webp
+    model_sha256: c720bed298a70d0ef2a5cc281edcec7837726701871a167445e503bf00ce98dd

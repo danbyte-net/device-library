@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Pack note: overlay of the NetBox device type library entry device-types/APC/AP8853.yaml (read 2027-01-02): names and order of all its ports kept; the unit prints no outlet numbers, the order follows the unit from the cord end down, in each group the C19 first, then the C13 row by row. Added by us: comments, mm sizes, maximum_draw, meta, model3d, the aux ports
+format: danbyte-library/v1
+upstream: device-types/APC/AP8853.yaml
+meta:
+  category: pdu
+  roles: [power, 0u]
+  family: APC Metered Rack PDU
+  summary: Vertical 0U rack PDU, single-phase 32 A, 7.4 kVA, metered per bank, with 36 C13 and 6 C19 outlets, an LCD and a network port.
+  links:
+    - {kind: product-page, title: AP8853, url: 'https://www.se.com/ie/en/product/AP8853/'}
+    - kind: other
+      title: Data sheet AP8853
+      url: https://www.se.com/ie/en/product/download-pdf/AP8853
+    - kind: other
+      title: Overview and specifications 990-3439
+      url: https://download.se.com/files?p_Doc_Ref=990-3439_EN
+  sources:
+    - https://www.se.com/ie/en/product/AP8853/
+    - https://www.se.com/ie/en/product/download-pdf/AP8853
+    - https://download.se.com/files?p_Doc_Ref=990-3439_EN
+
+airflow: passive
+comments: 'APC metered rack PDU, vertical 0U, single-phase 32 A, 220-240 V, 7.4 kVA. 36 x C13 (10 A) and 6 x C19 (16 A) in two banks, each behind its own 16 A breaker: outlets 1-21 on Bank 1 (cord end), 22-42 on Bank 2. The outlets carry no numbers on the unit. Body 1791 x 56 x 44 mm. Two mounting buttons at the back, 1556 mm apart. To hang in the keyholes of a NetShelter SX Gen 2 set the mount offset to 16 mm (exact: 15.8; lower button 139.7 mm above the lower end, button rest 155.5 mm above the lower edge of U1). Fixed cord of 3 m with a blue IEC 60309 32 A 3-pin plug. Network port 10 / 100, serial port (RJ12), In and Out to link up to four PDUs, a port for a temperature / humidity sensor, USB.'
+
+# box of the model: with the display and its jacks, the mounting buttons (6.9 behind the back), the cord gland and 60 of the fixed cord above the body; the body alone is 1791 x 56 x 44 mm
+width_mm: 55.8
+height_mm: 1885.6
+depth_mm: 60.3
+power-ports:
+  Power Port 1: {maximum_draw: 7400, why: '7.4 kVA in Schneider''s manual (32 A, 220 to 240 V)'}
+
+aux-ports:
+  add:
+    - name: In
+      type: other
+      description: RJ45, link from the previous PDU
+      why: 'not in the NetBox entry: the other sockets of the display block, type other as the alarm ports of our other packs'
+    - name: Out
+      type: other
+      description: RJ45, link to the next PDU; the supplied terminator sits in In or Out
+      why: 'not in the NetBox entry: the other sockets of the display block, type other as the alarm ports of our other packs'
+    - name: Temp/Humidity
+      type: other
+      description: RJ45 for a temperature / humidity sensor
+      why: 'not in the NetBox entry: the other sockets of the display block, type other as the alarm ports of our other packs'
+    - name: USB
+      type: other
+      description: USB-A
+      why: 'not in the NetBox entry: the other sockets of the display block, type other as the alarm ports of our other packs'
+
+# model3d (0U, spec section 14): origin = middle of the back plane at the lower end, outlets face -Y; the buttons stand 4.4 behind the back plane, their heights are in the extra property danbyte_buttons_mm of the node Body
+model3d:
+  file: assets/APC/AP8853.glb
+  far: assets/APC/AP8853.far.glb
+  renders:
+    iso: assets/APC/AP8853.iso.webp
+    model_sha256: b5d3d1aa5daf6e0cb83d5449b5a86c79780a7201ef30605be59a97a0aad6e60b
+  leds:
+    LOAD: {source: device.status}
+    STATUS: {source: device.status}
+    port:*: {source: interface.oper_status}
+
+# hangs in the keyholes of the NetShelter SX Gen 2 at this height (see comments)
+rack_mount: {side_offset_mm: 16}
