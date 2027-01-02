@@ -151,7 +151,7 @@ def _named(blocks: list[str], name: str) -> str | None:
     for leaving it out, written anywhere in the file."""
     for b in blocks:
         if f"'{name}'" in b or f'"{name}"' in b:
-            return b if len(b) <= 500 else b[:499].rsplit(" ", 1)[0] + "…"
+            return b if len(b) <= 1000 else b[:999].rsplit(" ", 1)[0] + "…"
     return None
 
 
