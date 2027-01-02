@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: commscope
+name: CommScope Patch Cords
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: CommScope patch cords with their part numbers, lengths and colors.
+blender: 5.3
+spec: 1.18
+min_danbyte: 0.24.0
+requires: [generic-connectors, port-parts]
+types:
+  pluggable: [CommScope/NPC6ASZDB-PLUG]
+  cable: [CommScope/NPC6ASZDB]

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../schema/pluggable.schema.json
+format: danbyte-library/v1
+meta:
+  category: pluggable
+  roles: [copper, cord]
+  family: Copper connectors
+  summary: Shielded RJ45 plug with a clear slim boot, as on CommScope's NETCONNECT Cat 6A S/FTP patch cord NPC6ASZDB.
+  links:
+    - kind: product-page
+      title: NPC6ASZDB product page
+      url: https://www.commscope.com/product-type/cable-assemblies/twisted-pair-cable-assemblies/twisted-pair-patch-cords/category-6a-patch-cords/npc6aszdb/
+    - kind: other
+      title: Wiring diagram (T568B)
+      url: https://productresources.commscope.com/admin/ImageServer.php?ID=96b7b73c94b40418d1dcb4b9616116570eea67757cf15759eebc718c2a6ede3f:79455@pjk349&class=Mamfile&downloadname=WiringDiagram_2.gif
+  sources:
+    - https://www.commscope.com/product-type/cable-assemblies/twisted-pair-cable-assemblies/twisted-pair-patch-cords/category-6a-patch-cords/npc6aszdb/
+
+manufacturer: CommScope
+name: NPC6ASZDB-PLUG
+kind: plug
+connector: rj45
+shielded: true
+fits: [1000base-t, 2.5gbase-t, 5gbase-t, 10gbase-t, 100base-tx, rj-45, 8p8c]
+comments: 'Plug of CommScope''s NETCONNECT Cat 6A S/FTP patch cord NPC6ASZDB (the same at both ends). The name NPC6ASZDB-PLUG is ours: CommScope sells the cord, not this plug, so there is no part number for it. Clear nose with eight gold contacts, nickel plated shell with ribbed crimp barrel, clear latch under a guard, transparent slim boot: the cord is seen through it. CABLE is the cord only and is recoloured by Danbyte; the boot stays clear for every jacket colour. Wired T568B at both ends. WIRING holds both orders in one picture: upper half T568B (shown), lower half T568A, colours of CommScope''s wiring diagram (3, 5 and 7 are light tints).'
+cable: {profile: round, jacket_mm: 5.84}
+model3d:
+  file: assets/CommScope/NPC6ASZDB-PLUG.glb
+  far: assets/CommScope/NPC6ASZDB-PLUG.far.glb
+  renders:
+    front: assets/CommScope/NPC6ASZDB-PLUG.front.webp
+    rear: assets/CommScope/NPC6ASZDB-PLUG.rear.webp
+    iso: assets/CommScope/NPC6ASZDB-PLUG.iso.webp
+    model_sha256: a8757a46320ac971134d45b1263755403e50c27e5ee9d36b1a21f103fe9fe684

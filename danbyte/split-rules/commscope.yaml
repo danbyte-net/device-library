@@ -1,0 +1,16 @@
+# split-pack rules for the 3D workflow's working folder of the CommScope pack:
+# the library pack its entries go into. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/commscope.yaml --force
+packs:
+  commscope:
+    name: CommScope Patch Cords
+    description: CommScope patch cords with their part numbers, lengths and colors.
+    requires: [generic-connectors, port-parts]
+
+rules:
+  - match: "*/CommScope/*"
+    pack: commscope
+  - match: "cable/CommScope/NPC6ASZDB"
+    meta:
+      family: NETCONNECT
+      summary: Shielded Cat 6A patch cord with RJ45 plugs, in nine colors.
