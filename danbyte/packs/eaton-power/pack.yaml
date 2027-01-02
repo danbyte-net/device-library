@@ -2,7 +2,7 @@
 format: danbyte-library/v1
 id: eaton-power
 name: Eaton Power
-version: 0.1.0
+version: 0.1.1
 license: CC-BY-4.0
 author: Christian Rose
 description: Eaton UPS units, battery packs, transfer switches and rack power distribution.

@@ -14,6 +14,10 @@ meta:
   sources: ['https://www.eaton.com/fr/fr-fr/skuPage.EATS32NG2.html']
 
 depth_mm: 415.5
+module-bays:
+  Communication card slot:
+    modules: [NETWORK-M3]
+
 model3d:
   file: assets/Eaton/EATS32NG2.glb
   far: assets/Eaton/EATS32NG2.far.glb
