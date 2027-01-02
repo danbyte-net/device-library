@@ -4,7 +4,7 @@ import json
 import pytest
 
 from danbyte_lib import catalog, cli, ports
-from danbyte_lib.repo import Repo
+from danbyte_lib.repo import Entry, Repo
 
 from helpers import REPO
 
@@ -103,3 +103,11 @@ def test_cli_build_catalog(tmp_path, capsys):
     assert cli.main(["--root", str(REPO), "build-catalog", "--out", str(tmp_path), "--no-assets",
                      "--today", "2026-11-18"]) == 0
     assert "match catalog.schema.json" in capsys.readouterr().out
+
+
+def test_a_parts_date_comes_from_its_own_files():
+    entry = Entry("device", "V", "A", REPO, "danbyte/overlays/V/A.yaml", upstream_rel="device-types/V/A.yaml")
+    files = catalog._own_files(entry, {"standard": "assets/V/A.glb", "hq": None},
+                               {"iso": "assets/V/A.iso.webp"})
+    assert files == ["danbyte/overlays/V/A.yaml", "device-types/V/A.yaml",
+                     "danbyte/assets/V/A.glb", "danbyte/assets/V/A.iso.webp"]

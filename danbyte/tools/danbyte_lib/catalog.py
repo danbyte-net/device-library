@@ -55,6 +55,13 @@ def _git_date(root: Path, paths: list[str]) -> str | None:
     return out or None
 
 
+def _own_files(e: Entry, models: dict, photos: dict) -> list[str]:
+    """What an entry's date is read from: its definition, models and pictures."""
+    refs = [*models.values(), *photos.values()]
+    return [e.rel, *([e.upstream_rel] if e.upstream_rel else []),
+            *(f"danbyte/{r}" for r in refs if isinstance(r, str))]
+
+
 def _num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
@@ -84,6 +91,11 @@ def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -
     draws = [d for d in draws if d]
     vendor_slug = slugify(vendor)
     photos = {k: renders[k] for k in ("front", "rear", "iso") if isinstance(renders.get(k), str)}
+    models = {
+        "far": block.get("far"),
+        "standard": block.get("file"),
+        "hq": block.get("hq") if isinstance(block.get("hq"), str) else _hq_beside(repo, block),
+    }
     row = {
         "id": e.id,
         "kind": e.kind,
@@ -120,17 +132,13 @@ def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -
         "thumbnail": photos.get("iso"),
         "model_url": block.get("file"),
         "far_url": block.get("far"),
-        "models": {
-            "far": block.get("far"),
-            "standard": block.get("file"),
-            "hq": block.get("hq") if isinstance(block.get("hq"), str) else _hq_beside(repo, block),
-        },
+        "models": models,
         "photos": photos,
         "packs": packs.get(e.id, []),
         "links": list(meta.get("links") or []),
         "upstream": e.upstream_rel if e.upstream_rel and not e.upstream_rel.startswith("danbyte/") else None,
         "source": e.rel,
-        "updated": _git_date(repo.root, [e.rel] + ([e.upstream_rel] if e.upstream_rel else [])),
+        "updated": _git_date(repo.root, _own_files(e, models, photos)),
         "item": f"items/{vendor_slug}/{slug}.json",
         "definition": f"items/{vendor_slug}/{slug}.yaml",
     }
