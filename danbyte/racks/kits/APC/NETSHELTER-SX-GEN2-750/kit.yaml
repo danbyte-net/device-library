@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../../../schema/rack-kit.schema.json
+format: danbyte-library/v1
+meta:
+  category: rack-kit
+  family: APC NetShelter SX Gen 2
+  summary: Parts kit for the 750 mm wide NetShelter SX Gen 2 cabinet of 42 units, with front cable managers and lids.
+  links:
+    - kind: product-page
+      title: APC NetShelter SX Gen 2 AR3150B2
+      url: https://www.se.com/ie/en/product/AR3150B2/
+    - kind: install-guide
+      title: NetShelter SX second generation, installation manual TME24330
+      url: https://www.se.com/africa/fr/download/document/TME24330
+    - kind: other
+      title: Dimension drawing AR3150B2
+      url: https://download.se.com/files?p_Doc_Ref=AR3150B2_EN
+    - kind: product-page
+      title: AR7580A vertical cable manager
+      url: https://www.se.com/us/en/product/AR7580A/
+    - {kind: product-page, title: AR7581A hinged cover, url: 'https://www.se.com/us/en/product/AR7581A/'}
+  sources:
+    - https://www.se.com/ie/en/product/AR3150B2/
+    - https://www.se.com/africa/fr/download/document/TME24330
+    - https://download.se.com/files?p_Doc_Ref=AR3150B2_EN
+    - https://www.se.com/us/en/product/AR7580A/
+    - https://www.se.com/us/en/product/AR7581A/
+
+name: NETSHELTER-SX-GEN2-750
+frame: cabinet
+model3d:
+  file: assets/APC/NETSHELTER-SX-GEN2-750.kit.glb
+  renders: {iso: assets/APC/NETSHELTER-SX-GEN2-750.iso.webp}
+  far: assets/APC/NETSHELTER-SX-GEN2-750.far.glb
+
+widths_mm: [750]
+depths_mm: [1070]
+colours: {black: '#1b1c1e'}
+pathways:
+  installed: []
+
+comments: 'APC NetShelter SX Gen 2, 750 mm wide, for the 42U (AR3150B2): 750 x 1070 x 1991 mm, lower edge of unit 1 at z 88, front face of the front rails at y 80 as delivered, rails 737 apart. Only for 42U: rail windows, gussets and managers have fixed heights. Front managers path:vertical:left:front and path:vertical:right:front = AR7580A (two halves of 20 fingers per side, pitch 44.45 mm), their covers = the lids AR7581A (two halves per side, hinge on the inner row of fingers). They are modelled on the front rail where it is delivered; there the finger tips and lids stand out through the front door. With the managers the front rail belongs 360 mm behind the front of the rack (277 at least); there they fit behind the closed door and the lids open freely to 90 degrees. Schneider''s sheet 990-3315C gives 273 and 190.5, counted from the rear edge of the front post (read from the figure, the sheet names no datum). Places of the front rail, behind the flat of the door: Schneider prints 51 to 800, but the drawn rail cuts the frame post below about 67 and this model is proven clean from 80; 800 is only possible without the rear rail and with the 0U channel moved; with both rails the front one ends at about 680 (calculated). The windows of the rails are closed by their covers, front and rear, because one set of parts serves all four rails (real rack as delivered: open at the rear). 0U channels: one per side at the rear (x +-357, slot lane at y 940), keyholes as on the 600 wide kit. Estimated: spacers, support plate, straps and clips of the managers, their place across (+-2). No logo, no maker''s text.'

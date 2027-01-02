@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: apc-netshelter
+name: APC NetShelter
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: APC NetShelter SX Gen 2 racks with their parts.
+blender: 5.3
+spec: 1.18
+min_danbyte: 0.24.0
+requires: [generic-connectors, port-parts]
+types:
+  device: [APC/AR8442]
+  rack-kit: [APC/NETSHELTER-SX-GEN2-600, APC/NETSHELTER-SX-GEN2-750]
+  rack-type: [APC/AR3100B2, APC/AR3105B2, APC/AR3107B2, APC/AR3150B2, APC/AR3300B2]

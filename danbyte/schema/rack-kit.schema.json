@@ -84,6 +84,22 @@
         "pattern": "^#[0-9a-fA-F]{6}$"
       }
     },
+    "pathways": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the racks of this kit come with.",
+      "properties": {
+        "installed": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "The vertical cable managers that are in the rack as delivered, by the name of their `path` empty. Empty: they are sold apart.",
+          "items": {
+            "type": "string",
+            "pattern": "^path:vertical:(left|right):(front|rear)$"
+          }
+        }
+      }
+    },
     "comments": {
       "type": "string",
       "description": "What the kit's model shows and where its sizes come from."

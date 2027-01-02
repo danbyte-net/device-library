@@ -1,0 +1,11 @@
+---
+manufacturer: APC
+model: AR8442
+slug: apc-ar8442
+part_number: AR8442
+u_height: 0
+is_full_depth: false
+is_powered: false
+comments: 'One of the two vertical cable organizers of the set AR8442: 55 x 766 x 85 mm, eight rings, the lowest ring reaches 4.5 mm below the strip, hangs without tools in the slots of a NetShelter 0U channel. A 0U device because only these sit in a channel today; origin = middle of the back plane at the lower end. Button heights from there: 71.85 and 694.15 mm (two rows of slots, 14U, apart: an estimate from the photos). Lower end for row n (0 to 3): 83.65 + 311.15 n mm above the lower edge of unit 1. Weight of the set of two: 1.82 kg.'
+weight: 0.91
+weight_unit: kg

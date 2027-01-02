@@ -25,6 +25,11 @@
       "maxLength": 100,
       "description": "NetBox: the model name."
     },
+    "part_number": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "The maker's order number."
+    },
     "slug": {
       "type": "string",
       "pattern": "^[-a-z0-9_]+$",
