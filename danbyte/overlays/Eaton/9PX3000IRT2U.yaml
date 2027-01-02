@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Eaton/9PX3000iRT2U.yaml
+meta:
+  category: ups
+  roles: [power]
+  family: Eaton 9PX
+  summary: 2U online UPS, 3000 VA / 3000 W at 230 V, with two C19 and eight C13 outlets in three groups, LCD and one slot for a network card.
+  links:
+    - kind: product-page
+      title: 9PX3000IRT2U
+      url: https://www.eaton.com/fr/fr-fr/skuPage.9PX3000IRT2U.html
+    - kind: product-page
+      title: 9PX3000GRT (the same case, US edition)
+      url: https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html
+    - kind: install-guide
+      title: Eaton 9PX 1-3 kVA manual
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-9px-ups/user-guides/eaton-9px-1-3kva-ups-manual.pdf
+    - kind: other
+      title: Outline drawing B9103-737840 (9PX3000GRT / 9PX3000iRT2U)
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-9px-ups/drawings/eaton-9px-ups-9px3000grt-technical-drawing.pdf
+    - kind: other
+      title: Battery runtimes 9PX3000IRT2U
+      url: https://eg.eaton.com/ups-battery-runtime/fr-fr/9PX3000IRT2U
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.9PX3000IRT2U.html
+    - https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-9px-ups/user-guides/eaton-9px-1-3kva-ups-manual.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-9px-ups/drawings/eaton-9px-ups-9px3000grt-technical-drawing.pdf
+    - https://eg.eaton.com/ups-battery-runtime/fr-fr/9PX3000IRT2U
+
+# weight of the unit from Eaton's product page
+weight: 28
+weight_unit: kg
+comments: 'Eaton 9PX 3000i RT2U: online UPS, 3000 VA / 3000 W, 230 V, rack or tower, 440 x 86.5 x 605 mm. Input C20 16 A; 2 x C19 (16 A) and 8 x C13 (10 A) in three groups: the upper row is the primary group (always on, not printed on the unit), the lower row holds the switchable groups 1 and 2. Battery connector 72 V DC 40 A for up to 4 battery packs 9PXEBM72RT2U / RT3U. Sold with a cover on the card slot; it takes one network or relay card. Rack ears and rail kit are in the box. [Manual](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-9px-ups/user-guides/eaton-9px-1-3kva-ups-manual.pdf)'
+
+# 605 mm by Eaton's data, the rest is the plug-in terminal blocks at the rear
+depth_mm: 614.1
+
+# ups (spec 1.19, section 16): Eaton's product page and runtime chart, all numbers with their sources in ups-data.md; strings: 1 = the unit alone, 2 to 5 = with 1 to 4 battery packs. wh = 6 blocks x 12 V x 9 Ah, the three numbers as Eaton prints them; the design life is not published
+ups:
+  kind: ups
+  kw: 3
+  kva: 3
+  phases_in: 1
+  phases_out: 1
+  voltage_in: 230 V
+  voltage_out: 230 V
+  efficiency_pct: 94
+  battery: {wh: 648, chemistry: vrla}
+  runtime:
+    - strings: 1
+      points:
+        - [0.15, 115]
+        - [0.3, 60]
+        - [0.6, 30]
+        - [0.9, 20]
+        - [1.2, 13]
+        - [1.5, 10]
+        - [1.8, 7]
+        - [2.1, 6]
+        - [2.4, 5]
+        - [2.7, 4]
+        - [3, 3]
+    - strings: 2
+      points:
+        - [0.15, 428]
+        - [0.3, 221]
+        - [0.6, 112]
+        - [0.9, 73]
+        - [1.2, 52]
+        - [1.5, 40]
+        - [1.8, 33]
+        - [2.1, 27]
+        - [2.4, 23]
+        - [2.7, 20]
+        - [3, 17]
+    - strings: 3
+      points:
+        - [0.15, 789]
+        - [0.3, 408]
+        - [0.6, 207]
+        - [0.9, 134]
+        - [1.2, 96]
+        - [1.5, 74]
+        - [1.8, 60]
+        - [2.1, 51]
+        - [2.4, 43]
+        - [2.7, 37]
+        - [3, 33]
+    - strings: 4
+      points:
+        - [0.15, 1181]
+        - [0.3, 610]
+        - [0.6, 310]
+        - [0.9, 200]
+        - [1.2, 144]
+        - [1.5, 111]
+        - [1.8, 90]
+        - [2.1, 76]
+        - [2.4, 64]
+        - [2.7, 55]
+        - [3, 49]
+    - strings: 5
+      points:
+        - [0.15, 1595]
+        - [0.3, 824]
+        - [0.6, 419]
+        - [0.9, 270]
+        - [1.2, 194]
+        - [1.5, 150]
+        - [1.8, 122]
+        - [2.1, 102]
+        - [2.4, 86]
+        - [2.7, 74]
+        - [3, 66]
+
+power-ports:
+  add:
+    - name: Battery connector
+      type: dc-terminal
+      label: 72V DC 40A
+      why: upstream has this as an interface of type other; it carries the DC power of the battery packs (72 V, 40 A), and Danbyte counts packs along cables between dc-terminal ports
+
+interfaces:
+  remove:
+    - name: Battery connector
+      why: "The connector carries the 72 V DC power of the battery packs, so it is a power port and not an interface (Eaton 9PX 1-3 kVA manual); it is listed under power-ports"
+
+aux-ports:
+  add:
+    - {name: Relay out, type: other, why: 'the two plug-in terminal blocks, named as printed'}
+    - {name: RPO / ROO, type: other, why: 'the two plug-in terminal blocks, named as printed'}
+
+module-bays:
+  Environmental Sensor 1:
+    internal: true
+    why: 'a sensor is wired to the network card, the unit itself has no opening for it: no bay: anchor'
+  Environmental Sensor 2:
+    internal: true
+    why: 'a sensor is wired to the network card, the unit itself has no opening for it: no bay: anchor'
+  Environmental Sensor 3:
+    internal: true
+    why: 'a sensor is wired to the network card, the unit itself has no opening for it: no bay: anchor'
+
+# model3d
+model3d:
+  file: assets/Eaton/9PX3000IRT2U.glb
+  far: assets/Eaton/9PX3000IRT2U.far.glb
+  empty: filler
+  renders:
+    front: assets/Eaton/9PX3000IRT2U.front.webp
+    rear: assets/Eaton/9PX3000IRT2U.rear.webp
+    iso: assets/Eaton/9PX3000IRT2U.iso.webp
+    model_sha256: 599fdb6e677ed14d4dbd97a95225e9c4311af6088a1c9fce5752169784dc8747
+  leds:
+    ONLINE:
+      source: device.status
+      only: [green]
+    BATTERY: {source: none}
+    BYPASS: {source: none}
+    FAULT:
+      source: device.status
+      only: [red]
+  views:
+    - id: open
+      name: Front open
+      move:
+        - {part: Cover, slide: 160, step: 1, then: hide}
+        - {part: Front Panel, turn: 105, step: 2}
+    - id: battery
+      name: Battery
+      move:
+        - {part: Cover, slide: 160, step: 1, then: hide}
+        - {part: Front Panel, turn: 105, step: 2}
+        - {part: UPS Plugs, slide: 10, step: 3, then: hide}
+        - {part: Battery Cover, hide: true, step: 3}
+        - {part: Battery, slide: 250, step: 4}
+
+# rack_mount: the ears from the box are screwed to the side of the case and stand at the joint of case and bezel (Eaton's 9PX 1-3 kVA manual, page 24); the bezel is 35 mm deep (Eaton's outline drawing B9103-737840: 35.0 + case 570 = 605). On Eaton's rack picture 9PX3K-RACK_C the face stands 42 +-8 mm in front of the posts. So 35, +-5
+rack_mount:
+  ears: true
+  positions: {front: 35}
+  default: front
+  rails: fixed

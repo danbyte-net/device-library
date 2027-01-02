@@ -1,0 +1,51 @@
+---
+manufacturer: Eaton
+model: EATS16N
+slug: eaton-eats16n
+part_number: EATS16N
+u_height: 1
+is_full_depth: false
+airflow: passive
+weight: 3.54
+weight_unit: kg
+comments: 'Eaton ATS 16 Netpack EATS16N: rack transfer switch 16 A, 200-240 V, 438 x 43 x 250 mm. It feeds its outlets from source S1 or S2 and changes over when the active one fails; 3.84 kW at most. 2 x C20 in; 8 x C13 (10 A each, 16 A together) and 1 x C19 (16 A) out, not switched and not numbered on the unit: Output 1 to 8 are counted from the left seen from behind, Output 9 is the C19. Network-MS card (10/100) in the front. Rack ears are in the box. [Manual](https://secomp.de/media/pdf/s19/19323191_en_manu_2024.pdf)'
+console-ports:
+  - name: RS232
+    type: de-9
+    label: RS232 CONTACT
+interfaces:
+  - name: Ethernet
+    type: 100base-tx
+    label: ETHERNET
+    mgmt_only: true
+  - name: Sensor
+    type: other
+    label: Settings/Sensor
+power-ports:
+  - name: Source A
+    type: iec-60320-c20
+    label: Input S1 16A
+    maximum_draw: 3840
+  - name: Source B
+    type: iec-60320-c20
+    label: Input S2 16A
+    maximum_draw: 3840
+power-outlets:
+  - name: Output 1
+    type: iec-60320-c13
+  - name: Output 2
+    type: iec-60320-c13
+  - name: Output 3
+    type: iec-60320-c13
+  - name: Output 4
+    type: iec-60320-c13
+  - name: Output 5
+    type: iec-60320-c13
+  - name: Output 6
+    type: iec-60320-c13
+  - name: Output 7
+    type: iec-60320-c13
+  - name: Output 8
+    type: iec-60320-c13
+  - name: Output 9
+    type: iec-60320-c19

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/EATS16N.yaml
+meta:
+  category: pdu
+  roles: [power]
+  family: Eaton ATS
+  summary: '1U transfer switch 16 A, 200-240 V: two C20 inputs, eight C13 and one C19 outlet, LCD and network card.'
+  links:
+    - {kind: product-page, title: EATS16N, url: 'https://www.eaton.com/fr/fr-fr/skuPage.EATS16N.html'}
+    - kind: install-guide
+      title: Eaton ATS 16 and ATS 16 Netpack manual
+      url: https://secomp.de/media/pdf/s19/19323191_en_manu_2024.pdf
+    - kind: other
+      title: CE declaration Eaton ATS
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-ats-pdu/CE_Eaton-ATS_2019-07.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.EATS16N.html
+    - https://secomp.de/media/pdf/s19/19323191_en_manu_2024.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-ats-pdu/CE_Eaton-ATS_2019-07.pdf
+
+depth_mm: 257.1
+model3d:
+  file: assets/Eaton/EATS16N.glb
+  far: assets/Eaton/EATS16N.far.glb
+  renders:
+    front: assets/Eaton/EATS16N.front.webp
+    rear: assets/Eaton/EATS16N.rear.webp
+    iso: assets/Eaton/EATS16N.iso.webp
+    model_sha256: 84c66ff2ccb7565dedce6676cbcbc227c86849e690f8afc5a913fa86d6d65049
+  leds:
+    port:*: {source: interface.oper_status}
+    100M: {source: none}
+    UPS Data: {source: none}
+    RS232: {source: none}
+
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: fixed

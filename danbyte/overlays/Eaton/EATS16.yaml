@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Eaton/eats16.yaml
+meta:
+  category: pdu
+  roles: [power]
+  family: Eaton ATS
+  summary: '1U transfer switch 16 A, 200-240 V: two C20 inputs, eight C13 and one C19 outlet, LCD, no network card.'
+  links:
+    - {kind: product-page, title: EATS16, url: 'https://www.eaton.com/fr/fr-fr/skuPage.EATS16.html'}
+    - kind: install-guide
+      title: Eaton ATS 16 and ATS 16 Netpack manual
+      url: https://secomp.de/media/pdf/s19/19323191_en_manu_2024.pdf
+    - kind: other
+      title: CE declaration Eaton ATS
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-ats-pdu/CE_Eaton-ATS_2019-07.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.EATS16.html
+    - https://secomp.de/media/pdf/s19/19323191_en_manu_2024.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-ats-pdu/CE_Eaton-ATS_2019-07.pdf
+
+drop:
+  - key: description
+    why: "Marketing text; the comments say what the unit is"
+
+part_number: EATS16
+
+# upstream says 3.5 kg, Eaton's product page 3.32
+weight: 3.32
+comments: 'Eaton ATS 16 EATS16: rack transfer switch 16 A, 200-240 V, 438 x 43 x 250 mm. It feeds its outlets from source S1 or S2 and changes over when the active one fails; 3.84 kW at most. 2 x C20 in; 8 x C13 (10 A each, 16 A together) and 1 x C19 (16 A) out, not switched and not numbered on the unit: Output 1 to 8 are counted from the left seen from behind, Output 9 is the C19. It has no network card and no slot for one; RS232 / CONTACT is its only interface. Rack ears are in the box. [Manual](https://secomp.de/media/pdf/s19/19323191_en_manu_2024.pdf)'
+depth_mm: 257.1
+console-server-ports:
+  remove:
+    - {name: Sensor, why: "The EATS16 has no network card and no slot for one (Eaton's product page and manual); this port belongs to the EATS16N"}
+
+interfaces:
+  remove:
+    - name: Ethernet
+      why: "The EATS16 has no network card and no slot for one (Eaton's product page and manual); this port belongs to the EATS16N"
+
+console-ports:
+  RS232: {label: RS232 CONTACT}
+
+power-ports:
+  Source A: {label: Input S1 16A, maximum_draw: 3840}
+  Source B: {label: Input S2 16A, maximum_draw: 3840}
+
+power-outlets:
+  Output 1: {label: ''}
+  Output 2: {label: ''}
+  Output 3: {label: ''}
+  Output 4: {label: ''}
+  Output 5: {label: ''}
+  Output 6: {label: ''}
+  Output 7: {label: ''}
+  Output 8: {label: ''}
+  Output 9: {label: ''}
+
+model3d:
+  file: assets/Eaton/EATS16.glb
+  far: assets/Eaton/EATS16.far.glb
+  renders:
+    front: assets/Eaton/EATS16.front.webp
+    rear: assets/Eaton/EATS16.rear.webp
+    iso: assets/Eaton/EATS16.iso.webp
+    model_sha256: 1e8d21e6c81942d0fdf3a60c1fb89bbba585fd82f6c2a61d3e671b869f53a02c
+
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: fixed

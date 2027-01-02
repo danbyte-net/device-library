@@ -1,0 +1,21 @@
+---
+manufacturer: Eaton
+model: NETWORK-M3
+part_number: NETWORK-M3
+weight: 62
+weight_unit: g
+comments: 'Eaton Gigabit Network Card NETWORK-M3 for the card slot of Eaton UPSs (9PX, 5PX Gen2 and others): network port 10/100/1000, USB-A AUX for Eaton accessories such as the environmental probe EMPDT1H1C2, micro-USB SETTINGS as service port. Powered by the UPS, can be changed while the UPS runs; held by the two screws of the slot cover. [User guide](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-management-software-connectivity/eaton-gigabit-network-card/network-m3/resources/eaton-network-m3-user-guide.pdf)'
+interfaces:
+  - name: mgmt
+    type: 1000base-t
+    label: 100/1Gb
+    mgmt_only: true
+  - name: Sensors
+    type: other
+    label: AUX
+    description: USB-A for Eaton accessories
+  - name: RNDIS
+    type: other
+    label: SETTINGS
+    description: micro-USB service port
+    mgmt_only: true

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../schema/module-overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/module-types/Eaton/NETWORK-M3.yaml
+meta:
+  category: module
+  module_kind: network-module
+  roles: [power]
+  family: Eaton 9PX
+  summary: Gigabit network card for the card slot of Eaton 9PX and 5PX Gen2 UPSs.
+  links:
+    - kind: product-page
+      title: NETWORK-M3
+      url: https://www.eaton.com/fr/fr-fr/skuPage.NETWORK-M3.html
+    - kind: other
+      title: Gigabit Network Card NETWORK-M3, user guide
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-management-software-connectivity/eaton-gigabit-network-card/network-m3/resources/eaton-network-m3-user-guide.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.NETWORK-M3.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-management-software-connectivity/eaton-gigabit-network-card/network-m3/resources/eaton-network-m3-user-guide.pdf
+
+# model3d; the two screws are the ones of the slot cover, shown because a card in a bay is screwed down
+model3d:
+  file: assets/Eaton/NETWORK-M3.glb
+  far: assets/Eaton/NETWORK-M3.far.glb
+  renders:
+    front: assets/Eaton/NETWORK-M3.front.webp
+    rear: assets/Eaton/NETWORK-M3.rear.webp
+    iso: assets/Eaton/NETWORK-M3.iso.webp
+    model_sha256: eabe0eacd3dd899336501b50786f4905a83f131bfb1218acdbf119733b9e50f8
+  leds:
+    port:*: {source: interface.oper_status}
+    SPEED: {source: none}
+    'ON':
+      source: module.status
+      only: [green]
+    WARNING:
+      source: module.status
+      only: [red]

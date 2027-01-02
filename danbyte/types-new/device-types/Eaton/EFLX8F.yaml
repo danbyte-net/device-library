@@ -1,0 +1,43 @@
+---
+manufacturer: Eaton
+model: FLEXPDU 8 FR
+slug: eaton-eflx8f
+part_number: EFLX8F
+u_height: 1
+is_full_depth: false
+airflow: passive
+weight: 1.6
+weight_unit: kg
+comments: 'Eaton FlexPDU 8 FR, EFLX8F (EAN 3553340684241): power strip 16 A, 200-240 V, 50/60 Hz, 3.84 kW at most. 8 x French CEE 7/5 (type E, 10-16 A, with shutters; P1 to P8 from the left) and 1 x C19 (16 A). C20 inlet on the same side as the outlets, with a wire bow that holds its cord. No breaker, no lamps, no switch. Rack brackets and input cords are in the box; it can also stand upright in a rack, hang on a wall or sit at the back of an Eaton UPS. [Manual](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/Eaton%20Flex%20PDU%20-%20Installation%20and%20User%20Manual.pdf)'
+power-ports:
+  - name: Power In
+    type: iec-60320-c20
+    maximum_draw: 3840
+power-outlets:
+  - name: P1
+    type: ita-e
+    power_port: Power In
+  - name: P2
+    type: ita-e
+    power_port: Power In
+  - name: P3
+    type: ita-e
+    power_port: Power In
+  - name: P4
+    type: ita-e
+    power_port: Power In
+  - name: P5
+    type: ita-e
+    power_port: Power In
+  - name: P6
+    type: ita-e
+    power_port: Power In
+  - name: P7
+    type: ita-e
+    power_port: Power In
+  - name: P8
+    type: ita-e
+    power_port: Power In
+  - name: Power Out
+    type: iec-60320-c19
+    power_port: Power In

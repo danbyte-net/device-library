@@ -1,0 +1,14 @@
+# split-pack rules for the 3D workflow's working folder of the Eaton pack: the
+# library pack its entries go into. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/eaton-power.yaml --force
+packs:
+  eaton-power:
+    name: Eaton Power
+    description: Eaton UPS units, battery packs, transfer switches and rack power distribution.
+    requires: [generic-connectors, port-parts]
+
+rules:
+  - match: "device/Eaton/*"
+    pack: eaton-power
+  - match: "module/Eaton/*"
+    pack: eaton-power
