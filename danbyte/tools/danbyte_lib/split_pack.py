@@ -649,11 +649,12 @@ def split_pack(repo: Repo, folder: Path, *, rules_path: Path | None = None,
         up_rel = f"rack-types/{vendor}/{src.name}"
         if (repo.root / up_rel).is_file():
             up = m.load_file(repo.root / up_rel)
-            body = {k: v for k, v in doc.items() if up.get(k) != v}
+            body = {k: v for k, v in _rewrite_pluggable(doc).items() if up.get(k) != v}
             out = {"format": "danbyte-library/v1", "upstream": up_rel,
                    "meta": {"category": "rack", **meta}, **body}
         else:
-            out = {"format": "danbyte-library/v1", "meta": {"category": "rack", **meta}, **doc}
+            out = {"format": "danbyte-library/v1", "meta": {"category": "rack", **meta},
+                   **_rewrite_pluggable(doc)}
         emit(dan / "racks" / "types" / vendor / f"{stem}.yaml", out, "rack-type.schema.json")
         # pack.yaml may name it by model or by file name.
         found["rack-type"][str(doc.get("model") or stem)] = f"{vendor}/{stem}"

@@ -81,7 +81,7 @@ def row_of(repo: Repo, e: Entry, packs: dict[str, list[dict]], today: dt.date) -
     slug = str(record.get("slug") or "") or slugify(f"{vendor}-{part or e.name}")
     category = meta.get("category") or KIND_CATEGORY.get(e.kind) or "other"
     block = record.get("model3d") if isinstance(record.get("model3d"), dict) else {}
-    renders = block.get("renders") if isinstance(block.get("renders"), dict) else {}
+    renders = m.renders_of(record)
     life = dict(meta.get("lifecycle") or {})
     life["state"] = lifecycle_state(life, today)
     weight = None

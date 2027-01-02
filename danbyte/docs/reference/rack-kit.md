@@ -34,6 +34,7 @@ The kit model (every part as a named object; ≤ 20,000 unique triangles) and it
 |---|---|---|---|
 | `file` | [glbPath](common.md#glbpath) | yes | A binary glTF 2.0 file (`.glb`) under `danbyte/`, normally `assets/<Vendor>/<PART>.glb`. Stored with Git LFS. |
 | `far` | [glbPath](common.md#glbpath) |  | A binary glTF 2.0 file (`.glb`) under `danbyte/`, normally `assets/<Vendor>/<PART>.glb`. Stored with Git LFS. |
+| `renders` | [rackRenders](common.md#rackrenders) |  | The picture of a rack type or rack kit in the catalog. |
 
 Example:
 
