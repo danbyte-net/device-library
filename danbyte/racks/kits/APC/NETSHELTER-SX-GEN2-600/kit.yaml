@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../../schema/rack-kit.schema.json
+format: danbyte-library/v1
+meta:
+  category: rack-kit
+  family: APC NetShelter SX Gen 2
+  summary: Parts kit for the 600 mm wide NetShelter SX Gen 2 cabinets of 42, 45 and 48 units.
+  links:
+    - kind: product-page
+      title: APC NetShelter SX Gen 2 AR3100B2
+      url: https://www.se.com/ie/en/product/AR3100B2/
+    - kind: install-guide
+      title: NetShelter SX second generation, installation manual TME24330
+      url: https://www.se.com/africa/fr/download/document/TME24330
+    - kind: other
+      title: Dimension drawing AR3100B2
+      url: https://download.se.com/files?p_Doc_Ref=AR3100B2_EN
+  sources:
+    - https://www.se.com/ie/en/product/AR3100B2/
+    - https://www.se.com/africa/fr/download/document/TME24330
+    - https://download.se.com/files?p_Doc_Ref=AR3100B2_EN
+
+name: NETSHELTER-SX-GEN2-600
+frame: cabinet
+model3d:
+  file: assets/APC/NETSHELTER-SX-GEN2-600.kit.glb
+  renders: {iso: assets/APC/NETSHELTER-SX-GEN2-600.iso.webp}
+  far: assets/APC/NETSHELTER-SX-GEN2-600.far.glb
+
+widths_mm: [600]
+depths_mm: [1070, 1200]
+colours: {black: '#1b1c1e'}
+comments: 'APC NetShelter SX Gen 2, 600 mm wide. Drawn for the 42U (AR3100B2): 600 x 1070 x 1991 mm, lower edge of unit 1 at z 88, front face of the front rails at y 80, rails 737 apart. Cutaway shows the open frame: the side braces, toothed strips, 0U channels, hooks and ground points belong to beam:depth, the seals to the posts, latches to side:panel, hinges, handle and ground wires to the doors. 0U channels: one per side at the rear (x +-282, slot lane at y 940), six rows of keyholes 311.15 mm (7U) apart, first head 170.5 mm above the lower edge of unit 1; they keep their true size and height at 42, 45 and 48U, a plain piece at the top takes up the difference, as Schneider gives six rows for all three heights. danbyte_pitch_mm and danbyte_first_mm on the channel empties state this. At 1200 deep the real rack has four channels and seven cable entries in the roof, the kit draws two and five. Estimated: bent shapes inside the door frames, castor details, thickness of the side panels, height of the unit numbers. No logo, no maker''s text.'

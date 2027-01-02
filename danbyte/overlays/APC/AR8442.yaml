@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/APC/AR8442.yaml
+meta:
+  category: other
+  roles: [rack, cable-management, 0u]
+  family: APC NetShelter SX Gen 2
+  summary: Vertical 0U cable organizer, 766 mm, with eight rings, for the slots of a NetShelter 0U channel.
+  links:
+    - kind: datasheet
+      title: AR8442 vertical cable organizer, data sheet
+      url: https://download.se.com/files?p_Doc_Ref=SPD_ASTE-6Z6JZL_EN
+  sources: ['https://download.se.com/files?p_Doc_Ref=SPD_ASTE-6Z6JZL_EN']
+
+width_mm: 55
+
+# 766 strip (data sheet) + 4.5 for the lowest ring, which reaches below it
+height_mm: 770.5
+depth_mm: 85
+model3d:
+  file: assets/APC/AR8442.glb
+  far: assets/APC/AR8442.far.glb
+  renders:
+    iso: assets/APC/AR8442.iso.webp
+    model_sha256: b77b1522fbb1657cf373d77a0e3ea5efd12525e53d5f2b4e1d0d531828ccc400
+
+# height at which the strip hangs in the lowest row of slots of the NetShelter SX Gen 2: 83.65 mm above the lower edge of unit 1, as a whole number; each row further up is 311.15 mm more (see comments)
+rack_mount: {side_offset_mm: 84}

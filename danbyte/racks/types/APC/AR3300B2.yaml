@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../schema/rack-type.schema.json
+format: danbyte-library/v1
+meta:
+  category: rack
+  family: APC NetShelter SX Gen 2
+  summary: 42U 19-inch server cabinet, 600 mm wide, 1200 mm deep, with perforated doors and split side panels.
+  links:
+    - kind: product-page
+      title: APC NetShelter SX Gen 2 AR3300B2
+      url: https://www.se.com/ie/en/product/AR3300B2/
+    - kind: install-guide
+      title: NetShelter SX second generation, installation manual TME24330
+      url: https://www.se.com/africa/fr/download/document/TME24330
+    - kind: other
+      title: Dimension drawing AR3300B2
+      url: https://download.se.com/files?p_Doc_Ref=AR3300B2_EN
+  sources:
+    - https://www.se.com/ie/en/product/AR3300B2/
+    - https://www.se.com/africa/fr/download/document/TME24330
+    - https://download.se.com/files?p_Doc_Ref=AR3300B2_EN
+
+manufacturer: APC
+model: NetShelter SX Gen 2 42U 600x1200 (AR3300B2)
+part_number: AR3300B2
+u_height: 42
+width: 19
+outer_width_mm: 600
+outer_depth_mm: 1200
+rail_depth_mm: 737
+rail_limits: {depth_min: 190.5, depth_max: 1048}
+weight: 131.04
+weight_unit: kg
+max_weight: 1814
+look:
+  kit: NETSHELTER-SX-GEN2-600
+  front_door: perforated
+  rear_door: split-perforated
+  hinge: left
+  side_panels: true
+  top: vented
+  base: casters
+  colour: black
+
+comments: 'Outside 1991 x 600 x 1200 mm (height x width x depth over the door plates; the curved front door stands 14 mm further out). Net weight of the data sheet; the dimension drawing says 143.5 kg. Load 1020.6 kg rolling, 1814.4 kg static. RAL 9005, IP20. Rails as delivered, 737 mm apart. Clear space wanted: 550 mm above, 914 mm in front and behind. The real rack has four 0U channels and seven cable entries in the roof; the model shows two and five.'
+renders: {iso: assets/APC/AR3300B2.iso.webp}

@@ -8,7 +8,8 @@ Rules kept from ``check_glb.py``:
   every primitive carrying ``TEXCOORD_1`` (spec §6b);
 - metallic factors are 0 (paint) or 1 (bare metal), never 0.2-0.8, except
   the ``LED`` material (§6a);
-- no blank textures: base colour, roughness and normal maps must vary (sd ≥ 2),
+- no blank textures: base colour (with its alpha on a cut-out), roughness and
+  normal maps must vary (sd ≥ 2),
   checked only when Pillow is installed (§6a);
 - a far LOD has at most its LED, cover and empty meshes + 10 draw calls (§5).
 
@@ -110,12 +111,12 @@ def load(path: Path) -> tuple[dict, bytes, int]:
     return j, b, 20 + n + 8
 
 
-def _image(j, b, start, ref):
+def _image(j, b, start, ref, mode="RGB"):
     tex = j["textures"][ref["index"]]
     src = tex.get("source", tex.get("extensions", {}).get("EXT_texture_webp", {}).get("source"))
     bv = j["bufferViews"][j["images"][src]["bufferView"]]
     off = start + bv.get("byteOffset", 0)
-    return Image.open(io.BytesIO(b[off:off + bv["byteLength"]])).convert("RGB")
+    return Image.open(io.BytesIO(b[off:off + bv["byteLength"]])).convert(mode)
 
 
 def check(path: Path, budget: str | None = None, *, far: bool | None = None,
@@ -201,8 +202,10 @@ def check(path: Path, budget: str | None = None, *, far: bool | None = None,
                          ("normal", m.get("normalTexture"))):
             if not ref:
                 continue
+            # A cut-out carries its detail in the alpha, over one plain color.
+            cut = key == "base colour" and m.get("alphaMode", "OPAQUE") != "OPAQUE"
             try:
-                st = ImageStat.Stat(_image(j, b, start, ref))
+                st = ImageStat.Stat(_image(j, b, start, ref, "RGBA" if cut else "RGB"))
             except Exception as exc:  # broken image data
                 probs.append(f"{m.get('name')}: {key} texture can't be read ({exc})")
                 continue

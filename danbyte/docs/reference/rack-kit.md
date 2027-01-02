@@ -23,6 +23,7 @@ Files: `danbyte/racks/kits/<Vendor>/<NAME>/kit.yaml`. Start each with the editor
 | `widths_mm` | list of integer (100–3000) |  | Outer widths the kit is meant for, mm. |
 | `depths_mm` | list of integer (100–3000) |  | Outer depths the kit is meant for, mm. |
 | `colours` | map of name → string (pattern) |  | Colour name → hex: base colours Danbyte may recolour the `FRAME` material to. |
+| `pathways` | mapping |  | What the racks of this kit come with. |
 | `comments` | string |  | What the kit's model shows and where its sizes come from. |
 | `meta` | [meta](meta.md) |  | Catalog facts (see meta); category `rack-kit`. |
 
@@ -35,6 +36,14 @@ The kit model (every part as a named object; ≤ 20,000 unique triangles) and it
 | `file` | [glbPath](common.md#glbpath) | yes | A binary glTF 2.0 file (`.glb`) under `danbyte/`, normally `assets/<Vendor>/<PART>.glb`. Stored with Git LFS. |
 | `far` | [glbPath](common.md#glbpath) |  | A binary glTF 2.0 file (`.glb`) under `danbyte/`, normally `assets/<Vendor>/<PART>.glb`. Stored with Git LFS. |
 | `renders` | [rackRenders](common.md#rackrenders) |  | The picture of a rack type or rack kit in the catalog. |
+
+### pathways
+
+What the racks of this kit come with.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `installed` | list of string (pattern) |  | The vertical cable managers that are in the rack as delivered, by the name of their `path` empty. Empty: they are sold apart. |
 
 Example:
 

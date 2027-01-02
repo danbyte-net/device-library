@@ -20,6 +20,7 @@ Files: `danbyte/racks/types/<Vendor>/<model>.yaml`. Start each with the editor l
 | `upstream` | string (pattern) |  | The NetBox rack-type YAML this overlays, relative to the repository root. Leave it out for a complete Danbyte rack type. |
 | `manufacturer` | string |  | NetBox: the manufacturer (complete rack types). |
 | `model` | string |  | NetBox: the model name. |
+| `part_number` | string |  | The maker's order number. |
 | `slug` | string (pattern) |  | NetBox: URL slug. |
 | `description` | string |  | NetBox: short description. |
 | `form_factor` | one of `wall-cabinet`, `4-post-frame`, `2-post-frame`, `4-post-cabinet`, `wall-frame`, `wall-frame-vertical`, `wall-cabinet-vertical` |  | NetBox: frame form factor; Danbyte derives the frame from it when `look.frame` is not given. |

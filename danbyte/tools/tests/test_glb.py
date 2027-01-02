@@ -1,6 +1,8 @@
 import copy
+import io
 
 from danbyte_lib import glb
+from PIL import Image
 
 from helpers import glb_bytes, good_glb
 
@@ -73,3 +75,26 @@ def test_budgets(tmp_path):
     assert r.problems == []
     r = _check(tmp_path, good_glb(triangles=10), budget="transceiver")
     assert r.warnings == []
+
+
+def test_a_cut_outs_detail_may_be_in_its_alpha(tmp_path):
+    def blank(alpha_mode, alpha):
+        img = Image.new("RGBA", (8, 8), (255, 255, 255, 255))
+        if alpha:
+            img.paste((255, 255, 255, 0), (0, 0, 4, 8))
+        buf = io.BytesIO()
+        img.save(buf, "PNG")
+        doc = good_glb()
+        doc["images"] = [{"bufferView": len(doc.get("bufferViews", [])), "mimeType": "image/png"}]
+        doc["bufferViews"] = [*doc.get("bufferViews", []), {"buffer": 0, "byteLength": buf.tell()}]
+        doc["textures"] = [{"source": 0}]
+        doc["buffers"] = [{"byteLength": buf.tell()}]
+        doc["materials"][0].setdefault("pbrMetallicRoughness", {})["baseColorTexture"] = {"index": 0}
+        doc["materials"][0]["alphaMode"] = alpha_mode
+        p = tmp_path / "x.glb"
+        p.write_bytes(glb_bytes(doc, buf.getvalue()))
+        return any("blank" in x for x in glb.check(p).problems)
+
+    assert not blank("MASK", True)
+    assert blank("MASK", False)
+    assert blank("OPAQUE", True)

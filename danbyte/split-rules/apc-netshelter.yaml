@@ -1,0 +1,12 @@
+# split-pack rules for the 3D workflow's working folder of the APC NetShelter
+# pack: the library pack its entries go into. Meta comes from the pack's own files.
+#   danbyte-lib split-pack <folder> --rules danbyte/split-rules/apc-netshelter.yaml --force
+packs:
+  apc-netshelter:
+    name: APC NetShelter
+    description: APC NetShelter SX Gen 2 racks with their parts.
+    requires: [generic-connectors, port-parts]
+
+rules:
+  - match: "*/APC/*"
+    pack: apc-netshelter

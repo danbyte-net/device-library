@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../schema/rack-type.schema.json
+format: danbyte-library/v1
+meta:
+  category: rack
+  family: APC NetShelter SX Gen 2
+  summary: 42U 19-inch cabinet, 750 mm wide, 1070 mm deep, with perforated doors, split side panels and room for cables beside the rails.
+  links:
+    - kind: product-page
+      title: APC NetShelter SX Gen 2 AR3150B2
+      url: https://www.se.com/ie/en/product/AR3150B2/
+    - kind: install-guide
+      title: NetShelter SX second generation, installation manual TME24330
+      url: https://www.se.com/africa/fr/download/document/TME24330
+    - kind: other
+      title: Dimension drawing AR3150B2
+      url: https://download.se.com/files?p_Doc_Ref=AR3150B2_EN
+  sources:
+    - https://www.se.com/ie/en/product/AR3150B2/
+    - https://www.se.com/africa/fr/download/document/TME24330
+    - https://download.se.com/files?p_Doc_Ref=AR3150B2_EN
+
+manufacturer: APC
+model: NetShelter SX Gen 2 42U 750x1070 (AR3150B2)
+part_number: AR3150B2
+u_height: 42
+width: 19
+outer_width_mm: 750
+outer_depth_mm: 1070
+rail_depth_mm: 737
+rail_front_mm: 80
+rail_limits: {front_min: 51, front_max: 800, depth_min: 286, depth_max: 915}
+weight: 152.13
+weight_unit: kg
+max_weight: 1814
+look:
+  kit: NETSHELTER-SX-GEN2-750
+  front_door: perforated
+  rear_door: split-perforated
+  hinge: left
+  side_panels: true
+  top: vented
+  base: casters
+  colour: black
+
+comments: 'Outside 1991 x 750 x 1070 mm (height x width x depth over the door plates; the curved front door stands 14 mm further out). Net weight of the data sheet; the dimension drawing says 156.6 kg. Load 1020.6 kg rolling, 1814.4 kg static. RAL 9005, IP20. Rails as delivered: front 80 mm behind the front, 737 mm apart. The front rails can stand 80 to about 680 mm behind the front with both pairs of rails in place (printed: 51 to 800; the far end only without the rear rails and with the 0U channels moved), the rails 286 to 915 mm apart. Vertical cable managers AR7580A and lids AR7581A are sold apart and want the front rails 360 mm behind the front of the rack, 277 at least (read from the figure of sheet 990-3315C, which names no datum); with the rear rails as delivered that leaves 457 mm between the rails.'
+renders: {iso: assets/APC/AR3150B2.iso.webp}
