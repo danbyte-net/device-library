@@ -1,0 +1,58 @@
+---
+manufacturer: Eaton
+model: 5PX1500IRT2UG2
+slug: eaton-5px1500irt2ug2
+part_number: 5PX1500IRT2UG2
+u_height: 2
+is_full_depth: false
+airflow: front-to-rear
+weight: 22.4
+weight_unit: kg
+comments: 'Eaton 5PX Gen2 1500i RT2U: line-interactive UPS, 1500 VA / 1500 W, 230 V, rack or tower, 438 x 85.5 x 448 mm. Input C14 10 A; 8 x C13 (10 A) in three groups: the upper row is the primary group, the lower row holds the switchable groups 1 and 2. Battery connector 48 V DC 50 A for up to 4 battery packs 5PXEBM48RT2UG2. Sold with a cover on the card slot (with a network card it is 5PX1500IRTNG2). Rack ears and rail kit are in the box. [User guide](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/eaton-5px-g2-ups-emea/eaton-5px-g2-ups-emea-resources/eaton-5pxgen2-advanceduserguide-guide-en-gb.pdf)'
+console-ports:
+  - name: Serial
+    type: de-9
+    label: RS232
+  - name: USB Console
+    type: usb-b
+    label: USB
+power-ports:
+  - name: Mains Utility
+    type: iec-60320-c14
+    maximum_draw: 1500
+    label: AC Input
+  - name: Battery connector
+    type: dc-terminal
+    label: 48V DC 50A
+power-outlets:
+  - name: Group 1 - Output 1
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Group 1 - Output 2
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Group 2 - Output 1
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Group 2 - Output 2
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Primary Group - Output 1
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Primary Group - Output 2
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Primary Group - Output 3
+    type: iec-60320-c13
+    power_port: Mains Utility
+  - name: Primary Group - Output 4
+    type: iec-60320-c13
+    power_port: Mains Utility
+interfaces:
+  - name: Battery detection
+    type: other
+    label: Batt detection
+module-bays:
+  - name: Communication card slot
+    position: '1'

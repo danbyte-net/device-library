@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+format: danbyte-library/v1
+upstream: device-types/Eaton/EFLX12I.yaml
+meta:
+  category: pdu
+  roles: [power, 1u]
+  family: Eaton FlexPDU
+  summary: '1U power strip, 16 A, 200-240 V: C20 inlet, 12 C13 outlets in two groups of six behind a 10 A breaker each, one C19 outlet, wire clips that hold the cords.'
+  links:
+    - {kind: product-page, title: EFLX12I, url: 'https://www.eaton.com/gb/en-gb/skuPage.EFLX12I.html'}
+    - kind: install-guide
+      title: Eaton FlexPDU, installation and user manual
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/Eaton%20Flex%20PDU%20-%20Installation%20and%20User%20Manual.pdf
+    - kind: datasheet
+      title: Eaton FlexPDU and HotSwap MBP, data sheet PS155004EN
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdu-hotswapmbp-datasheet-ps155004en-en-gb.pdf
+  sources:
+    - https://www.eaton.com/gb/en-gb/skuPage.EFLX12I.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/Eaton%20Flex%20PDU%20-%20Installation%20and%20User%20Manual.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdu-hotswapmbp-datasheet-ps155004en-en-gb.pdf
+
+comments: 'Eaton FlexPDU 12 IEC, EFLX12I (EAN 3553340684272): power strip 16 A, 200-240 V, 50/60 Hz, 3.84 kW at most. 12 x C13 (10 A) in two groups of six (P1 to P6, P7 to P12), each group behind its own 10 A push-to-reset breaker on the face, and 1 x C19 (16 A) straight from the input. C20 inlet on the same side as the outlets. Two wire clips hold the cords of the C13 outlets, a wire bow the cord in the inlet; they swing aside for plugging. No lamps, no switch. Rack brackets and input cords are in the box; it can also stand upright in a rack, hang on a wall or sit at the back of an Eaton UPS. [Manual](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/Eaton%20Flex%20PDU%20-%20Installation%20and%20User%20Manual.pdf)'
+depth_mm: 89.2
+power-ports:
+  Power In: {maximum_draw: 3840}
+
+model3d:
+  file: assets/Eaton/EFLX12I.glb
+  far: assets/Eaton/EFLX12I.far.glb
+  renders:
+    front: assets/Eaton/EFLX12I.front.webp
+    rear: assets/Eaton/EFLX12I.rear.webp
+    iso: assets/Eaton/EFLX12I.iso.webp
+    model_sha256: 5654eb13ceaa40ebbb002757b0bc92f0bee8a5db53785b8b654274e1015175a4
+
+rack_mount:
+  ears: true
+  positions: {front: 0, rear: 57}
+  default: front
+  rails: none

@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/EVMAFC20A.yaml
+meta:
+  category: pdu
+  roles: [power, 0u]
+  family: Eaton Rack PDU G4
+  summary: Vertical 0U rack PDU, single-phase 16 A, 3.7 kW, managed, with 12 C13 and 12 C39 outlets, a colour LCD and two gigabit network ports.
+  links:
+    - kind: product-page
+      title: EVMAFC20A
+      url: https://www.eaton.com/fr/fr-fr/skuPage.EVMAFC20A.html
+    - kind: install-guide
+      title: Eaton Rack PDU G4, installation and setup guide P-164001156
+      url: https://tripplite.eaton.com/support/owners-manual/942158
+    - kind: other
+      title: Eaton Rack PDU G4, quick guide
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-rackpdug4-emea/eaton-rack-pdu-g4-resources---emea/eaton-rackpdu-g4-quickguide-emea-en-us.pdf
+    - kind: other
+      title: Outline drawing 9001-22334
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-rackpdug4-emea/eaton-rack-pdu-g4-resources---emea/eaton-dpq-rackpdug4-outline-drawing-9001-22334-EVMAFC20A-en-us.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.EVMAFC20A.html
+    - https://tripplite.eaton.com/support/owners-manual/942158
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-rackpdug4-emea/eaton-rack-pdu-g4-resources---emea/eaton-rackpdu-g4-quickguide-emea-en-us.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/eaton-rackpdug4-emea/eaton-rack-pdu-g4-resources---emea/eaton-dpq-rackpdug4-outline-drawing-9001-22334-EVMAFC20A-en-us.pdf
+
+# box of the model: with the mounting buttons (6 behind the back plane), their discs (3.5), the earth screw in front and 60 of the fixed cord above the slanted end; the body alone is 1000 x 52 x 53 mm
+width_mm: 52.7
+height_mm: 1038.7
+depth_mm: 83.9
+aux-ports:
+  add:
+    - name: PDU-1
+      type: other
+      description: RJ45, link to a second strip
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as on the APC strips'
+    - name: SENSOR
+      type: other
+      description: RJ45 for a sensor
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as on the APC strips'
+    - name: USB-1
+      type: other
+      description: USB-C
+      why: 'connectors without a type of their own in NetBox: aux ports of type other, as on the APC strips'
+
+# model3d (0U, spec section 14): origin = middle of the back plane at the lower end, outlets face -Y; the buttons stand 6 behind the back plane, their heights are in the extra property danbyte_buttons_mm of the node Body
+model3d:
+  file: assets/Eaton/EVMAFC20A.glb
+  far: assets/Eaton/EVMAFC20A.far.glb
+  renders:
+    iso: assets/Eaton/EVMAFC20A.iso.webp
+    model_sha256: 0ead6b30da8c7e021bdb1b65a378a08975b6a53f566098a03d938d9b4f82813c
+  leds:
+    OUTLET_A1:
+      source: device.status
+      only: [green]
+    OUTLET_A2:
+      source: device.status
+      only: [green]
+    OUTLET_A3:
+      source: device.status
+      only: [green]
+    OUTLET_A4:
+      source: device.status
+      only: [green]
+    OUTLET_A5:
+      source: device.status
+      only: [green]
+    OUTLET_A6:
+      source: device.status
+      only: [green]
+    OUTLET_A7:
+      source: device.status
+      only: [green]
+    OUTLET_A8:
+      source: device.status
+      only: [green]
+    OUTLET_A9:
+      source: device.status
+      only: [green]
+    OUTLET_A10:
+      source: device.status
+      only: [green]
+    OUTLET_A11:
+      source: device.status
+      only: [green]
+    OUTLET_A12:
+      source: device.status
+      only: [green]
+    OUTLET_A13:
+      source: device.status
+      only: [green]
+    OUTLET_A14:
+      source: device.status
+      only: [green]
+    OUTLET_A15:
+      source: device.status
+      only: [green]
+    OUTLET_A16:
+      source: device.status
+      only: [green]
+    OUTLET_A17:
+      source: device.status
+      only: [green]
+    OUTLET_A18:
+      source: device.status
+      only: [green]
+    OUTLET_A19:
+      source: device.status
+      only: [green]
+    OUTLET_A20:
+      source: device.status
+      only: [green]
+    OUTLET_A21:
+      source: device.status
+      only: [green]
+    OUTLET_A22:
+      source: device.status
+      only: [green]
+    OUTLET_A23:
+      source: device.status
+      only: [green]
+    OUTLET_A24:
+      source: device.status
+      only: [green]
+    port:*: {source: interface.oper_status}

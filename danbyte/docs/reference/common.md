@@ -123,6 +123,8 @@ How the device sits on a rack's rails (export spec §3, §8 "Rack mounting"). Da
 | `ear_mm` | number (0.5–10) |  | The ear plate's thickness, mm (2 when not given). The model's origin is the front of its ears; their back sits on the rail. |
 | `default` | one of `front`, `mid`, `rear`, `reversed` |  | The fitting the box ships with. |
 | `rails` | one of `none`, `fixed`, `sliding` |  | The rail kit it is meant for. |
+| `side_offset_mm` | number (-200–2000) |  | A 0U strip hung on the side of a rack: how far above the lowest rack unit it starts, in mm. Danbyte 0.24 and newer. |
+| `ears_loose` | boolean |  | The brackets are fitted only when the device goes in a rack. They are the model's node `Rack_Ears_Loose`, which Danbyte shows in rack units only. Danbyte 0.24 and newer. |
 
 #### rackMount.positions
 
@@ -238,6 +240,8 @@ Type: list of mapping
 | `position` | string |  |  |
 | `description` | string |  |  |
 | `modules` | list of [partNumber](#partnumber) |  | Danbyte: module types that fit this bay, by part number, from the data sheet (every supported part, not only those in a pack). Danbyte offers them first when someone installs a module. NetBox ignores the key. |
+| `group` | string |  | Bays that count as one, such as the batteries of one string in a UPS: the string counts when all its bays are filled. Danbyte 0.24 and newer. |
+| `internal` | boolean |  | The bay can't be seen from outside, so the model has no `bay:` anchor for it. Danbyte 0.24 and newer. |
 
 ### deviceBayFields
 
@@ -652,3 +656,70 @@ How one part moves in a view.
 | `then` | one of `hide` |  | `hide`: the part goes away when it has moved. |
 | `hide` | `true` |  | The part goes away without moving. |
 | `step` | integer (1–4) |  | Step 2 starts when step 1 has ended. Closing goes the other way round. |
+
+### upsBattery
+
+A battery that is built in, not in a module bay.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `wh` | number (1–10000000) |  | Energy in watt-hours. Volts times ampere-hours when the maker gives only those. |
+| `chemistry` | one of `vrla`, `li-ion`, `nimh`, `nizn`, `supercap` |  | The kind of battery: lead-acid (`vrla`), lithium-ion, NiMH, nickel-zinc or supercapacitor. |
+| `life_years` | number (1–30) |  | Design life in years from the data sheet, the lowest when it gives a range. |
+
+### upsDevice
+
+What the maker says about a UPS or a battery cabinet (export spec §16). Leave out every number the data sheet doesn't say. Needs Danbyte 0.24: set `min_danbyte` on the pack.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `kind` | one of `ups`, `battery` | yes | `ups`, or `battery` for a cabinet with batteries only. |
+| `kw` | number (0.01–10000) |  | Rated output, kW. |
+| `kva` | number (0.01–10000) |  | Rated output, kVA. |
+| `phases_in` | one of `1`, `3` |  | Input phases. |
+| `phases_out` | one of `1`, `3` |  | Output phases. |
+| `voltage_in` | string |  | Input voltage, as printed. |
+| `voltage_out` | string |  | Output voltage, as printed. |
+| `efficiency_pct` | number (1–100) |  | Efficiency at full load, percent. |
+| `battery` | [upsBattery](#upsbattery) |  | A battery that is built in, not in a module bay. |
+| `runtime` | list of mapping |  | The maker's runtime table, one row per number of strings. More load can't have more minutes. |
+
+Example:
+
+```yaml
+kind: ups
+kw: 3
+kva: 3
+phases_in: 1
+phases_out: 1
+voltage_in: 230 V
+voltage_out: 230 V
+battery: {wh: 648, chemistry: vrla}
+runtime:
+  - strings: 1
+    points:
+      - [1.5, 10]
+      - [3, 3]
+```
+
+### upsModule
+
+A UPS's power module or battery module (export spec §16). Needs Danbyte 0.24: set `min_danbyte` on the pack.
+
+| Key | Type | Required | Description |
+|---|---|---|---|
+| `kind` | one of `power`, `battery` | yes | `power` with `kw` and `kva`, or `battery` with `wh`, `chemistry` and `life_years`. |
+| `kw` | number (0.01–10000) |  | Rated output, kW. |
+| `kva` | number (0.01–10000) |  | Rated output, kVA. |
+| `wh` | number (1–10000000) |  | Energy in watt-hours. Volts times ampere-hours when the maker gives only those. |
+| `chemistry` | one of `vrla`, `li-ion`, `nimh`, `nizn`, `supercap` |  | The kind of battery: lead-acid (`vrla`), lithium-ion, NiMH, nickel-zinc or supercapacitor. |
+| `life_years` | number (1–30) |  | Design life in years from the data sheet, the lowest when it gives a range. |
+
+Example:
+
+```yaml
+kind: battery
+wh: 1100
+chemistry: vrla
+life_years: 5
+```

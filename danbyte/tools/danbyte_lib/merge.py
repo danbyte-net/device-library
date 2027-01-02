@@ -78,10 +78,10 @@ RESERVED = ("add", "remove")
 STEERING = ("why", "after", "before")
 #: Top-level keys Danbyte adds; NetBox ignores them. ``aux-ports`` is a
 #: component list NetBox has no counterpart for.
-DANBYTE_KEYS = ("model3d", "bay_width", "rack_mount", "meta", "width_mm", "height_mm", "depth_mm", "rack_width",
+DANBYTE_KEYS = ("model3d", "bay_width", "rack_mount", "ups", "meta", "width_mm", "height_mm", "depth_mm", "rack_width",
                 "din_profiles", "din_rail_mm", "aux-ports")
 #: Component fields Danbyte adds (component list -> fields).
-DANBYTE_COMPONENT_FIELDS = {"module-bays": ("modules",), "interfaces": ("stack",)}
+DANBYTE_COMPONENT_FIELDS = {"module-bays": ("modules", "group", "internal"), "interfaces": ("stack",)}
 
 
 class MergeError(ValueError):

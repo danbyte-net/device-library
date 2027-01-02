@@ -1,0 +1,98 @@
+---
+manufacturer: Eaton
+model: EVMAFC20A
+slug: eaton-evmafc20a
+part_number: EVMAFC20A
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 3.7
+weight_unit: kg
+comments: 'Eaton Rack PDU G4, managed (metered and switched outlet by outlet), vertical 0U, single-phase 16 A, 200-240 V, 3.7 kW. 12 x C13 (10 A, odd numbers) and 12 x C39 (even numbers; take C14 and C20 plugs, 16 A) in one section A; no circuit breakers. Body 1000 x 52 x 53 mm. Fixed cord of 3 m with a C20 plug, drawn at the top as in Eaton''s installation manual; Eaton also shows the strip with the cord down. Two mounting buttons at the back, 622.3 mm apart. To hang in the keyholes of a NetShelter SX Gen 2 set the mount offset to 250 mm (exact: 249.95; lower button 216.7 mm above the lower end, button rest 155.5 mm above the lower edge of U1). Network module with LCD can be swapped in operation. [Manual](https://tripplite.eaton.com/support/owners-manual/942158)'
+console-ports:
+  - name: USB-0
+    type: usb-c
+power-ports:
+  - name: Input
+    type: iec-60320-c20
+    maximum_draw: 3700
+power-outlets:
+  - name: A1
+    type: iec-60320-c13
+    power_port: Input
+  - name: A2
+    type: eaton-c39
+    power_port: Input
+  - name: A3
+    type: iec-60320-c13
+    power_port: Input
+  - name: A4
+    type: eaton-c39
+    power_port: Input
+  - name: A5
+    type: iec-60320-c13
+    power_port: Input
+  - name: A6
+    type: eaton-c39
+    power_port: Input
+  - name: A7
+    type: iec-60320-c13
+    power_port: Input
+  - name: A8
+    type: eaton-c39
+    power_port: Input
+  - name: A9
+    type: iec-60320-c13
+    power_port: Input
+  - name: A10
+    type: eaton-c39
+    power_port: Input
+  - name: A11
+    type: iec-60320-c13
+    power_port: Input
+  - name: A12
+    type: eaton-c39
+    power_port: Input
+  - name: A13
+    type: iec-60320-c13
+    power_port: Input
+  - name: A14
+    type: eaton-c39
+    power_port: Input
+  - name: A15
+    type: iec-60320-c13
+    power_port: Input
+  - name: A16
+    type: eaton-c39
+    power_port: Input
+  - name: A17
+    type: iec-60320-c13
+    power_port: Input
+  - name: A18
+    type: eaton-c39
+    power_port: Input
+  - name: A19
+    type: iec-60320-c13
+    power_port: Input
+  - name: A20
+    type: eaton-c39
+    power_port: Input
+  - name: A21
+    type: iec-60320-c13
+    power_port: Input
+  - name: A22
+    type: eaton-c39
+    power_port: Input
+  - name: A23
+    type: iec-60320-c13
+    power_port: Input
+  - name: A24
+    type: eaton-c39
+    power_port: Input
+interfaces:
+  - name: '0'
+    type: 1000base-t
+    mgmt_only: true
+  - name: '1'
+    type: 1000base-t
+    mgmt_only: true

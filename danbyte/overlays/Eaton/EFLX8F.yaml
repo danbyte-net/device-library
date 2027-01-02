@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/EFLX8F.yaml
+meta:
+  category: pdu
+  roles: [power, 1u]
+  family: Eaton FlexPDU
+  summary: '1U power strip, 16 A, 200-240 V: C20 inlet, 8 French outlets CEE 7/5 (type E) with shutters, one C19 outlet, wire bow that holds the input cord.'
+  links:
+    - {kind: product-page, title: EFLX8F, url: 'https://www.eaton.com/fr/fr-fr/skuPage.EFLX8F.html'}
+    - kind: install-guide
+      title: Eaton FlexPDU, installation and user manual
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/Eaton%20Flex%20PDU%20-%20Installation%20and%20User%20Manual.pdf
+    - kind: datasheet
+      title: Eaton FlexPDU and HotSwap MBP, data sheet PS155004EN
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdu-hotswapmbp-datasheet-ps155004en-en-gb.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.EFLX8F.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/Eaton%20Flex%20PDU%20-%20Installation%20and%20User%20Manual.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdu-hotswapmbp-datasheet-ps155004en-en-gb.pdf
+
+depth_mm: 82.8
+model3d:
+  file: assets/Eaton/EFLX8F.glb
+  far: assets/Eaton/EFLX8F.far.glb
+  renders:
+    front: assets/Eaton/EFLX8F.front.webp
+    rear: assets/Eaton/EFLX8F.rear.webp
+    iso: assets/Eaton/EFLX8F.iso.webp
+    model_sha256: ced4e57e4da397e894089c3b83f986a3141e71e5cc047fdd195b18ef4bf67fa8
+
+rack_mount:
+  ears: true
+  positions: {front: 0, rear: 57}
+  default: front
+  rails: none

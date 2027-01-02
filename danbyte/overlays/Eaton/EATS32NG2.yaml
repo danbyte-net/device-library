@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/EATS32NG2.yaml
+meta:
+  category: pdu
+  roles: [power]
+  family: Eaton ATS
+  summary: '1U transfer switch 32 A, 230 V, hardwired: two inputs and one output through cable glands at the rear, network card in front.'
+  links:
+    - kind: product-page
+      title: EATS32NG2
+      url: https://www.eaton.com/fr/fr-fr/skuPage.EATS32NG2.html
+  sources: ['https://www.eaton.com/fr/fr-fr/skuPage.EATS32NG2.html']
+
+depth_mm: 415.5
+model3d:
+  file: assets/Eaton/EATS32NG2.glb
+  far: assets/Eaton/EATS32NG2.far.glb
+  empty: nothing
+  renders:
+    front: assets/Eaton/EATS32NG2.front.webp
+    rear: assets/Eaton/EATS32NG2.rear.webp
+    iso: assets/Eaton/EATS32NG2.iso.webp
+    modules: {Communication card slot: NETWORK-M3}
+    model_sha256: 6d92731f670f7b57a4fe12fe9226893eaba6255c4415be070028fdf60311760b
+  leds:
+    A_PREFERRED: {source: none}
+    A_AVAILABLE: {source: none}
+    A_IN_USE: {source: none}
+    B_PREFERRED: {source: none}
+    B_AVAILABLE: {source: none}
+    B_IN_USE: {source: none}
+    UNIT_A: {source: none}
+    UNIT_KW: {source: none}
+    UNIT_V: {source: none}
+    UNIT_HZ: {source: none}
+    UNIT_PF: {source: none}
+
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: fixed

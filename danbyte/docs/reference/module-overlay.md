@@ -20,6 +20,7 @@ Files: `danbyte/module-overlays/<Vendor>/<model>.yaml`. Start each with the edit
 | `upstream` | string (pattern) | yes | The NetBox YAML this overlay adds to, relative to the repository root: an upstream file under `module-types/`, or a Danbyte-only base under `danbyte/types-new/module-types/` for hardware upstream doesn't have yet. Never edited by the overlay. |
 | `meta` | [meta](meta.md) |  | Catalog facts (see meta). |
 | `model3d` | [model3d](common.md#model3d) |  | The 3D model of a device or module type (export spec §1-§8). Danbyte assembles a device from its chassis file plus one file per installed module, placed at the chassis' `bay:` empties, and lights `led:` meshes from live status. |
+| `ups` | [upsModule](common.md#upsmodule) |  | A UPS's power module or battery module (export spec §16). Needs Danbyte 0.24: set `min_danbyte` on the pack. |
 | `bay_width` | integer (2–16) |  | How many bays the module fills, counting its own. It covers the next bays of the same series, by name: in `SM 1`, a width of 2 also covers `SM 2`. Leave it out for a module that fills one bay, and set it only when the maker's datasheet says so. |
 | `part_number` | string |  | NetBox key, overriding upstream: The vendor part number, when upstream's is wrong. |
 | `airflow` | string |  | NetBox key, overriding upstream: NetBox airflow slug (front-to-rear, rear-to-front, …). |

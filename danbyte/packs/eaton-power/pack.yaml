@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../schema/pack.schema.json
+format: danbyte-library/v1
+id: eaton-power
+name: Eaton Power
+version: 0.1.0
+license: CC-BY-4.0
+author: Christian Rose
+description: Eaton UPS units, battery packs, transfer switches and rack power distribution.
+blender: 5.3
+spec: 1.19
+min_danbyte: 0.24.0
+requires: [generic-connectors, port-parts]
+types:
+  device:
+    - Eaton/5PX1500IRT2UG2
+    - Eaton/9PX3000IRT2U
+    - Eaton/9PX3000IRT3U
+    - Eaton/9PXEBM72RT2U
+    - Eaton/9PXEBM72RT3U
+    - Eaton/EATS16
+    - Eaton/EATS16N
+    - Eaton/EATS30N
+    - Eaton/EATS32NG2
+    - Eaton/EFLX12I
+    - Eaton/EFLX8F
+    - Eaton/EVMAFC20A
+    - Eaton/MBP3KI
+  module: [Eaton/NETWORK-M3]

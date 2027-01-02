@@ -1,0 +1,27 @@
+---
+manufacturer: Eaton
+model: EATS32NG2
+slug: eaton-eats32ng2
+part_number: EATS32NG2
+u_height: 1
+is_full_depth: false
+airflow: passive
+weight: 4.51
+weight_unit: kg
+comments: 'Eaton ATS G2 32 A Netpack EATS32NG2 (EAN 3553340660399): rack transfer switch 32 A, 230 V, 50/60 Hz, hardwired. It feeds its output from source A or B and changes over within 8 ms when the active one fails; 7.4 kW at most. All three cables enter through glands at the rear; Eaton publishes no picture or text that says which gland belongs to which cable: the order here (from the left seen from behind: source A, source B, output) is an assumption. The network card NETWORK-M3 with its holder is in the box, as are the two rack brackets with handles.'
+power-ports:
+  - name: SOURCE A
+    type: hardwired
+    label: SOURCE A
+    maximum_draw: 7400
+  - name: SOURCE B
+    type: hardwired
+    label: SOURCE B
+    maximum_draw: 7400
+power-outlets:
+  - name: OUTPUT CIRCUIT
+    type: hardwired
+    label: OUTPUT CIRCUIT
+module-bays:
+  - name: Communication card slot
+    position: '1'

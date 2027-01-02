@@ -1,0 +1,55 @@
+---
+manufacturer: Eaton
+model: HotSwap MBP 3000 IEC
+slug: eaton-mbp3ki
+part_number: MBP3KI
+u_height: 2
+is_full_depth: false
+airflow: passive
+weight: 1.9
+weight_unit: kg
+comments: 'Eaton HotSwap MBP 3000 IEC, MBP3KI (EAN 3553340684227): maintenance bypass, 3000 VA, 16 A, 200-240 V. AC POWER is the mains inlet (C20), UPS IN (C19, blue) feeds the input of the UPS, UPS OUT (C20, red) takes its output back. The load hangs on 1 x C19 (16 A) and 6 x C13 (10 A, P1 to P6, behind one 10 A push-to-reset breaker). The rotary switch feeds the load from the UPS (Normal) or straight from the mains (ByPass), so that the UPS can be taken out. The load outlets are fed from UPS OUT at Normal and from AC POWER at ByPass. Lamps: green = UPS on, OK to switch; red = bypass. 50 mm high, takes 2U, the space above it is empty. The case is 5.5 mm taller than one rack unit (Eaton: >1U): the real unit is centred on one rack unit and reaches 2.8 mm into both neighbours (manual, page 3); Danbyte shows it at the bottom of 2U. [Manual](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdus-hotswap-manual.pdf)'
+power-ports:
+  - name: AC POWER
+    type: iec-60320-c20
+    label: AC POWER
+    maximum_draw: 3000
+  - name: UPS OUT
+    type: iec-60320-c20
+    label: UPS OUT
+    description: From the output of the UPS
+    maximum_draw: 3000
+power-outlets:
+  - name: UPS IN
+    type: iec-60320-c19
+    label: UPS IN
+    description: To the input of the UPS
+    power_port: AC POWER
+  - name: Power Out
+    type: iec-60320-c19
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT
+  - name: P1
+    type: iec-60320-c13
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT
+  - name: P2
+    type: iec-60320-c13
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT
+  - name: P3
+    type: iec-60320-c13
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT
+  - name: P4
+    type: iec-60320-c13
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT
+  - name: P5
+    type: iec-60320-c13
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT
+  - name: P6
+    type: iec-60320-c13
+    description: From UPS OUT at Normal, from AC POWER at ByPass
+    power_port: UPS OUT

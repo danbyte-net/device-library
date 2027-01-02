@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/EATS30N.yaml
+meta:
+  category: pdu
+  roles: [power]
+  family: Eaton ATS
+  summary: '1U transfer switch 30 A, 200-240 V, hardwired: two inputs and one output through cable glands on the front.'
+  links:
+    - {kind: product-page, title: EATS30N, url: 'https://www.eaton.com/fr/fr-fr/skuPage.EATS30N.html'}
+    - kind: install-guide
+      title: Eaton ATS 30 manual
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/au-products/eaton-automatic-transfer-switch/Eaton_ATS_30_Manual.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.EATS30N.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/au-products/eaton-automatic-transfer-switch/Eaton_ATS_30_Manual.pdf
+
+depth_mm: 431.8
+model3d:
+  file: assets/Eaton/EATS30N.glb
+  far: assets/Eaton/EATS30N.far.glb
+  renders:
+    front: assets/Eaton/EATS30N.front.webp
+    rear: assets/Eaton/EATS30N.rear.webp
+    iso: assets/Eaton/EATS30N.iso.webp
+    model_sha256: 3bdd15af37ad5991c584b28ea0ef95d563c9eaea26a5f4a9825f8f935821c2ce
+  leds:
+    port:*: {source: interface.oper_status}
+    S1: {source: none}
+    S2: {source: none}
+    S1_ON: {source: none}
+    S2_ON: {source: none}
+    OP:
+      source: device.status
+      only: [green]
+    TEST: {source: none}
+    FAULT:
+      source: device.status
+      only: [red]
+    ATS: {source: none}
+  views:
+    - id: open
+      name: Terminals
+      move:
+        - {part: Terminal Cover, slide: 90, then: hide}
+
+rack_mount:
+  ears: true
+  positions: {front: 0}
+  default: front
+  rails: fixed

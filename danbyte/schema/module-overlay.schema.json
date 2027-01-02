@@ -36,6 +36,9 @@
     "model3d": {
       "$ref": "common.schema.json#/$defs/model3d"
     },
+    "ups": {
+      "$ref": "common.schema.json#/$defs/upsModule"
+    },
     "bay_width": {
       "type": "integer",
       "minimum": 2,

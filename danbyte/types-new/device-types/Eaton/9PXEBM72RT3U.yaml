@@ -1,0 +1,25 @@
+---
+manufacturer: Eaton
+model: 9PXEBM72RT3U
+slug: eaton-9pxebm72rt3u
+part_number: 9PXEBM72RT3U
+u_height: 3
+is_full_depth: true
+airflow: passive
+weight: 38.2
+weight_unit: kg
+comments: 'Eaton 9PX battery pack 72 V, 3U, short (extended battery module) for the 9PX 2200i and 3000i, rack or tower, 440 x 130 x 485 mm. 12 sealed lead-acid blocks 12 V / 9 Ah. Two battery connectors and two detection jacks at the rear: one pair goes to the UPS, the other to the next pack, up to 4 packs on one UPS. No lamps, no display, no mains. Battery cable with detection cable, rack ears and rail kit belong to the pack. [Manual](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-9px-ups/user-guides/eaton-9px-1-3kva-userguides-en.pdf)'
+power-ports:
+  - name: Battery connector, left
+    type: dc-terminal
+    label: 72V DC 40A
+  - name: Battery connector, right
+    type: dc-terminal
+    label: 72V DC 40A
+interfaces:
+  - name: Battery detection, left
+    type: other
+    label: Batt detection
+  - name: Battery detection, right
+    type: other
+    label: Batt detection

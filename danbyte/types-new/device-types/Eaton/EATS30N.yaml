@@ -1,0 +1,33 @@
+---
+manufacturer: Eaton
+model: EATS30N
+slug: eaton-eats30n
+part_number: EATS30N
+u_height: 1
+is_full_depth: false
+airflow: passive
+weight: 4.8
+weight_unit: kg
+comments: 'Eaton ATS 30 Netpack EATS30N: rack transfer switch 30 A, 200-240 V, 440 x 43 x 390 mm, hardwired. It feeds its output from source S1 (the preferred one) or S2 and changes over when the active one fails; 7.4 kW at most, 30 A up to 35 degrees C, above that 25.6 A. All three cables enter through glands on the front to screw terminals (L, N, earth; 10 AWG / 6 mm2) under a cover plate with two screws; nothing connects at the rear. Built-in network card with its own serial port. Two rack brackets are in the box. [Manual](https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/au-products/eaton-automatic-transfer-switch/Eaton_ATS_30_Manual.pdf)'
+console-ports:
+  - name: LOCAL
+    type: rj-45
+    label: LOCAL
+interfaces:
+  - name: NETWORK
+    type: 100base-tx
+    label: NETWORK
+    mgmt_only: true
+power-ports:
+  - name: S1
+    type: hardwired
+    label: S1
+    maximum_draw: 7400
+  - name: S2
+    type: hardwired
+    label: S2
+    maximum_draw: 7400
+power-outlets:
+  - name: LOAD
+    type: hardwired
+    label: LOAD

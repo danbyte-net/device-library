@@ -54,16 +54,22 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && vars.PUBLISH_CATALOG == 'true'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: catalog
           path: site-data
+      - name: Leave out what only newer Danbytes can use
+        run: PYTHONPATH=danbyte/tools python3 -m danbyte_lib.pages site-data
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-data

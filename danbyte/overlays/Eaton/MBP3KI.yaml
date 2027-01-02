@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/MBP3KI.yaml
+meta:
+  category: pdu
+  roles: [power]
+  family: Eaton HotSwap MBP
+  summary: 'Maintenance bypass for a UPS up to 3000 VA, 16 A, 200-240 V: switch Normal / ByPass, C20 mains inlet, C19 to and C20 from the UPS, 1 C19 and 6 C13 for the load.'
+  links:
+    - {kind: product-page, title: MBP3KI, url: 'https://www.eaton.com/fr/fr-fr/skuPage.MBP3KI.html'}
+    - kind: install-guide
+      title: Eaton HotSwap MBP, installation and user manual (US models MBP-115 / 120 / 130)
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdus-hotswap-manual.pdf
+    - kind: datasheet
+      title: Eaton FlexPDU and HotSwap MBP, data sheet PS155004EN
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdu-hotswapmbp-datasheet-ps155004en-en-gb.pdf
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.MBP3KI.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdus-hotswap-manual.pdf
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/power-distribution-for-it-equipment/flexpdu-hotswap-mbp/eaton-flexpdu-hotswapmbp-datasheet-ps155004en-en-gb.pdf
+
+height_mm: 50
+depth_mm: 107.4
+model3d:
+  file: assets/Eaton/MBP3KI.glb
+  far: assets/Eaton/MBP3KI.far.glb
+  renders:
+    front: assets/Eaton/MBP3KI.front.webp
+    rear: assets/Eaton/MBP3KI.rear.webp
+    iso: assets/Eaton/MBP3KI.iso.webp
+    model_sha256: 335497b9343ebf608280fba75cb19df8468b7f3e16087b5b8e8915be1759fe00
+  leds:
+    UPS_ON:
+      source: device.status
+      only: [green]
+    BYPASS: {source: none}
+
+rack_mount:
+  ears: true
+  positions: {front: 0, rear: 74}
+  default: front
+  rails: none

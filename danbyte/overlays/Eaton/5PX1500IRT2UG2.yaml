@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=../../schema/overlay.schema.json
+# Danbyte-only hardware: the NetBox part is in the upstream: base, for offering to NetBox later.
+format: danbyte-library/v1
+upstream: danbyte/types-new/device-types/Eaton/5PX1500IRT2UG2.yaml
+meta:
+  category: ups
+  roles: [power]
+  family: Eaton 5PX Gen2
+  summary: 2U line-interactive UPS, 1500 VA / 1500 W at 230 V, with eight C13 outlets in three groups, LCD and one slot for a network card.
+  links:
+    - kind: product-page
+      title: 5PX1500IRT2UG2
+      url: https://www.eaton.com/fr/fr-fr/skuPage.5PX1500IRT2UG2.html
+    - kind: product-page
+      title: 5PX1500IRTNG2 (the same unit with network card)
+      url: https://www.eaton.com/de/en-gb/skuPage.5PX1500IRTNG2.html
+    - kind: install-guide
+      title: Eaton 5PX Gen2 advanced user guide
+      url: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/eaton-5px-g2-ups-emea/eaton-5px-g2-ups-emea-resources/eaton-5pxgen2-advanceduserguide-guide-en-gb.pdf
+    - kind: other
+      title: Battery runtimes 5PX1500IRT2UG2
+      url: https://eg.eaton.com/ups-battery-runtime/fr-fr/5PX1500IRT2UG2
+  sources:
+    - https://www.eaton.com/fr/fr-fr/skuPage.5PX1500IRT2UG2.html
+    - https://www.eaton.com/de/en-gb/skuPage.5PX1500IRTNG2.html
+    - https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/eaton-5px-g2-ups-emea/eaton-5px-g2-ups-emea-resources/eaton-5pxgen2-advanceduserguide-guide-en-gb.pdf
+    - https://eg.eaton.com/ups-battery-runtime/fr-fr/5PX1500IRT2UG2
+
+depth_mm: 457.1
+ups:
+  kind: ups
+  kw: 1.5
+  kva: 1.5
+  phases_in: 1
+  phases_out: 1
+  voltage_in: 230 V
+  voltage_out: 230 V
+  efficiency_pct: 98
+  battery: {wh: 432, chemistry: vrla}
+  runtime:
+    - strings: 1
+      points:
+        - [0.075, 185]
+        - [0.15, 91]
+        - [0.3, 44]
+        - [0.45, 28]
+        - [0.6, 20]
+        - [0.75, 14]
+        - [0.9, 11]
+        - [1, 9]
+        - [1.1, 8]
+        - [1.2, 7]
+        - [1.3, 6]
+        - [1.5, 5]
+    - strings: 2
+      points:
+        - [0.075, 690]
+        - [0.15, 338]
+        - [0.3, 164]
+        - [0.45, 104]
+        - [0.6, 74]
+        - [0.75, 57]
+        - [0.9, 46]
+        - [1, 41]
+        - [1.1, 36]
+        - [1.2, 32]
+        - [1.3, 29]
+        - [1.5, 27]
+    - strings: 3
+      points:
+        - [0.075, 1272]
+        - [0.15, 624]
+        - [0.3, 302]
+        - [0.45, 192]
+        - [0.6, 137]
+        - [0.75, 106]
+        - [0.9, 86]
+        - [1, 75]
+        - [1.1, 67]
+        - [1.2, 60]
+        - [1.3, 54]
+        - [1.5, 50]
+    - strings: 4
+      points:
+        - [0.075, 1902]
+        - [0.15, 933]
+        - [0.3, 452]
+        - [0.45, 287]
+        - [0.6, 206]
+        - [0.75, 159]
+        - [0.9, 128]
+        - [1, 113]
+        - [1.1, 100]
+        - [1.2, 90]
+        - [1.3, 82]
+        - [1.5, 75]
+    - strings: 5
+      points:
+        - [0.075, 2570]
+        - [0.15, 1261]
+        - [0.3, 611]
+        - [0.45, 388]
+        - [0.6, 278]
+        - [0.75, 214]
+        - [0.9, 173]
+        - [1, 153]
+        - [1.1, 136]
+        - [1.2, 121]
+        - [1.3, 111]
+        - [1.5, 101]
+
+aux-ports:
+  add:
+    - name: Relay out
+      type: other
+      why: "Plug-in terminal block, named as printed on the unit"
+    - name: RPO / ROO
+      type: other
+      why: "Plug-in terminal block, named as printed on the unit"
+
+model3d:
+  file: assets/Eaton/5PX1500IRT2UG2.glb
+  far: assets/Eaton/5PX1500IRT2UG2.far.glb
+  empty: filler
+  renders:
+    front: assets/Eaton/5PX1500IRT2UG2.front.webp
+    rear: assets/Eaton/5PX1500IRT2UG2.rear.webp
+    iso: assets/Eaton/5PX1500IRT2UG2.iso.webp
+    model_sha256: 0a432c7b5d6ee815bad3305ab73e082d085ce18c968e967faa7ecb37cfa42ca9
+  leds:
+    ONLINE:
+      source: device.status
+      only: [green]
+    BATTERY: {source: none}
+    FAULT:
+      source: device.status
+      only: [red]
+  views:
+    - id: open
+      name: Front open
+      move:
+        - {part: Bezel, slide: 160, step: 1, then: hide}
+    - id: battery
+      name: Battery
+      move:
+        - {part: Bezel, slide: 160, step: 1, then: hide}
+        - {part: UPS Plug, slide: 12, step: 2, then: hide}
+        - {part: Battery Cover, hide: true, step: 3}
+        - {part: Battery, slide: 250, step: 4}
+
+rack_mount:
+  ears: true
+  positions: {front: 36}
+  default: front
+  rails: fixed
